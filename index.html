@@ -3158,12 +3158,30 @@ const SB_ROW_ID = 'main';
 let _saveTimer = null;
 let _saving = false;
 let _ready = false; // 로딩 완료 전엔 저장 안 함
+let _lastSaveError = '';
+const LOCAL_BACKUP_KEY = 'dashboard-backup-' + SB_ROW_ID;
 
-function showSaveStatus(s){
+function showSaveStatus(s,detail){
   const el=document.getElementById('sb-status'); if(!el)return;
-  const txt={saving:'⏳ 저장 중...',saved:'✅ 저장됨',error:'⚠️ 저장 실패',idle:''};
-  const col={saving:'#D97706',saved:'#059669',error:'#DC2626',idle:''};
+  if(detail)_lastSaveError=String(detail).slice(0,180);
+  const txt={saving:'⏳ 저장 중...',saved:'✅ 저장됨',local:'📱 임시 저장됨',error:'⚠️ 저장 실패',idle:''};
+  const col={saving:'#D97706',saved:'#059669',local:'#D97706',error:'#DC2626',idle:''};
   el.textContent=txt[s]||''; el.style.color=col[s]||'';
+  el.title=s==='local'||s==='error'?(_lastSaveError||'Supabase 서버 저장에 실패했지만 화면 입력값은 유지됩니다.'):'';
+}
+
+function saveLocalBackup(data){
+  try{localStorage.setItem(LOCAL_BACKUP_KEY,JSON.stringify({data,updated_at:new Date().toISOString()}));return true;}
+  catch(e){console.warn('Local backup failed',e);return false;}
+}
+
+function loadLocalBackup(){
+  try{
+    const raw=localStorage.getItem(LOCAL_BACKUP_KEY);
+    if(!raw)return null;
+    const parsed=JSON.parse(raw);
+    return parsed&&parsed.data?parsed:null;
+  }catch(e){console.warn('Local backup read failed',e);return null;}
 }
 
 function collectState(){
@@ -3210,8 +3228,10 @@ async function sbSave(){
   if(!_ready||_saving)return;
   _saving=true;
   showSaveStatus('saving');
+  const data=collectState();
+  saveLocalBackup(data);
   try{
-    const payload={id:SB_ROW_ID,data:collectState(),updated_at:new Date().toISOString()};
+    const payload={id:SB_ROW_ID,data,updated_at:new Date().toISOString()};
     const r=await fetch(SB_URL+'/rest/v1/dashboard_data?on_conflict=id',{
       method:'POST',
       headers:{...SB_H,'Prefer':'resolution=merge-duplicates,return=minimal'},
@@ -3225,11 +3245,11 @@ async function sbSave(){
     setTimeout(()=>showSaveStatus('idle'),2000);
   }catch(e){
     console.error('Save error',e);
-    showSaveStatus('error');
-    setTimeout(()=>{_saving=false;sbSave();},3000);
-    return;
+    showSaveStatus('local',e&&e.message?e.message:e);
+    setTimeout(()=>showSaveStatus('idle'),3500);
+  }finally{
+    _saving=false;
   }
-  _saving=false;
 }
 
 async function sbLoad(){
@@ -3241,10 +3261,14 @@ async function sbLoad(){
       applyState(rows[0].data);
       return true;
     }
+    const backup=loadLocalBackup();
+    if(backup){applyState(backup.data);showSaveStatus('local','Supabase 데이터가 없어 브라우저 임시 저장을 불러왔습니다.');return true;}
     return false;
   }catch(e){
     console.error('Load error',e);
-    showSaveStatus('error');
+    const backup=loadLocalBackup();
+    if(backup){applyState(backup.data);showSaveStatus('local',e&&e.message?e.message:e);return true;}
+    showSaveStatus('error',e&&e.message?e.message:e);
     return false;
   }
 }
