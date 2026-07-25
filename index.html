@@ -23,6 +23,9 @@ body{font-family:'Noto Sans KR',sans-serif;background:var(--bg);color:var(--text
 .cat-tabs{display:flex;gap:6px;}
 .cat-tab{padding:7px 18px;border-radius:99px;border:1.5px solid var(--border);background:transparent;color:var(--muted);font-size:13px;font-weight:600;cursor:pointer;font-family:inherit;transition:all 0.15s;}
 .cat-tab.active{background:var(--text);color:#fff;border-color:var(--text);}
+.top-tools{display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:flex-end;}
+.start-tab-btn{padding:6px 10px;border-radius:999px;border:1.5px solid var(--border);background:#F8FAFC;color:#475569;font-size:11px;font-weight:800;cursor:pointer;font-family:inherit;white-space:nowrap;transition:all .15s;}
+.start-tab-btn:hover{border-color:var(--text);color:var(--text);background:#fff;}
 
 /* ── DDAY BAR ── */
 .dday-strip{background:var(--card);border-bottom:1.5px solid var(--border);padding:0.6rem 1.25rem;}
@@ -33,6 +36,9 @@ body{font-family:'Noto Sans KR',sans-serif;background:var(--bg);color:var(--text
 .dday-chip-name{font-size:12px;font-weight:600;color:var(--muted);max-width:100px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
 .dday-chip-count{font-family:'Space Grotesk',sans-serif;font-size:13px;font-weight:700;}
 .dday-chip-count.urgent{color:#DC2626;} .dday-chip-count.soon{color:#D97706;} .dday-chip-count.ok{color:#2563EB;} .dday-chip-count.passed{color:#9CA3AF;}
+.dday-move-btn{width:22px;height:22px;border-radius:7px;border:1.5px solid var(--border);background:#fff;color:#64748B;font-size:12px;font-weight:900;line-height:1;cursor:pointer;font-family:inherit;display:inline-flex;align-items:center;justify-content:center;transition:all .15s;}
+.dday-move-btn:hover{border-color:var(--text);color:var(--text);}
+.dday-move-btn:disabled{opacity:.28;cursor:not-allowed;}
 .dday-add-chip{padding:6px 12px;border-radius:10px;border:1.5px dashed var(--border);background:none;color:var(--muted);font-size:12px;font-weight:600;cursor:pointer;font-family:inherit;flex-shrink:0;transition:all 0.15s;}
 .dday-add-chip:hover{border-color:var(--text);color:var(--text);}
 
@@ -323,6 +329,12 @@ body{font-family:'Noto Sans KR',sans-serif;background:var(--bg);color:var(--text
 .mcol-sw{width:24px;height:24px;border-radius:8px;cursor:pointer;border:2px solid transparent;transition:transform .1s,border-color .1s;}
 .mcol-sw:hover{transform:scale(1.15);} .mcol-sw.sel{border-color:var(--text);}
 .modal-btns{display:flex;gap:8px;margin-top:4px;}
+.start-tab-options{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px;}
+.start-tab-option{border:1.5px solid var(--border);border-radius:12px;background:#F8FAFC;padding:10px;text-align:left;font-family:inherit;cursor:pointer;transition:all .15s;min-height:70px;}
+.start-tab-option strong{display:block;font-size:14px;font-weight:900;color:var(--text);line-height:1.25;}
+.start-tab-option small{display:block;font-size:11px;color:var(--muted);line-height:1.35;margin-top:5px;word-break:keep-all;}
+.start-tab-option.active{border-color:var(--text);background:#111827;}
+.start-tab-option.active strong,.start-tab-option.active small{color:#fff;}
 .mbtn-cancel{flex:1;padding:10px;border-radius:10px;border:1.5px solid var(--border);background:none;font-size:14px;font-weight:500;cursor:pointer;font-family:inherit;}
 .mbtn-save{flex:1;padding:10px;border-radius:10px;border:none;background:var(--text);color:white;font-size:14px;font-weight:600;cursor:pointer;font-family:inherit;}
 
@@ -503,6 +515,8 @@ body{font-family:'Noto Sans KR',sans-serif;background:var(--bg);color:var(--text
   .topbar-inner{padding:0 0.75rem;gap:6px;}
   .app-title{font-size:15px;}
   .cat-tab{padding:5px 10px;font-size:12px;}
+  .top-tools{width:100%;justify-content:space-between;}
+  .start-tab-btn{font-size:11px;padding:5px 9px;}
   #sb-status{font-size:10px;}
   .dday-inner{padding:0 0.75rem 4px;gap:6px;}
   .dday-chip{padding:5px 10px;gap:5px;}
@@ -890,12 +904,15 @@ body{font-family:'Noto Sans KR',sans-serif;background:var(--bg);color:var(--text
   <div class="topbar-inner">
     <div class="app-title" id="app-title" contenteditable="true" title="클릭해서 제목 수정">💝 승현의 대시보드</div>
     <div class="cat-tabs">
-      <button class="cat-tab active" onclick="switchCat('budget',this)">💰 예산</button>
-      <button class="cat-tab" onclick="switchCat('study',this)">📚 공부</button>
-      <button class="cat-tab" onclick="switchCat('invest',this)">📈 투자</button>
-      <button class="cat-tab" onclick="switchCat('meals',this)">🍱 식단</button>
+      <button class="cat-tab" data-cat="budget" onclick="switchCat('budget',this)">💰 예산</button>
+      <button class="cat-tab active" data-cat="study" onclick="switchCat('study',this)">📚 공부</button>
+      <button class="cat-tab" data-cat="invest" onclick="switchCat('invest',this)">📈 투자</button>
+      <button class="cat-tab" data-cat="meals" onclick="switchCat('meals',this)">🍱 식단</button>
     </div>
-    <span id="sb-status" style="font-size:11px;font-weight:600;transition:color .3s;white-space:nowrap;"></span>
+    <div class="top-tools">
+      <button class="start-tab-btn" id="start-tab-btn" onclick="openStartTabModal()" title="처음 열릴 화면 설정">⭐ 시작: 공부</button>
+      <span id="sb-status" style="font-size:11px;font-weight:600;transition:color .3s;white-space:nowrap;"></span>
+    </div>
   </div>
 </div>
 
@@ -1352,6 +1369,17 @@ body{font-family:'Noto Sans KR',sans-serif;background:var(--bg);color:var(--text
   </div>
 </div>
 
+<div class="overlay" id="start-tab-modal" style="display:none" onclick="if(event.target===this)closeStartTabModal()">
+  <div class="modal">
+    <h3>⭐ 첫 화면 설정</h3>
+    <div class="start-tab-options" id="start-tab-options"></div>
+    <div class="modal-btns">
+      <button class="mbtn-cancel" onclick="closeStartTabModal()">닫기</button>
+      <button class="mbtn-save" onclick="setStartTab(activeCat)">현재 탭으로 설정</button>
+    </div>
+  </div>
+</div>
+
 <!-- CAL DETAIL MODAL -->
 <div class="cal-modal-overlay" id="cal-modal" style="display:none" onclick="if(event.target===this)document.getElementById('cal-modal').style.display='none'">
   <div class="cal-modal">
@@ -1376,7 +1404,16 @@ const TODAY = new Date(); TODAY.setHours(0,0,0,0);
 const STUDY_PLAN_VERSION = 20260725;
 const FIRE_EXAM_DATE = '2026-08-23';
 const FIRE_PLAN_START = '2026-07-26';
+const TAB_META = {
+  budget:{label:'💰 예산',hint:'수입·저축·소비 먼저 보기'},
+  study:{label:'📚 공부',hint:'오늘 공부 계획부터 보기'},
+  invest:{label:'📈 투자',hint:'포트폴리오 먼저 보기'},
+  meals:{label:'🍱 식단',hint:'오늘 식단부터 보기'}
+};
+const TAB_ORDER = ['budget','study','invest','meals'];
 let studyPlanVersion = 0;
+let startTab = 'study';
+let activeCat = 'study';
 
 const FIRE_PHASES = [
   {id:'theory',name:'1주차 핵심 이론',start:'2026-07-26',end:'2026-08-01',color:'#2563EB',desc:'소방원론·법규·소방전기·시설 구조를 빠르게 1회독'},
@@ -1566,15 +1603,40 @@ function parseWon(s){
 // NAV
 // ═══════════════════════════════════════
 function switchCat(cat,btn){
+  if(!TAB_META[cat])cat='study';
+  activeCat=cat;
   document.querySelectorAll('.cat-tab').forEach(t=>t.classList.remove('active'));
-  btn.classList.add('active');
-  document.getElementById('cat-budget').style.display=cat==='budget'?'block':'none';
-  document.getElementById('cat-study').style.display=cat==='study'?'block':'none';
-  document.getElementById('cat-invest').style.display=cat==='invest'?'block':'none';
-  document.getElementById('cat-meals').style.display=cat==='meals'?'block':'none';
+  const tabBtn=btn||document.querySelector('.cat-tab[data-cat="'+cat+'"]');
+  if(tabBtn)tabBtn.classList.add('active');
+  ['budget','study','invest','meals'].forEach(k=>{
+    const el=document.getElementById('cat-'+k);
+    if(!el)return;
+    el.style.display=k===cat?'block':'none';
+    el.classList.toggle('active',k===cat);
+  });
   if(cat==='budget')renderBudget();
   if(cat==='invest')renderInvest();
   if(cat==='meals')renderMeals();
+}
+function updateStartTabButton(){
+  if(!TAB_META[startTab])startTab='study';
+  const btn=document.getElementById('start-tab-btn');
+  if(btn)btn.textContent='⭐ 시작: '+TAB_META[startTab].label.replace(/^\S+\s*/,'');
+}
+function renderStartTabOptions(){
+  const box=document.getElementById('start-tab-options');
+  if(!box)return;
+  box.innerHTML=TAB_ORDER.map(tab=>'<button class="start-tab-option '+(startTab===tab?'active':'')+'" onclick="setStartTab(\''+tab+'\')"><strong>'+TAB_META[tab].label+'</strong><small>'+TAB_META[tab].hint+'</small></button>').join('');
+}
+function openStartTabModal(){renderStartTabOptions();document.getElementById('start-tab-modal').style.display='flex';}
+function closeStartTabModal(){document.getElementById('start-tab-modal').style.display='none';}
+function setStartTab(tab){
+  if(!TAB_META[tab])return;
+  startTab=tab;
+  updateStartTabButton();
+  renderStartTabOptions();
+  closeStartTabModal();
+  scheduleSave();
 }
 function switchSub(sub,btn){
   document.querySelectorAll('#cat-study .sub-tab').forEach(t=>t.classList.remove('active'));
@@ -2495,11 +2557,26 @@ function renderDdayStrip(){
     const n=ddayN(d.date);
     const chip=document.createElement('div');chip.className='dday-chip';
     chip.innerHTML=`<span class="dday-dot" style="background:${d.color}"></span><span class="dday-chip-name">${d.name}</span><span class="dday-chip-count ${ddayCls(n)}">${ddayLbl(n)}</span>`;
-    chip.onclick=()=>openDdayModal(i);chip.title='클릭하여 수정';
+    if(ddayList.length>1){
+      const prev=document.createElement('button');prev.className='dday-move-btn';prev.type='button';prev.textContent='‹';prev.disabled=i===0;prev.title='앞으로 이동';
+      prev.onclick=e=>{e.stopPropagation();moveDday(i,-1);};
+      const next=document.createElement('button');next.className='dday-move-btn';next.type='button';next.textContent='›';next.disabled=i===ddayList.length-1;next.title='뒤로 이동';
+      next.onclick=e=>{e.stopPropagation();moveDday(i,1);};
+      chip.appendChild(prev);chip.appendChild(next);
+    }
+    chip.onclick=()=>openDdayModal(i);chip.title=ddayList.length>1?'클릭하여 수정 · 화살표로 순서 변경':'클릭하여 수정';
     strip.appendChild(chip);
   });
   const addBtn=document.createElement('button');addBtn.className='dday-add-chip';addBtn.textContent='+ D-Day 추가';addBtn.onclick=()=>openDdayModal(null);
   strip.appendChild(addBtn);
+}
+function moveDday(i,dir){
+  const ni=i+dir;
+  if(ni<0||ni>=ddayList.length)return;
+  const item=ddayList.splice(i,1)[0];
+  ddayList.splice(ni,0,item);
+  renderDdayStrip();
+  scheduleSave();
 }
 
 function openDdayModal(idx){
@@ -2533,7 +2610,6 @@ function saveDday(){
   } else {
     ddayList.push({name,date,color:ddayPickColor});
   }
-  ddayList.sort((a,b)=>a.date.localeCompare(b.date));
   closeDdayModal();renderDdayStrip();scheduleSave();
 }
 function deleteDdayFromModal(){
@@ -3289,7 +3365,7 @@ function loadLocalBackup(){
 function collectState(){
   syncActiveMonthSnapshot();
   return {
-    sched, cats, ddayList, accounts, monthlyTrack, monthlySnapshots, goalData, studyPlanVersion, mealPlan, mealProfile, mealFoods, portfolio, investmentPlan, dashboardTitle,
+    sched, cats, ddayList, accounts, monthlyTrack, monthlySnapshots, goalData, studyPlanVersion, startTab, mealPlan, mealProfile, mealFoods, portfolio, investmentPlan, dashboardTitle,
     goalTargetVal:document.getElementById('goal-target')?.value||'',
     goalYearVal:document.getElementById('goal-year')?.value||'',
     goalMonthVal:document.getElementById('goal-month')?.value||'',
@@ -3319,6 +3395,7 @@ function applyState(st){
   ensureActiveMonthSnapshot();
   if(st.selectedGoalDate) selectedGoalDate=st.selectedGoalDate;
   if(st.studyPlanVersion!=null) studyPlanVersion=st.studyPlanVersion;
+  if(st.startTab&&TAB_META[st.startTab]) startTab=st.startTab;
   setTimeout(()=>{
     const gt=document.getElementById('goal-target'); if(gt&&st.goalTargetVal)gt.value=st.goalTargetVal;
     const gy=document.getElementById('goal-year');   if(gy&&st.goalYearVal)gy.value=st.goalYearVal;
@@ -3437,10 +3514,8 @@ async function init(){
   renderBudget();
   renderInvest();
   renderMeals();
-  document.getElementById('cat-budget').style.display='block';
-  document.getElementById('cat-study').style.display='none';
-  document.getElementById('cat-invest').style.display='none';
-  document.getElementById('cat-meals').style.display='none';
+  updateStartTabButton();
+  switchCat(startTab);
 
   setTimeout(()=>{
     const inp=document.getElementById('goal-target');
