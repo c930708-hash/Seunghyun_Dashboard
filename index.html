@@ -802,7 +802,7 @@ body{font-family:'Noto Sans KR',sans-serif;background:var(--bg);color:var(--text
 }
 
 
-/* electrician exam study board */
+/* fire equipment exam study board */
 #cat-study .study-overview{display:grid!important;grid-template-columns:minmax(260px,1.25fr) repeat(3,minmax(150px,1fr));gap:10px;align-items:stretch;}
 #cat-study .study-command-card{min-height:0;border-radius:16px;background:linear-gradient(135deg,#111827 0%,#172554 100%);position:relative;overflow:hidden;}
 #cat-study .study-command-card:after{content:"";position:absolute;right:-42px;top:-42px;width:128px;height:128px;border-radius:50%;background:rgba(96,165,250,.18);}
@@ -828,7 +828,7 @@ body{font-family:'Noto Sans KR',sans-serif;background:var(--bg);color:var(--text
 .today-task-chip.ok{background:#DCFCE7;color:#047857;}
 .study-delay-note{font-size:10.5px;font-weight:900;color:#B45309;margin-top:4px;line-height:1.35;word-break:keep-all;}
 
-.phase-rail{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin-bottom:10px;}
+.phase-rail{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;margin-bottom:10px;}
 .phase-chip{border:1.5px solid var(--border);border-radius:12px;padding:9px;background:#F8FAFC;min-width:0;}
 .phase-chip.active{border-color:#2563EB;background:#EFF6FF;}
 .phase-chip span{display:block;font-size:10.5px;color:var(--muted);font-weight:900;margin-bottom:3px;}
@@ -912,9 +912,9 @@ body{font-family:'Noto Sans KR',sans-serif;background:var(--bg);color:var(--text
     <div class="study-shell">
       <div class="study-overview">
         <div class="study-command-card">
-          <div class="study-kicker">전기기사 필기까지</div>
+          <div class="study-kicker">소방설비기사 필기까지</div>
           <div class="study-command-val" id="study-exam-dday">D-?</div>
-          <div class="study-command-sub" id="study-exam-sub">2026.08.22 시험 · 평일 19:30 시작</div>
+          <div class="study-command-sub" id="study-exam-sub">2026.08.23 시험 · 평일 19:30 시작</div>
           <div class="study-progress-line"><i id="study-plan-progress"></i></div>
         </div>
         <div class="study-stat-card"><span>현재 단계</span><strong id="study-current-phase">이론</strong><small id="study-phase-caption">계산 중</small></div>
@@ -926,7 +926,7 @@ body{font-family:'Noto Sans KR',sans-serif;background:var(--bg);color:var(--text
         <section class="study-plan-card">
           <div class="study-plan-head">
             <div>
-              <div class="study-plan-title">오늘의 전기기사 플랜</div>
+              <div class="study-plan-title">오늘의 소방설비기사 플랜</div>
               <div class="study-plan-sub" id="study-today-date">오늘 기준으로 자동 표시</div>
             </div>
           </div>
@@ -936,7 +936,7 @@ body{font-family:'Noto Sans KR',sans-serif;background:var(--bg);color:var(--text
           <div class="study-plan-head">
             <div>
               <div class="study-plan-title">시험일까지 로드맵</div>
-              <div class="study-plan-sub">OJT 50일 플랜을 직장인 일정에 맞춰 압축한 버전</div>
+              <div class="study-plan-sub">7/26부터 8/23 시험일까지 이어지는 4주 압축 플랜</div>
             </div>
           </div>
           <div class="phase-rail" id="study-phase-rail"></div>
@@ -969,8 +969,8 @@ body{font-family:'Noto Sans KR',sans-serif;background:var(--bg);color:var(--text
         <div id="day-weekday">
           <div class="study-panel-head">
             <div>
-              <div class="study-panel-title">평일 19:30 전기기사 루틴</div>
-              <div class="study-panel-sub">강의 → 적용문제 → 오답암기로 끝나는 압축 루틴</div>
+              <div class="study-panel-title">평일 19:30 소방설비기사 루틴</div>
+              <div class="study-panel-sub">이론 → 기출 → 오답암기로 끝나는 퇴근 후 압축 루틴</div>
             </div>
             <div class="summary-bar" id="sum-weekday"></div>
           </div>
@@ -981,8 +981,8 @@ body{font-family:'Noto Sans KR',sans-serif;background:var(--bg);color:var(--text
         <div id="day-weekend" style="display:none">
           <div class="study-panel-head">
             <div>
-              <div class="study-panel-title">주말 전기기사 집중 루틴</div>
-              <div class="study-panel-sub">오전 강의, 오후 기출, 저녁 복습으로 하루를 세 구간으로 나눕니다</div>
+              <div class="study-panel-title">주말 소방설비기사 집중 루틴</div>
+              <div class="study-panel-sub">오전 이론, 오후 기출, 저녁 오답으로 하루를 세 구간으로 나눕니다</div>
             </div>
             <div class="summary-bar" id="sum-weekend"></div>
           </div>
@@ -1341,7 +1341,7 @@ body{font-family:'Noto Sans KR',sans-serif;background:var(--bg);color:var(--text
 <div class="overlay" id="dday-modal" style="display:none" onclick="if(event.target===this)closeDdayModal()">
   <div class="modal">
     <h3 id="dday-modal-title">📌 D-Day 추가</h3>
-    <div class="mfield"><label>이름</label><input id="dm-name" placeholder="예: 전기기사 필기시험" maxlength="20"/></div>
+    <div class="mfield"><label>이름</label><input id="dm-name" placeholder="예: 소방설비기사 필기시험" maxlength="20"/></div>
     <div class="mfield"><label>날짜</label><input id="dm-date" type="date"/></div>
     <div class="mfield"><label>색상</label><div class="mcolor-opts" id="dm-colors"></div></div>
     <button class="mbtn-cancel" id="dday-modal-delete" style="display:none;width:100%;color:#EF4444;border-color:#FECACA;margin-bottom:8px;" onclick="deleteDdayFromModal()">🗑 이 D-Day 삭제</button>
@@ -1373,23 +1373,34 @@ const DAYS_KO = ['일','월','화','수','목','금','토'];
 const MONTHS_KO = ['1월','2월','3월','4월','5월','6월','7월','8월','9월','10월','11월','12월'];
 const TODAY = new Date(); TODAY.setHours(0,0,0,0);
 
-const STUDY_PLAN_VERSION = 20260709;
-const ELECTRICIAN_EXAM_DATE = '2026-08-22';
-const ELECTRICIAN_PLAN_START = '2026-07-08';
+const STUDY_PLAN_VERSION = 20260725;
+const FIRE_EXAM_DATE = '2026-08-23';
+const FIRE_PLAN_START = '2026-07-26';
 let studyPlanVersion = 0;
 
-const ELECTRICIAN_PHASES = [
-  {id:'theory',name:'1단계 이론 완주',start:'2026-07-08',end:'2026-08-02',color:'#2563EB',desc:'평일 2.5h, 주말 집중으로 강의 1회독'},
-  {id:'practice',name:'2단계 문제풀이',start:'2026-08-03',end:'2026-08-15',color:'#059669',desc:'문제풀이 강의와 기출 회독'},
-  {id:'final',name:'3단계 최종 점검',start:'2026-08-16',end:'2026-08-21',color:'#D97706',desc:'CBT 모의고사, 오답, 공식 암기'}
+const FIRE_PHASES = [
+  {id:'theory',name:'1주차 핵심 이론',start:'2026-07-26',end:'2026-08-01',color:'#2563EB',desc:'소방원론·법규·소방전기·시설 구조를 빠르게 1회독'},
+  {id:'recent',name:'2주차 최근 기출 1회독',start:'2026-08-02',end:'2026-08-08',color:'#059669',desc:'2025~2021년 기출 풀이와 해설 정독'},
+  {id:'review2',name:'3주차 과년도 확장·2회독',start:'2026-08-09',end:'2026-08-15',color:'#7C3AED',desc:'2019~2020년까지 넓히고 틀린 문제만 다시 풀기'},
+  {id:'final',name:'4주차 약점 보완·최종 3회독',start:'2026-08-16',end:'2026-08-23',color:'#D97706',desc:'고난도·숫자 기준·오답노트를 시험 직전까지 압축'}
 ];
 
-const ELECTRICIAN_SUBJECTS = [
-  {name:'회로이론 + 제어공학',short:'회로/제어',start:'2026-07-08',end:'2026-07-14',ideal:'5일',theory:'이론 24강',problem:'문풀 21강',hours:'약 19h 55m',color:'#2563EB'},
-  {name:'전기자기학',short:'전기자기학',start:'2026-07-15',end:'2026-07-18',ideal:'3일',theory:'이론 17강',problem:'문풀 9강',hours:'약 14h 17m',color:'#7C3AED'},
-  {name:'전기기기',short:'전기기기',start:'2026-07-19',end:'2026-07-24',ideal:'5일',theory:'이론 19강',problem:'문풀 9강',hours:'약 17h 17m',color:'#DB2777'},
-  {name:'전력공학',short:'전력공학',start:'2026-07-25',end:'2026-07-30',ideal:'5일',theory:'이론 20강',problem:'문풀 14강',hours:'약 17h 12m',color:'#059669'},
-  {name:'전기설비기술기준',short:'설비기준',start:'2026-07-31',end:'2026-08-02',ideal:'2일',theory:'이론 9강',problem:'문풀 6강',hours:'약 8h 47m',color:'#DC2626'}
+const FIRE_SUBJECTS = [
+  {name:'소방원론 + 소방관계법규',short:'원론/법규',start:'2026-07-26',end:'2026-07-26',ideal:'주말 풀공부',theory:'이론 1회독',problem:'초스피드 기억법',hours:'암기 키워드',color:'#2563EB'},
+  {name:'소방전기일반',short:'소방전기',start:'2026-07-27',end:'2026-07-29',ideal:'평일 3일',theory:'직류/교류',problem:'자동제어 공식',hours:'계산 정리',color:'#0891B2'},
+  {name:'소방전기시설 구조 및 원리',short:'전기시설',start:'2026-07-30',end:'2026-07-31',ideal:'평일 2일',theory:'경보설비',problem:'설치기준',hours:'숫자 암기',color:'#7C3AED'},
+  {name:'핵심 개념 점검 + 2025 기출',short:'핵심점검',start:'2026-08-01',end:'2026-08-01',ideal:'주말 풀공부',theory:'1~4편 점검',problem:'2025 맛보기',hours:'약점 표시',color:'#DB2777'},
+  {name:'2025~2024 기출',short:'25~24 기출',start:'2026-08-02',end:'2026-08-02',ideal:'주말 풀공부',theory:'해설 정독',problem:'CBT 적응',hours:'최근 유형',color:'#059669'},
+  {name:'2023~2022 기출',short:'23~22 기출',start:'2026-08-03',end:'2026-08-07',ideal:'평일 5일',theory:'하루 1~1.5회차',problem:'오답 해설',hours:'기출 1회독',color:'#65A30D'},
+  {name:'2021 기출 + 단권화',short:'2021 기출',start:'2026-08-08',end:'2026-08-08',ideal:'주말 풀공부',theory:'2021 풀이',problem:'여백 메모',hours:'단권화',color:'#0F766E'},
+  {name:'2019~2020 기출 확장',short:'19~20 기출',start:'2026-08-09',end:'2026-08-09',ideal:'주말 풀공부',theory:'과년도 확장',problem:'7개년 1회독',hours:'약점 추출',color:'#0EA5E9'},
+  {name:'2022~2025 오답 2회독',short:'오답 2회독',start:'2026-08-10',end:'2026-08-14',ideal:'평일 5일',theory:'틀린 문제만',problem:'재풀이',hours:'2회독',color:'#F59E0B'},
+  {name:'2019~2021 오답 + 공식노트',short:'오답/공식',start:'2026-08-15',end:'2026-08-15',ideal:'주말 풀공부',theory:'오답 재풀이',problem:'공식노트',hours:'실수 정리',color:'#EA580C'},
+  {name:'고난도·전기일반 공식 암기',short:'고난도',start:'2026-08-16',end:'2026-08-16',ideal:'주말 풀공부',theory:'2번 틀린 문제',problem:'공식 완전암기',hours:'약점 봉합',color:'#DC2626'},
+  {name:'법규·시설 숫자 기준 최종 점검',short:'숫자기준',start:'2026-08-17',end:'2026-08-20',ideal:'평일 4일',theory:'법규 숫자',problem:'시설 기준',hours:'최종 암기',color:'#D97706'},
+  {name:'헷갈리는 문제 빠른 3회독',short:'빠른 3회독',start:'2026-08-21',end:'2026-08-21',ideal:'평일 저녁',theory:'자주 틀림',problem:'오답 압축',hours:'전날 자료',color:'#7C2D12'},
+  {name:'시험 전날 전체 눈도장',short:'전날 점검',start:'2026-08-22',end:'2026-08-22',ideal:'시험 전날',theory:'7개년 전체',problem:'문제와 답 체크',hours:'무리 금지',color:'#111827'},
+  {name:'시험 당일 초압축 회독',short:'시험 당일',start:'2026-08-23',end:'2026-08-23',ideal:'시험 당일',theory:'초스피드 기억법',problem:'오답노트',hours:'컨디션 유지',color:'#2563EB'}
 ];
 
 let cats = [
@@ -1401,19 +1412,19 @@ let cats = [
 
 let sched = {
   weekday:[
-    {catId:'rest',start:'18:30',end:'19:30',title:'퇴근 · 저녁 · 준비',desc:'저녁 먹고 책상 앉기까지. 공부 시작은 19:30 고정'},
-    {catId:'theory',start:'19:30',end:'20:45',title:'전기기사 이론강의',desc:'현재 과목 강의 2강 목표. 배속보다 이해 우선'},
+    {catId:'rest',start:'18:30',end:'19:30',title:'퇴근 · 저녁 · 준비',desc:'밥 먹고 책상 앉기까지. 공부 시작은 19:30 고정'},
+    {catId:'theory',start:'19:30',end:'20:45',title:'소방설비기사 오늘 진도',desc:'그날 범위 이론 또는 기출 1블록 완주'},
     {catId:'rest',start:'20:45',end:'21:00',title:'짧은 휴식',desc:'자리 이탈, 물 한 잔, 스트레칭'},
-    {catId:'practice',start:'21:00',end:'22:00',title:'예제 · 기출 적용',desc:'강의 단원 문제 20~30문제 또는 CBT 기출'},
-    {catId:'review',start:'22:00',end:'22:20',title:'오답 · 공식 암기',desc:'틀린 문제 3개만 정리하고 공식 5개 반복'}
+    {catId:'practice',start:'21:00',end:'22:00',title:'기출 · 계산 적용',desc:'오늘 범위 문제 풀이와 해설 표시'},
+    {catId:'review',start:'22:00',end:'22:20',title:'오답 · 숫자 암기',desc:'틀린 문제 3개와 법규/시설 숫자만 짧게 반복'}
   ],
   weekend:[
-    {catId:'theory',start:'09:30',end:'12:00',title:'오전 집중 강의',desc:'이론 3~4강 또는 문제풀이 강의 2강'},
+    {catId:'theory',start:'09:30',end:'12:00',title:'오전 핵심 이론',desc:'암기 과목은 키워드, 계산 과목은 공식 중심'},
     {catId:'rest',start:'12:00',end:'13:30',title:'점심 · 휴식',desc:'낮잠 20분까지 허용'},
-    {catId:'practice',start:'13:30',end:'15:30',title:'기출 1회차 풀이',desc:'시간 재고 풀기. 틀려도 멈추지 않기'},
-    {catId:'rest',start:'15:30',end:'16:00',title:'긴 휴식',desc:'산책 또는 카페 이동'},
-    {catId:'review',start:'16:00',end:'18:00',title:'오답노트 · 약점 보강',desc:'틀린 단원 강의 재확인, 공식 암기'},
-    {catId:'practice',start:'20:00',end:'21:00',title:'가벼운 복습',desc:'오늘 푼 문제 중 다시 볼 것만 체크'}
+    {catId:'practice',start:'13:30',end:'16:00',title:'기출 집중 풀이',desc:'시간 재고 풀고 바로 채점'},
+    {catId:'rest',start:'16:00',end:'16:30',title:'긴 휴식',desc:'산책 또는 카페 이동'},
+    {catId:'review',start:'16:30',end:'18:00',title:'오답 단권화',desc:'틀린 이유와 암기 기준을 교재 여백에 압축'},
+    {catId:'practice',start:'20:00',end:'21:00',title:'가벼운 회독',desc:'오늘 표시한 문제와 초스피드 기억법만 다시 보기'}
   ]
 };
 
@@ -1454,7 +1465,7 @@ let goalData = {};
 let selectedGoalDate = null;
 
 let ddayList = [
-  {name:'전기기사 필기',date:'2025-03-02',color:'#2563EB'},
+  {name:'소방설비기사 필기',date:'2026-08-23',color:'#2563EB'},
   {name:'부동산 청약',date:'2025-12-31',color:'#059669'},
 ];
 let ddayPickColor = PALETTE[0];
@@ -1600,35 +1611,120 @@ function studyDaysBetween(a,b){return Math.round((studyDate(b)-studyDate(a))/864
 function studyInRange(d,start,end){const t=d.getTime();return t>=studyDate(start).getTime()&&t<=studyDate(end).getTime();}
 function studyFmtDate(str){const d=studyDate(str);return (d.getMonth()+1)+'/'+d.getDate();}
 function getStudyPhase(d=TODAY){
-  return ELECTRICIAN_PHASES.find(p=>studyInRange(d,p.start,p.end)) || (d<studyDate(ELECTRICIAN_PLAN_START)?ELECTRICIAN_PHASES[0]:ELECTRICIAN_PHASES[ELECTRICIAN_PHASES.length-1]);
+  return FIRE_PHASES.find(p=>studyInRange(d,p.start,p.end)) || (d<studyDate(FIRE_PLAN_START)?FIRE_PHASES[0]:FIRE_PHASES[FIRE_PHASES.length-1]);
 }
 function getStudySubject(d=TODAY){
-  return ELECTRICIAN_SUBJECTS.find(s=>studyInRange(d,s.start,s.end)) || null;
+  return FIRE_SUBJECTS.find(s=>studyInRange(d,s.start,s.end)) || null;
 }
 function getStudyPlanText(d=TODAY){
-  const phase=getStudyPhase(d), subject=getStudySubject(d);
+  const key=dateKey(d);
   const isWE=d.getDay()===0||d.getDay()===6;
-  if(phase.id==='final'){
-    return isWE
-      ? [{time:'09:30',title:'CBT 모의고사 1회',desc:'실전처럼 시간 재고 풀기'},{time:'13:30',title:'오답 TOP 30',desc:'틀린 이유와 공식만 압축 정리'},{time:'20:00',title:'공식·법규 암기',desc:'전기설비기준 숫자 암기'}]
-      : [{time:'19:30',title:'CBT 40문제',desc:'시간 제한 걸고 풀기'},{time:'21:00',title:'오답 10개 정리',desc:'다음날 다시 볼 문제 표시'},{time:'22:00',title:'공식 5개 암기',desc:'잠들기 전 짧게 반복'}];
+  const weekdayCore=[
+    {time:'19:30',catId:'theory',title:'소방설비기사 오늘 진도',desc:'퇴근 후 한 블록만 확실히 끝내기'},
+    {time:'21:00',catId:'practice',title:'기출 · 계산 적용',desc:'풀면서 막힌 문제는 표시하고 오래 붙잡지 않기'},
+    {time:'22:00',catId:'review',title:'오답 · 숫자 암기',desc:'틀린 문제 3개와 숫자 기준만 짧게 반복'}
+  ];
+  const plans={
+    '2026-07-26':[
+      {time:'09:30',catId:'theory',title:'제1편 소방원론 1회독',desc:'연소·화재·소화 키워드 위주로 빠르게 눈에 익히기'},
+      {time:'13:30',catId:'theory',title:'제2편 소방관계법규 1회독',desc:'법규 숫자와 기준은 표시만 하고 전체 흐름 잡기'},
+      {time:'16:00',catId:'review',title:'초스피드 기억법 1회독',desc:'암기 과목은 외우려 하기보다 반복할 키워드 표시'}
+    ],
+    '2026-08-01':[
+      {time:'09:30',catId:'review',title:'1~4편 핵심 개념 최종 점검',desc:'원론·법규·전기일반·시설 구조 핵심만 빠르게 훑기'},
+      {time:'13:30',catId:'practice',title:'2025년 최신 기출 맛보기',desc:'1회차를 실제 CBT 느낌으로 풀어 유형 적응'},
+      {time:'16:00',catId:'review',title:'틀린 문제 표시',desc:'깊게 정리하기보다 다음 회독에서 다시 볼 문제만 체크'}
+    ],
+    '2026-08-02':[
+      {time:'09:30',catId:'practice',title:'2025년 기출 풀이',desc:'채점 후 해설까지 한 번에 보기'},
+      {time:'13:30',catId:'practice',title:'2024년 기출 풀이',desc:'최근 유형과 반복되는 선택지 표현 익히기'},
+      {time:'16:30',catId:'review',title:'CBT 유형 메모',desc:'자주 틀린 과목과 숫자 기준만 따로 표시'}
+    ],
+    '2026-08-08':[
+      {time:'09:30',catId:'practice',title:'2021년 기출 풀이',desc:'최근 기출 1회독 마지막 구간'},
+      {time:'13:30',catId:'review',title:'틀린 문제 단권화',desc:'교재 여백에 틀린 이유와 정답 키워드 압축'},
+      {time:'16:30',catId:'review',title:'빈출 키워드 정리',desc:'법규 숫자와 시설 기준을 다시 볼 목록으로 만들기'}
+    ],
+    '2026-08-09':[
+      {time:'09:30',catId:'practice',title:'2020년 기출 풀이',desc:'과년도까지 넓혀 낯선 표현에 적응'},
+      {time:'13:30',catId:'practice',title:'2019년 기출 풀이',desc:'7개년 기출 1회독 완료 체크'},
+      {time:'16:30',catId:'review',title:'약점 TOP 10 뽑기',desc:'2회독에서 다시 풀 문제만 추려두기'}
+    ],
+    '2026-08-15':[
+      {time:'09:30',catId:'practice',title:'2019~2021 오답 재풀이',desc:'틀렸던 문제만 다시 풀고 해설 확인'},
+      {time:'13:30',catId:'review',title:'전기일반 공식 오답노트',desc:'직류·교류·자동제어 계산 실수 패턴 정리'},
+      {time:'16:30',catId:'review',title:'계산 공식 반복',desc:'공식은 문제 옆에 바로 떠오르게 짧게 반복'}
+    ],
+    '2026-08-16':[
+      {time:'09:30',catId:'practice',title:'2번 이상 틀린 고난도 문제',desc:'버릴 문제와 가져갈 문제를 구분'},
+      {time:'13:30',catId:'review',title:'전기일반 공식 완전 암기',desc:'계산 공식과 단위 변환을 손으로 다시 적기'},
+      {time:'16:30',catId:'review',title:'최종 약점 봉합',desc:'시험 전까지 볼 오답노트만 남기기'}
+    ],
+    '2026-08-21':[
+      {time:'19:30',catId:'practice',title:'헷갈리는 문제 빠른 3회독',desc:'자주 틀린 문제만 속도감 있게 다시 풀기'},
+      {time:'21:00',catId:'review',title:'오답노트 압축',desc:'시험 전날 볼 자료만 남기고 나머지는 덜어내기'},
+      {time:'22:00',catId:'review',title:'숫자 기준 최종 체크',desc:'법규와 시설 기준 숫자만 짧게 반복'}
+    ],
+    '2026-08-22':[
+      {time:'09:30',catId:'review',title:'7개년 전체 문제·답 눈도장',desc:'교재 안내대로 문제와 정답 체크 중심으로 빠르게 보기'},
+      {time:'13:30',catId:'review',title:'초스피드 기억법 회독',desc:'암기 키워드는 새로 외우기보다 익숙하게 만들기'},
+      {time:'18:00',catId:'rest',title:'컨디션 정리',desc:'필요할 때만 밤샘 복습. 기본은 시험 컨디션 우선'}
+    ],
+    '2026-08-23':[
+      {time:'이동 중',catId:'review',title:'초스피드 기억법만 회독',desc:'새 내용 금지. 헷갈리는 키워드만 보기'},
+      {time:'시험 전',catId:'review',title:'오답노트 마지막 확인',desc:'자주 틀린 문제와 숫자 기준만 집중'},
+      {time:'입실 전',catId:'rest',title:'준비물·컨디션 체크',desc:'신분증, 수험표, 계산기, 물. 마음은 가볍게'}
+    ]
+  };
+  if(plans[key])return plans[key];
+  if(studyInRange(d,'2026-07-27','2026-07-29')){
+    return [
+      {time:'19:30',catId:'theory',title:'제3편 소방전기일반 공식 정독',desc:'직류·교류·자동제어 필수 계산 공식 정리'},
+      {time:'21:00',catId:'practice',title:'계산 예제 적용',desc:'공식이 문제에서 어떻게 쓰이는지 바로 확인'},
+      {time:'22:00',catId:'review',title:'공식 노트 압축',desc:'헷갈린 공식과 단위만 짧게 적기'}
+    ];
   }
-  if(phase.id==='practice'){
-    return isWE
-      ? [{time:'09:30',title:'문제풀이 강의 2강',desc:'헷갈린 단원만 강의로 보강'},{time:'13:30',title:'기출 1회분',desc:'채점까지 한 번에 끝내기'},{time:'16:00',title:'오답노트',desc:'과목별 약점 3개만 뽑기'}]
-      : [{time:'19:30',title:'문제풀이 강의 1~2강',desc:'퇴근 후에는 양보다 완주'},{time:'21:00',title:'기출 20~30문제',desc:'틀린 문제는 바로 표시'},{time:'22:00',title:'오답 3개 정리',desc:'내일 볼 것만 남기기'}];
+  if(studyInRange(d,'2026-07-30','2026-07-31')){
+    return [
+      {time:'19:30',catId:'theory',title:'제4편 소방전기시설 구조 및 원리',desc:'경보설비·피난구조설비 주요 설치기준 정독'},
+      {time:'21:00',catId:'review',title:'설치기준 숫자 암기',desc:'거리·높이·수량처럼 자주 나오는 기준 표시'},
+      {time:'22:00',catId:'practice',title:'단원 문제 적용',desc:'기준을 바로 문제에 대입해 보기'}
+    ];
   }
-  const label=subject?subject.short:'이론';
-  return isWE
-    ? [{time:'09:30',title:label+' 이론 3~4강',desc:'오전 집중력으로 진도 밀기'},{time:'13:30',title:label+' 단원문제',desc:'강의 직후 바로 적용'},{time:'16:00',title:'오답·공식 정리',desc:'헷갈린 공식만 노트에 남기기'}]
-    : [{time:'19:30',title:label+' 이론 2강',desc:'강의 듣고 바로 예제 표시'},{time:'21:00',title:label+' 예제 20문제',desc:'어려운 문제는 오래 붙잡지 않기'},{time:'22:00',title:'공식 5개 암기',desc:'짧게 반복하고 종료'}];
+  if(studyInRange(d,'2026-08-03','2026-08-07')){
+    return [
+      {time:'19:30',catId:'practice',title:'2023~2022년 기출 1~1.5회차',desc:'하루 목표량을 풀고 바로 채점'},
+      {time:'21:00',catId:'review',title:'오답 해설 공부',desc:'틀린 이유를 교재 여백에 짧게 남기기'},
+      {time:'22:00',catId:'review',title:'헷갈린 기준 메모',desc:'법규 숫자와 시설 기준은 따로 표시'}
+    ];
+  }
+  if(studyInRange(d,'2026-08-10','2026-08-14')){
+    return [
+      {time:'19:30',catId:'practice',title:'2022~2025 틀린 문제 재풀이',desc:'2회독은 맞힌 문제보다 틀린 문제 중심'},
+      {time:'21:00',catId:'review',title:'오답 해설 재확인',desc:'같은 이유로 다시 틀렸는지 체크'},
+      {time:'22:00',catId:'review',title:'2회독 완료 표시',desc:'다음 리밸런싱용 약점 문제만 남기기'}
+    ];
+  }
+  if(studyInRange(d,'2026-08-17','2026-08-20')){
+    return [
+      {time:'19:30',catId:'review',title:'소방관계법규 숫자 암기',desc:'벌칙·기준·기간 등 숫자 중심 최종 점검'},
+      {time:'21:00',catId:'review',title:'전기시설 구조원리 기준 암기',desc:'경보설비·피난구조설비 설치기준 반복'},
+      {time:'22:00',catId:'practice',title:'헷갈린 문제만 빠르게 확인',desc:'새 문제보다 기존 오답을 정확히 정리'}
+    ];
+  }
+  if(d<studyDate(FIRE_PLAN_START)){
+    return [
+      {time:'준비',catId:'review',title:'소방설비기사 플랜 준비',desc:'7/26부터 시작. 교재와 기출 자료만 미리 정리'}
+    ];
+  }
+  return isWE ? plans['2026-08-16'] : weekdayCore;
 }
-function buildElectricianGoals(){
+function buildFireGoals(){
   const out={};
-  const start=studyDate(ELECTRICIAN_PLAN_START), end=studyDate('2026-08-21');
+  const start=studyDate(FIRE_PLAN_START), end=studyDate(FIRE_EXAM_DATE);
   for(let d=new Date(start);d<=end;d.setDate(d.getDate()+1)){
     const key=dateKey(d);
-    out[key]=getStudyPlanText(new Date(d)).map((t,i)=>({text:t.title,catId:i===0?'theory':i===1?'practice':'review',done:false,time:t.time,desc:t.desc,plannedDate:key,sequence:i}));
+    out[key]=getStudyPlanText(new Date(d)).map((t,i)=>({text:t.title,catId:t.catId||(i===0?'theory':i===1?'practice':'review'),done:false,time:t.time,desc:t.desc,plannedDate:key,sequence:i}));
   }
   return out;
 }
@@ -1636,8 +1732,8 @@ function getStudyGoalBase(key,idx){
   const plans=getStudyPlanText(studyDate(key));
   return plans[idx]||{};
 }
-function syncElectricianGoalMetadata(){
-  const generated=buildElectricianGoals();
+function syncFireGoalMetadata(){
+  const generated=buildFireGoals();
   let changed=false;
   Object.entries(generated).forEach(([key,items])=>{
     if(!goalData[key]){goalData[key]=items;changed=true;return;}
@@ -1651,7 +1747,7 @@ function syncElectricianGoalMetadata(){
   return changed;
 }
 function getStudyCompletionStats(){
-  const generated=buildElectricianGoals();
+  const generated=buildFireGoals();
   let total=0,done=0,days=0,doneDays=0;
   Object.keys(generated).sort().forEach(key=>{
     const arr=goalData[key]||generated[key]||[];
@@ -1665,15 +1761,17 @@ function getStudyCompletionStats(){
   return {total,done,days,doneDays,pct:total?Math.round(done/total*100):0};
 }
 function getAdaptiveStudyQueue(target=TODAY){
-  const start=studyDate(ELECTRICIAN_PLAN_START);
-  const planEnd=studyDate('2026-08-21');
-  const end=target<start?start:(target>planEnd?planEnd:target);
+  const start=studyDate(FIRE_PLAN_START);
+  const planEnd=studyDate(FIRE_EXAM_DATE);
+  const isBeforeStart=target<start;
+  const end=isBeforeStart?start:(target>planEnd?planEnd:target);
+  const generated=buildFireGoals();
   for(let d=new Date(start);d<=end;d.setDate(d.getDate()+1)){
     const key=dateKey(d);
-    const arr=goalData[key]||buildElectricianGoals()[key]||[];
+    const arr=goalData[key]||generated[key]||[];
     const items=arr.map((g,i)=>({goal:g,index:i,base:getStudyGoalBase(key,i)})).filter(x=>!x.goal.done);
     if(items.length){
-      return {key,date:new Date(d),items,delay:Math.max(0,studyDaysBetween(key,dateKey(target))),isToday:key===dateKey(target)};
+      return {key,date:new Date(d),items,delay:isBeforeStart?0:Math.max(0,studyDaysBetween(key,dateKey(target))),isToday:key===dateKey(target),upcoming:isBeforeStart};
     }
   }
   return null;
@@ -1683,7 +1781,7 @@ function formatStudyDayLabel(d){
 }
 
 function getStudyVisibleStartDate(){
-  const planStart=studyDate(ELECTRICIAN_PLAN_START);
+  const planStart=studyDate(FIRE_PLAN_START);
   return TODAY<planStart?new Date(planStart):new Date(TODAY);
 }
 function ensureStudySelectedDate(){
@@ -1691,7 +1789,7 @@ function ensureStudySelectedDate(){
   if(!selectedGoalDate||studyDate(selectedGoalDate)<min)selectedGoalDate=dateKey(min);
 }
 function cleanupPreStartStudyGoals(){
-  const start=studyDate(ELECTRICIAN_PLAN_START);
+  const start=studyDate(FIRE_PLAN_START);
   let changed=false;
   Object.keys(goalData).forEach(key=>{
     const d=studyDate(key);
@@ -1708,40 +1806,43 @@ function cleanupPreStartStudyGoals(){
   return changed;
 }
 
-function ensureElectricianPlanState(){
+function ensureFirePlanState(){
   if(studyPlanVersion>=STUDY_PLAN_VERSION)return false;
   cats.length=0;
   cats.push(
-    {id:'theory',label:'이론강의',color:'#2563EB'},
-    {id:'practice',label:'문제풀이',color:'#059669'},
+    {id:'theory',label:'이론/개념',color:'#2563EB'},
+    {id:'practice',label:'기출풀이',color:'#059669'},
     {id:'review',label:'오답/암기',color:'#D97706'},
     {id:'rest',label:'휴식',color:'#9CA3AF'}
   );
   sched.weekday=[
-    {catId:'rest',start:'18:30',end:'19:30',title:'퇴근 · 저녁 · 준비',desc:'저녁 먹고 책상 앉기까지. 공부 시작은 19:30 고정'},
-    {catId:'theory',start:'19:30',end:'20:45',title:'전기기사 이론강의',desc:'현재 과목 강의 2강 목표. 배속보다 이해 우선'},
+    {catId:'rest',start:'18:30',end:'19:30',title:'퇴근 · 저녁 · 준비',desc:'밥 먹고 책상 앉기까지. 공부 시작은 19:30 고정'},
+    {catId:'theory',start:'19:30',end:'20:45',title:'소방설비기사 오늘 진도',desc:'그날 범위 이론 또는 기출 1블록 완주'},
     {catId:'rest',start:'20:45',end:'21:00',title:'짧은 휴식',desc:'자리 이탈, 물 한 잔, 스트레칭'},
-    {catId:'practice',start:'21:00',end:'22:00',title:'예제 · 기출 적용',desc:'강의 단원 문제 20~30문제 또는 CBT 기출'},
-    {catId:'review',start:'22:00',end:'22:20',title:'오답 · 공식 암기',desc:'틀린 문제 3개만 정리하고 공식 5개 반복'}
+    {catId:'practice',start:'21:00',end:'22:00',title:'기출 · 계산 적용',desc:'오늘 범위 문제 풀이와 해설 표시'},
+    {catId:'review',start:'22:00',end:'22:20',title:'오답 · 숫자 암기',desc:'틀린 문제 3개와 법규/시설 숫자만 짧게 반복'}
   ];
   sched.weekend=[
-    {catId:'theory',start:'09:30',end:'12:00',title:'오전 집중 강의',desc:'이론 3~4강 또는 문제풀이 강의 2강'},
+    {catId:'theory',start:'09:30',end:'12:00',title:'오전 핵심 이론',desc:'암기 과목은 키워드, 계산 과목은 공식 중심'},
     {catId:'rest',start:'12:00',end:'13:30',title:'점심 · 휴식',desc:'낮잠 20분까지 허용'},
-    {catId:'practice',start:'13:30',end:'15:30',title:'기출 1회차 풀이',desc:'시간 재고 풀기. 틀려도 멈추지 않기'},
-    {catId:'rest',start:'15:30',end:'16:00',title:'긴 휴식',desc:'산책 또는 카페 이동'},
-    {catId:'review',start:'16:00',end:'18:00',title:'오답노트 · 약점 보강',desc:'틀린 단원 강의 재확인, 공식 암기'},
-    {catId:'practice',start:'20:00',end:'21:00',title:'가벼운 복습',desc:'오늘 푼 문제 중 다시 볼 것만 체크'}
+    {catId:'practice',start:'13:30',end:'16:00',title:'기출 집중 풀이',desc:'시간 재고 풀고 바로 채점'},
+    {catId:'rest',start:'16:00',end:'16:30',title:'긴 휴식',desc:'산책 또는 카페 이동'},
+    {catId:'review',start:'16:30',end:'18:00',title:'오답 단권화',desc:'틀린 이유와 암기 기준을 교재 여백에 압축'},
+    {catId:'practice',start:'20:00',end:'21:00',title:'가벼운 회독',desc:'오늘 표시한 문제와 초스피드 기억법만 다시 보기'}
   ];
-  const generated=buildElectricianGoals();
+  const generated=buildFireGoals();
   Object.keys(generated).forEach(k=>goalData[k]=generated[k]);
-  const exam=ddayList.find(d=>d.name.includes('전기기사'));
-  if(exam){exam.name='전기기사 필기';exam.date=ELECTRICIAN_EXAM_DATE;exam.color='#2563EB';}
-  else ddayList.unshift({name:'전기기사 필기',date:ELECTRICIAN_EXAM_DATE,color:'#2563EB'});
+  const examName='소방설비기사 필기';
+  const match=d=>d.name.includes('전기기사')||d.name.includes('소방설비기사');
+  let exam=ddayList.find(match);
+  if(exam){exam.name=examName;exam.date=FIRE_EXAM_DATE;exam.color='#2563EB';}
+  else{exam={name:examName,date:FIRE_EXAM_DATE,color:'#2563EB'};ddayList.unshift(exam);}
+  ddayList=ddayList.filter((d,i)=>!match(d)||d===exam||i===ddayList.indexOf(exam));
   studyPlanVersion=STUDY_PLAN_VERSION;
   return true;
 }
-function renderElectricianBoard(){
-  const exam=studyDate(ELECTRICIAN_EXAM_DATE);
+function renderFireBoard(){
+  const exam=studyDate(FIRE_EXAM_DATE);
   const left=Math.max(0,Math.ceil((exam-TODAY)/86400000));
   const stats=getStudyCompletionStats();
   const queue=getAdaptiveStudyQueue(TODAY);
@@ -1750,21 +1851,21 @@ function renderElectricianBoard(){
   const delay=queue?queue.delay:0;
   const set=(id,txt)=>{const el=document.getElementById(id);if(el)el.textContent=txt;};
   set('study-exam-dday','D-'+left);
-  set('study-exam-sub','실제 진도 '+stats.done+'/'+stats.total+'개 완료 · '+(delay>0?'계획보다 '+delay+'일 밀림':'계획 정상'));
+  set('study-exam-sub','실제 진도 '+stats.done+'/'+stats.total+'개 완료 · '+(queue&&queue.upcoming?'7/26 시작 예정':delay>0?'계획보다 '+delay+'일 밀림':'계획 정상'));
   const pg=document.getElementById('study-plan-progress');if(pg)pg.style.width=stats.pct+'%';
-  set('study-current-phase',phase.name.replace(/^\d단계\s*/,''));
-  set('study-phase-caption',(subject?subject.short+' · ':'')+(delay>0?'밀린 계획부터 처리 중':phase.desc));
+  set('study-current-phase',phase.name);
+  set('study-phase-caption',(subject?subject.short+' · ':'')+(queue&&queue.upcoming?'시작 전 미리보기':delay>0?'밀린 계획부터 처리 중':phase.desc));
   const dt=document.getElementById('study-today-date');
   if(dt){
     const todayLabel=(TODAY.getMonth()+1)+'월 '+TODAY.getDate()+'일 '+DAYS_KO[TODAY.getDay()]+'요일';
     dt.textContent=queue
-      ? todayLabel+' · '+(delay>0?formatStudyDayLabel(queue.date)+' 계획 이어가기':'오늘 계획')
+      ? todayLabel+' · '+(queue.upcoming?formatStudyDayLabel(queue.date)+' 시작 예정':delay>0?formatStudyDayLabel(queue.date)+' 계획 이어가기':'오늘 계획')
       : todayLabel+' · 계획 완료';
   }
   const tasks=document.getElementById('study-today-task-list');
   if(tasks){
     if(!queue){
-      tasks.innerHTML='<div class="today-task done-empty"><div><div class="today-task-title">오늘까지 밀린 계획 없음</div><div class="today-task-desc">체크 탭 기준으로 현재까지 잡힌 전기기사 계획을 모두 완료했어요.</div><div class="today-task-meta"><span class="today-task-chip ok">계획 정상</span></div></div></div>';
+      tasks.innerHTML='<div class="today-task done-empty"><div><div class="today-task-title">오늘까지 밀린 계획 없음</div><div class="today-task-desc">체크 탭 기준으로 현재까지 잡힌 소방설비기사 계획을 모두 완료했어요.</div><div class="today-task-meta"><span class="today-task-chip ok">계획 정상</span></div></div></div>';
     }else{
       const dayLabel=formatStudyDayLabel(queue.date);
       tasks.innerHTML=queue.items.map(({goal,index,base})=>{
@@ -1772,19 +1873,20 @@ function renderElectricianBoard(){
         const title=escapeHtml(goal.text||base.title||'공부');
         const desc=escapeHtml(goal.desc||base.desc||'체크 탭에서 완료하면 다음 계획으로 넘어갑니다.');
         const carry=!queue.isToday;
+        const chip=queue.upcoming?'시작 예정':carry?'밀린 계획':'오늘 계획';
         return '<div class="today-task '+(carry?'carryover':'')+'">'
           +'<div class="today-task-time">'+(carry?dayLabel:time)+'<small>'+(carry?time:'오늘')+'</small></div>'
           +'<div><div class="today-task-title">'+title+'</div><div class="today-task-desc">'+desc+'</div>'
-          +'<div class="today-task-meta"><span class="today-task-chip '+(carry?'warn':'ok')+'">'+(carry?'밀린 계획':'오늘 계획')+'</span><span class="today-task-chip">'+(index+1)+'번째 항목</span></div>'
-          +(carry?'<div class="study-delay-note">'+queue.delay+'일 밀림 · 완료 체크하면 다음 날짜 계획으로 넘어갑니다.</div>':'')
+          +'<div class="today-task-meta"><span class="today-task-chip '+(queue.upcoming?'ok':carry?'warn':'ok')+'">'+chip+'</span><span class="today-task-chip">'+(index+1)+'번째 항목</span></div>'
+          +(queue.upcoming?'<div class="study-delay-note">내일부터 시작하는 1주차 계획 미리보기예요.</div>':carry&&queue.delay>0?'<div class="study-delay-note">'+queue.delay+'일 밀림 · 완료 체크하면 다음 날짜 계획으로 넘어갑니다.</div>':'')
           +'</div></div>';
       }).join('');
     }
   }
   const rail=document.getElementById('study-phase-rail');
-  if(rail)rail.innerHTML=ELECTRICIAN_PHASES.map(p=>'<div class="phase-chip '+(p.id===phase.id?'active':'')+'"><span>'+studyFmtDate(p.start)+'-'+studyFmtDate(p.end)+'</span><strong>'+p.name+'</strong></div>').join('');
+  if(rail)rail.innerHTML=FIRE_PHASES.map(p=>'<div class="phase-chip '+(p.id===phase.id?'active':'')+'"><span>'+studyFmtDate(p.start)+'-'+studyFmtDate(p.end)+'</span><strong>'+p.name+'</strong></div>').join('');
   const roadmap=document.getElementById('study-subject-roadmap');
-  if(roadmap)roadmap.innerHTML=ELECTRICIAN_SUBJECTS.map(s=>{
+  if(roadmap)roadmap.innerHTML=FIRE_SUBJECTS.map(s=>{
     const active=subject&&subject.name===s.name;
     const days=Math.max(1,studyDaysBetween(s.start,s.end)+1);
     const elapsed=effectiveDate<studyDate(s.start)?0:effectiveDate>studyDate(s.end)?days:Math.max(1,studyDaysBetween(s.start,dateKey(effectiveDate))+1);
@@ -1799,7 +1901,7 @@ function renderElectricianBoard(){
   }).join('');
 }
 function renderStudyDashboard(){
-  renderElectricianBoard();
+  renderFireBoard();
   const todayKey=(TODAY.getDay()===0||TODAY.getDay()===6)?'weekend':'weekday';
   const t=getStudyTotals(todayKey);
   const todayGoals=goalData[dateKey(TODAY)]||[];
@@ -2053,7 +2155,7 @@ function renderCalendar(){
       const tm=sc.reduce((sum,b)=>b.catId==='rest'?sum:sum+blkMins(b),0);
       const chip=document.createElement('div');
       chip.className='cal-plan-chip';
-      chip.innerHTML='<span class="cal-phase-dot" style="background:'+phase.color+'"></span>'+(subject?subject.short:phase.name.replace(/^\d단계\s*/,''));
+      chip.innerHTML='<span class="cal-phase-dot" style="background:'+phase.color+'"></span>'+(subject?subject.short:phase.name.replace(/^\d+주차\s*/,''));
       cell.appendChild(chip);
       if(tm>0){const t=document.createElement('div');t.className='cal-tot';t.textContent=fmtH(tm);cell.appendChild(t);}
       cell.onclick=()=>openCalModal(yr,mon,date,dow);
@@ -2085,7 +2187,7 @@ function renderGoalsDateList(){
     const done=goals.filter(g=>g.done).length;
     const isWE=d.getDay()===0||d.getDay()===6;
     const isToday=dateKey(d)===dateKey(TODAY);
-    const isPlanStart=dateKey(d)===ELECTRICIAN_PLAN_START;
+    const isPlanStart=dateKey(d)===FIRE_PLAN_START;
     const btn=document.createElement('button');
     btn.className='gd-btn'+(key===selectedGoalDate?' active':'')+(isWE?' weekend':'')+(isToday?' is-today':'');
     btn.innerHTML=`
@@ -3322,8 +3424,8 @@ async function init(){
   ensureActiveMonthSnapshot();
   const mealPlanChanged=normalizeMealPlan();
   const debtAutoChanged=applyDebtAutoPayments();
-  const studyPlanChanged=ensureElectricianPlanState();
-  const studyCarryoverChanged=syncElectricianGoalMetadata();
+  const studyPlanChanged=ensureFirePlanState();
+  const studyCarryoverChanged=syncFireGoalMetadata();
   const studyStartCleanupChanged=cleanupPreStartStudyGoals();
   syncActiveMonthSnapshot();
   showSaveStatus(loaded?'saved':'idle');
