@@ -19,7 +19,7 @@
 <div id="view"></div>
 <form id="editor" hidden>
 <h2>루틴 수정</h2><p class="hint">수정 내용은 이 기기의 현재 브라우저에 저장됩니다. 작업 내용은 줄마다 한 항목입니다.</p>
-<div id="fields"></div><div class="actions"><button type="submit">저장</button><button type="button" class="secondary" id="cancel">취소</button></div>
+<div id="fields"></div><div class="actions"><button type="button" class="secondary" id="addDaily">매일 항목 추가</button><button type="button" class="secondary" id="addCycle">반복 항목 추가</button></div><div class="actions"><button type="submit">저장</button><button type="button" class="secondary" id="cancel">취소</button></div>
 </form>
 <noscript>루틴을 보려면 브라우저에서 JavaScript를 켜 주세요.</noscript>
 </main>
@@ -94,7 +94,7 @@ const dateLabel = new Intl.DateTimeFormat('ko-KR',{timeZone:'Asia/Seoul',month:'
 let routine = defaults;
 try {
   const saved = JSON.parse(localStorage.getItem(key));
-  if (Array.isArray(saved) && saved.length === defaults.length) routine = saved;
+  if (Array.isArray(saved) && saved.every(item => Array.isArray(item) && typeof item[0] === 'string' && typeof item[1] === 'string' && typeof item[2] === 'string' && Array.isArray(item[3]) && (item.length === 4 || (item.length === 6 && /^\d{4}-\d{2}-\d{2}$/.test(item[4]) && Number.isInteger(item[5]) && item[5] > 0)))) routine = saved;
 } catch {}
 function element(tag, content, className) {
   const node = document.createElement(tag);
@@ -125,6 +125,7 @@ function render() {
   ]) {
     const section = element('section');
     section.append(element('h2',title));
+    if (!entries.length) section.append(element('p','등록된 항목이 없습니다.','hint'));
     for (const [time, blog, mode, steps, start, interval] of entries) {
       const card = element('article',undefined,'card');
       const meta = element('div',undefined,'meta');
@@ -158,31 +159,56 @@ function editing(active) {
   get('edit').hidden = active;
   if (!active) get('edit').focus();
 }
+function addEditorCard([time,blog,mode,steps,start,interval]) {
+  const fields = get('fields');
+  const card = element('fieldset',undefined,'card');
+  card.append(element('legend',blog ? time+' '+blog : start ? '새 반복 항목' : '새 매일 항목'));
+  const row = element('div',undefined,'row');
+  row.append(field('시간','time',time,'time'),field('블로그','blog',blog));
+  card.append(row,field('진행 방식','mode',mode),field('작업 내용','steps',steps.join('\n'),'textarea'));
+  if (start) card.append(field('시작일','start',start,'date'),field('반복 간격 (일)','interval',interval,'number'));
+  const actions = element('div',undefined,'actions');
+  const remove = element('button','항목 삭제','secondary');
+  remove.type = 'button';
+  remove.onclick = () => {
+    const nextFocus = (card.nextElementSibling || card.previousElementSibling)?.querySelector('input') || get('addDaily');
+    card.remove();
+    nextFocus.focus();
+    get('status').textContent = '삭제할 항목을 반영하려면 저장해 주세요.';
+  };
+  actions.append(remove);
+  card.append(actions);
+  fields.append(card);
+  return card;
+}
 get('edit').onclick = () => {
   get('status').textContent = '';
-  const fields = get('fields');
-  fields.replaceChildren();
-  routine.forEach(([time,blog,mode,steps,start,interval],i) => {
-    const card = element('fieldset',undefined,'card');
-    card.append(element('legend',time+' '+blog));
-    const row = element('div',undefined,'row');
-    row.append(field('시간','time'+i,time,'time'),field('블로그','blog'+i,blog));
-    card.append(row,field('진행 방식','mode'+i,mode),field('작업 내용','steps'+i,steps.join('\n'),'textarea'));
-    if (start) card.append(field('시작일','start'+i,start,'date'),field('반복 간격 (일)','interval'+i,interval,'number'));
-    fields.append(card);
-  });
+  get('fields').replaceChildren();
+  routine.forEach(addEditorCard);
   editing(true);
-  get('editor').querySelector('input').focus();
+  (get('fields').querySelector('input') || get('addDaily')).focus();
 };
-get('cancel').onclick = () => editing(false);
+get('addDaily').onclick = () => {
+  get('status').textContent = '';
+  addEditorCard(['09:00','','직접',[]]).querySelector('input').focus();
+};
+get('addCycle').onclick = () => {
+  get('status').textContent = '';
+  addEditorCard(['09:00','','자동 · 어사이드',[],dayFormat.format(new Date()),10]).querySelector('input').focus();
+};
+get('cancel').onclick = () => {
+  get('status').textContent = '';
+  editing(false);
+};
 get('editor').onsubmit = event => {
   event.preventDefault();
-  const form = new FormData(event.currentTarget);
-  const value = (field,i) => form.get(field+i).trim();
-  const next = routine.map((item,i) => [
-    value('time',i),value('blog',i),value('mode',i),value('steps',i).split('\n').map(line => line.trim()).filter(Boolean),
-    ...(item[4] ? [value('start',i),Number(value('interval',i))] : [])
-  ]);
+  const next = Array.from(get('fields').children, card => {
+    const value = name => card.querySelector('[name="'+name+'"]').value.trim();
+    return [
+      value('time'),value('blog'),value('mode'),value('steps').split('\n').map(line => line.trim()).filter(Boolean),
+      ...(card.querySelector('[name="start"]') ? [value('start'),Number(value('interval'))] : [])
+    ];
+  });
   if (next.some(item => !item[1] || !item[2] || !item[3].length)) {
     get('status').textContent = '블로그 이름, 진행 방식, 작업 내용을 입력해 주세요.';
     return;
