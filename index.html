@@ -137,8 +137,9 @@ function ed(node, ph, onChange, opts = {}) {
   if (node.contentEditable !== 'plaintext-only') node.contentEditable = 'true';
   node.spellcheck = false;
   if (ph) node.dataset.ph = ph;
-  node.addEventListener('input', () => onChange(node.textContent.replace(/\n/g, ' ')));
-  node.addEventListener('blur', () => { node.textContent = node.textContent.replace(/\n/g, ' ').trim(); onChange(node.textContent); save(); });
+  let dirty = false;
+  node.addEventListener('input', () => { dirty = true; onChange(node.textContent.replace(/\n/g, ' ')); });
+  node.addEventListener('blur', () => { if (!dirty) return; dirty = false; node.textContent = node.textContent.replace(/\n/g, ' ').trim(); onChange(node.textContent); save(); });
   node.addEventListener('paste', e => { e.preventDefault(); document.execCommand('insertText', false, (e.clipboardData.getData('text/plain') || '').replace(/\s*\n\s*/g, ' ')); });
   node.addEventListener('keydown', e => {
     if (e.isComposing || e.keyCode === 229) return;
@@ -199,7 +200,7 @@ function render(focus) {
     const sync = () => { r.lines = [...body.querySelectorAll('.line')].map(p => p.textContent.replace(/\n/g, ' ')); };
     const makeLine = text => {
       const p = ed(el('p', text, 'line'), '내용', sync, {
-        onEnter: () => { const n = makeLine(''); p.after(n); sync(); caretEnd(n); },
+        onEnter: () => { const n = makeLine(''); p.after(n); sync(); save(); caretEnd(n); },
         onEmptyBack: () => {
           const all = body.querySelectorAll('.line'); if (all.length < 2) return;
           const prev = p.previousElementSibling && p.previousElementSibling.classList.contains('line') ? p.previousElementSibling : p.nextElementSibling;
