@@ -57,39 +57,41 @@ a{color:#1f6a50}
 const data = [
   {
     id: 'blog', label: '블로그',
-    chips: [['아침 자동 3건', 'c-auto'], ['퇴근 검수 12편', 'c-manual'], ['10일 사이클', 'c-ok']],
+    chips: [['아침 자동 2건', 'c-auto'], ['주간 분석 일시정지', 'c-wait'], ['퇴근 검수 13편', 'c-manual']],
     rows: [
-      { t: '05:30', who: '머니앤핏', badge: '자동', cls: 'b-', lines: ['고정 채팅방에서 키워드 10 · 제목 30 뽑기 → 매일 다른 키워드 3편', 'ChatGPT'] },
-      { t: '06:00', who: '머니앤핏 · 경제', badge: '자동', cls: 'b-', lines: ['6편 작성 → 네이버에 6편 임시저장', 'ChatGPT'] },
-      { t: '07:00', who: '스타온에어 · 연예인', badge: '자동', cls: 'b-', lines: ['아백으로 연예 가십 홈판용 6편', 'ChatGPT (아백 기본은 Claude)'] },
-      { t: '퇴근 후', who: '머니앤핏 · 스타온에어', badge: '직접', cls: 'b-manual', lines: ['6편씩 검수 · 사진 로고·워터마크 삭제 → 내일 날짜로 예약 발행', '머니앤핏 밀리면 19:00 아백 추가 (Claude)'] }
+      { t: '07:30', who: '머니앤핏', badge: '자동', cls: 'b-', lines: ['7편 작성: 지정주제 2 · 경제인물 · 주식기초 · 홈판 3', '홈판 소재는 슈츠비 · 플라잉머니 최신 글 · 네이트판 사연', '로컬 링크에 올리고 텔레그램 알림 (네이버 접속 안 함)', 'Claude'] },
+      { t: '08:30', who: '스타온에어 · 연예인', badge: '자동', cls: 'b-', lines: ['연예뉴스 훑어보고 눈길 가는 기사로 6편 작성', '로컬 · 휴대폰 링크에 올림 (네이버 로그인 안 함)', 'Claude'] },
+      { t: '일 06:00', who: '머니앤핏 분석방', badge: '일시정지', cls: 'b-wait', lines: ['다음 주 일반글 키워드 28개 → 글쓰기방 전달 (제목은 글쓰기방이 작성)', '12/14 루틴 자리 때문에 정지 · 12/21~27 키워드는 다시 켜거나 직접 요청'] },
+      { t: '퇴근 후', who: '머니앤핏 · 스타온에어', badge: '직접', cls: 'b-manual', lines: ['로컬 링크에서 검수 → 승현 확인', '네이버에 직접 붙여넣어 임시저장 → 예약 발행', '고칠 문장은 글쓰기방에 말하면 수정하고 학습노트에 반영'] }
     ],
-    foot: '10일 사이클 · 2026-12-07 시작 · 다음 {cycle}'
+    foot: '자동 루틴은 무료 플랜이라 최대 3개 · 지금: 머니앤핏 7편 · 스타온에어 6편 · 쓰레드 재시작(12/19 1회)'
   },
   {
     id: 'travel', label: '여행 쇼츠',
-    chips: [['숙소픽 · KSP', 'c-ok'], ['4곳 동시 업로드', 'c-auto'], ['스레드 복구 중', 'c-bad'], ['KSP 유튜브 재시도', 'c-wait']],
-    flow: ['지시 있을 때만', '제작', '승현님 검수', '인스타 · 유튜브 · 스레드 · 페이스북 동시 업로드'],
+    chips: [['숙소픽 · KSP', 'c-ok'], ['08편 업로드 완료', 'c-auto'], ['쓰레드 링크 쉬는 중', 'c-wait'], ['12/19 10:00 재시작', 'c-ok']],
+    flow: ['지시 있을 때만', '제작', '승현님 검수', '유튜브 · 인스타 · 쓰레드 (페이스북 자동)'],
     cards: [
-      { who: '숙소픽 · KSP 스레드', badge: '보류 · 복구 중', cls: 'b-bad', lines: ['처음부터 링크를 올려 계정이 살아나지 못함', '기존 영상 전부 내리고 다시 올리는 중'] },
-      { who: 'KSP 유튜브', badge: '재시도 중', cls: 'b-wait', lines: ['숙소픽 유튜브와 같은 영상', '앞뒤 편집만 바꿔서 업로드 중'] }
+      { who: '쓰레드 숙소픽 · KSP', badge: '링크 쉬는 중', cls: 'b-wait', lines: ['예전 게시물 8개 보관함으로 내림 · 프로필 링크 뺌', '08편은 링크 없는 대화체로 게시'] },
+      { who: '12/19 10:00 쓰레드 재시작', badge: '자동 1회', cls: 'b-', lines: ['두 계정 프로필 링크 다시 넣기 · 자동 답글 다시 켜기', '인스타 문자 인증 뜨면 텔레그램으로 코드 요청'] },
+      { who: '유튜브 08편', badge: '공개 예약', cls: 'b-wait', lines: ['Korea Stay Pick 12/15 오전 10시 · 숙소픽 12/16 저녁 8시', '다음 영상부터 썸네일은 영상 첫 화면'] }
     ]
   },
   {
     id: 'shopping', label: '쇼핑 쇼츠',
-    chips: [['룸노트리빙', 'c-ok'], ['국내 · 해외 2계정', 'c-auto'], ['둘 다 시행착오 중', 'c-wait']],
+    chips: [['룸노트리빙', 'c-ok'], ['인스타 · 유튜브 업로드 진행', 'c-auto'], ['시행착오 중', 'c-wait']],
     cards: [
-      { who: '한국 계정', badge: '시행착오', cls: 'b-wait', lines: ['쿠팡 상품 선정 → 도우인 핫템 짜집기', '편당 폴더로 제작 후 업로드'] },
-      { who: '해외 계정', badge: '시행착오', cls: 'b-wait', lines: ['같은 소스를 외국어 자막으로', '계정 · 언어 세팅 맞추는 중'] }
+      { who: '한국 계정', badge: '진행 중', cls: 'b-wait', lines: ['분리형 손난로 릴스 → 룸노트리빙 인스타 업로드', '유튜브 새 계정에 쿠팡 파트너스 링크 형태로 업로드 (여행쇼츠 링크 유도 방식)'] },
+      { who: '소스 모으기', badge: '완료', cls: 'b-', lines: ['겨울 쿠팡 상품 4개 · 도우인 영상 8개 → 드라이브 클로드 쇼핑쇼츠 초기영상', '샤오홍슈는 로그인이 필요해 못 받음'] },
+      { who: '테스트 쇼츠', badge: '시행착오', cls: 'b-wait', lines: ['연예인 쇼핑쇼츠 · 생필품 쇼츠 2편 → 드라이브 ★테스트 (게시 안 함)', '해외 계정은 같은 소스를 외국어 자막으로 · 계정 세팅 중'] }
     ]
   },
   {
     id: 'kmong', label: '크몽 · 숨고',
-    chips: [['매일 09:30 점검', 'c-auto'], ['심사 대기 3건', 'c-wait'], ['정산 계좌 미등록', 'c-bad']],
+    chips: [['점검 루틴 없음', 'c-bad'], ['크몽 심사 대기 3건', 'c-wait'], ['숨고 활동 중', 'c-ok']],
     rows: [
-      { t: '09:30', who: '크몽 점검', badge: '자동 점검', cls: 'b-', lines: ['새 주문 · 쪽지 · 서비스 승인 상태 확인 (/seller/order-list)', '승인 나면 맞춤 견적 바로'] },
-      { t: '상시', who: '블로그 대행', badge: '심사 대기', cls: 'b-wait', lines: ['#917223 건당 원고 · #917258 월간 납품 (영업일 3~7일)', '숨고 등록 완료 · 일반 견적은 유료라 조건 맞는 요청서만', '업종별 샘플 3편 · 제안서 준비 완료 (금액은 승현님 확정)'] },
-      { t: '상시', who: '전자책 · 디지털', badge: '심사 대기', cls: 'b-wait', lines: ['#913616 부업 세금·수익 엑셀 + 31쪽 설명서 + 이미지 · 11,000원', '정산 계좌는 추후 등록'] }
+      { t: '직접', who: '크몽 · 숨고 점검', badge: '루틴 없음', cls: 'b-bad', lines: ['자동 루틴 3개가 다 차 있어 09:30 점검은 돌지 않음', '새 주문 · 쪽지 · 승인 상태는 말씀하실 때 확인 (/seller/order-list)'] },
+      { t: '상시', who: '블로그 원고 대행', badge: '심사 대기', cls: 'b-wait', lines: ['크몽 #917223 1편 7,000 · 11,000 · 39,000원 / #917258 월간 29,000 · 55,000 · 79,000원', '숨고 \'글다움\' 본인인증 · 전국 · 무료 자동견적 켬 · 캐시 0', '업종별 샘플 4편 · 리뷰 이벤트 등록'] },
+      { t: '상시', who: '전자책 · 디지털', badge: '심사 대기', cls: 'b-wait', lines: ['#913616 부업 세금·수익 엑셀 + 31쪽 설명서 + 이미지 · 11,000원', '크몽 정산 계좌는 추후 등록 (숨고는 등록됨)'] }
     ]
   }
 ];
@@ -110,7 +112,7 @@ const el = (tag, text, cls) => { const n = document.createElement(tag); if (text
 function card(c) {
   const a = el('article', undefined, 'card');
   const head = el('div', undefined, 'head');
-  head.append(el('h3', c.who), el('span', c.badge, 'badge' + (c.cls || '')));
+  head.append(el('h3', c.who), el('span', c.badge, 'badge ' + (c.cls || '')));
   a.append(head);
   for (const line of c.lines) a.append(el('p', line, 'line'));
   return a;
@@ -135,7 +137,7 @@ function show(index) {
       const row = el('div', undefined, 'row');
       const body = el('div');
       const mini = el('div', undefined, 'mini');
-      mini.append(el('span', r.who, 'who'), el('span', r.badge, 'badge' + (r.cls === 'b-' ? '' : r.cls)));
+      mini.append(el('span', r.who, 'who'), el('span', r.badge, 'badge ' + (r.cls === 'b-' ? '' : r.cls)));
       body.append(mini);
       for (const line of r.lines) body.append(el('p', line, 'line'));
       row.append(el('span', r.t, 't'), body);
