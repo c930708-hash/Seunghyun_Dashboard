@@ -6,222 +6,156 @@
 <meta name="theme-color" content="#142a25">
 <meta name="robots" content="noindex">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<title>블로그 운영 루틴</title>
+<title>운영 루틴</title>
 <style>
 :root{color-scheme:light;background:#f1f5f2;color:#182a24;font-family:system-ui,sans-serif}
-*{box-sizing:border-box}body{margin:0}header{background:#142a25;color:#fff;padding:32px 20px 26px}main,.wrap{max-width:720px;margin:auto}main{padding:0 16px 40px}.day{color:#b1dfca;font-size:.94rem;margin:0 0 6px}h1{margin:0;font-size:clamp(1.65rem,6vw,2.5rem);letter-spacing:-.04em}h2{font-size:1.2rem;margin:28px 0 12px}h3{margin:0;font-size:1.12rem}.top,.actions,.meta{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.top{justify-content:space-between}.card{background:white;border:1px solid #dce6e0;border-radius:16px;padding:16px;margin-bottom:10px;box-shadow:0 2px 5px #17362b08}.meta{margin-bottom:8px}.time{font-weight:800;font-variant-numeric:tabular-nums;letter-spacing:-.02em}.badge{background:#e3f4ea;color:#215844;padding:4px 9px;border-radius:999px;font-size:.875rem;font-weight:700}.manual{background:#e9edfb;color:#38477f}.optional{background:#fff1d8;color:#74490e}ul{padding-left:21px;margin:0;line-height:1.57;color:#334840}li+li{margin-top:5px}.cycle{color:#376552;margin:0 0 9px;font-size:.95rem;font-weight:650}button{background:#275b49;color:white;border:0;border-radius:10px;min-height:44px;padding:8px 14px;font:inherit;font-weight:700;cursor:pointer}header button{background:#d5f7e6;color:#17382a}.secondary{background:#e7eeea;color:#234439}.actions{margin:18px 0}label{display:block;font-weight:650;margin:9px 0}input,textarea{display:block;width:100%;margin:5px 0 0;padding:8px;font:inherit;color:inherit;background:#fff;border:1px solid #a4b8ad;border-radius:8px;min-height:44px}textarea{min-height:110px;resize:vertical}.row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.hint,#status{color:#375c4c;line-height:1.45}#status:empty{display:none}[hidden]{display:none!important}:focus-visible{outline:3px solid #378869;outline-offset:2px}
+*{box-sizing:border-box}body{margin:0}
+header{background:#142a25;color:#fff;padding:22px 18px 0}
+main,.wrap{max-width:720px;margin:auto}main{padding:0 12px 40px}
+.day{color:#b1dfca;font-size:.86rem;margin:0 0 4px}
+h1{margin:0 0 14px;font-size:clamp(1.45rem,5.5vw,2rem);letter-spacing:-.04em}
+.tabs{display:flex;gap:6px;overflow-x:auto;margin:0 -18px;padding:0 18px;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tab{flex:0 0 auto;background:transparent;color:#b1dfca;border:1px solid #2f5748;border-radius:999px 999px 0 0;border-bottom:0;padding:10px 13px;font:inherit;font-weight:800;cursor:pointer;font-size:.9rem;min-height:42px}
+.tab[aria-selected="true"]{background:#f1f5f2;color:#17382a}
+.panel{padding-top:12px}
+.strip{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 10px}
+.chip{font-size:.78rem;font-weight:800;padding:6px 10px;border-radius:999px;background:#e6efe9;color:#215844;white-space:nowrap}
+.c-auto{background:#e3f4ea;color:#1d5b45}.c-manual{background:#e9edfb;color:#38477f}
+.c-wait{background:#fff1d8;color:#7a4c0c}.c-bad{background:#fde8e6;color:#8a3327}.c-ok{background:#ddf1ee;color:#175b53}
+.card{background:#fff;border:1px solid #dce6e0;border-radius:14px;padding:12px 14px;margin-bottom:8px;box-shadow:0 1px 3px #17362b08}
+.card h3{margin:0;font-size:1rem;letter-spacing:-.02em}
+.head{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:6px}
+.badge{font-size:.74rem;font-weight:800;padding:3px 8px;border-radius:999px;background:#e3f4ea;color:#215844}
+.b-manual{background:#e9edfb;color:#38477f}.b-wait{background:#fff1d8;color:#7a4c0c}.b-bad{background:#fde8e6;color:#8a3327}
+.line{margin:0;font-size:.9rem;line-height:1.5;color:#334840}
+.line+.line{margin-top:2px}
+.line b{color:#17382a}
+.tl{background:#fff;border:1px solid #dce6e0;border-radius:14px;overflow:hidden;box-shadow:0 1px 3px #17362b08}
+.row{display:grid;grid-template-columns:56px 1fr;gap:10px;padding:10px 12px;border-top:1px solid #edf2ee;align-items:start}
+.row:first-child{border-top:0}
+.t{font-weight:800;font-variant-numeric:tabular-nums;font-size:.85rem;color:#1c4c3b;padding-top:1px;letter-spacing:-.02em}
+.who{font-weight:800;font-size:.94rem;letter-spacing:-.02em}
+.mini{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:3px}
+.flow{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:0 0 10px;font-size:.86rem;font-weight:700;color:#215844}
+.flow span.step{background:#fff;border:1px solid #cfe2d8;border-radius:999px;padding:5px 10px}
+.flow i{color:#93b3a5;font-style:normal;font-weight:800}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:8px;margin-bottom:8px}
+.grid .card{margin:0}
+.cycle{margin:8px 2px 0;font-size:.82rem;font-weight:700;color:#376552}
+a{color:#1f6a50}
 </style>
 </head>
 <body>
-<header><div class="wrap"><p class="day" id="today">한국시간</p><div class="top"><h1>블로그 운영 루틴</h1><button type="button" id="edit">루틴 수정</button></div></div></header>
-<main>
-<p id="status" role="status"></p>
-<div id="view"></div>
-<form id="editor" hidden>
-<h2>루틴 수정</h2><p class="hint">수정 내용은 이 기기의 현재 브라우저에 저장됩니다. 작업 내용은 줄마다 한 항목입니다.</p>
-<div id="fields"></div><div class="actions"><button type="button" class="secondary" id="addDaily">매일 항목 추가</button><button type="button" class="secondary" id="addCycle">반복 항목 추가</button></div><div class="actions"><button type="submit">저장</button><button type="button" class="secondary" id="cancel">취소</button></div>
-</form>
-<noscript>루틴을 보려면 브라우저에서 JavaScript를 켜 주세요.</noscript>
-</main>
+<header><div class="wrap">
+<p class="day" id="today">한국시간</p>
+<h1>운영 루틴</h1>
+<nav class="tabs" id="tabs" role="tablist" aria-label="운영 루틴 구역"></nav>
+</div></header>
+<main><div id="view" class="panel" role="tabpanel" tabindex="-1"></div></main>
 <script>
-const defaults = [
-  [
-    "06:00",
-    "머니앤핏",
-    "자동 · 어사이드",
-    [
-      "지정 주제 3편 + 경제인물사전 1편 + 주식기초상식 1편 (총 5편)",
-      "어사이드가 키워드를 전달해 ChatGPT에 원고 작성을 요청",
-      "원고를 그대로 복사해 서식만 맞춘 뒤 네이버 블로그에 임시저장 (발행·예약 안 함)",
-      "사용 토큰 · ChatGPT"
-    ]
-  ],
-  [
-    "07:00",
-    "스타온에어",
-    "자동 · 어사이드",
-    [
-      "어사이드로 아백 프로그램을 제어해 연예 가십 이슈 홈판용 6편 진행",
-      "사용 토큰 · ChatGPT (아백 프로그램 기본 토큰은 Claude)"
-    ]
-  ],
-  [
-    "11:00",
-    "스타온에어",
-    "직접",
-    [
-      "아침 7시에 진행한 글 6편 확인",
-      "첨부된 사진 속 로고 삭제",
-      "내일 예약발행 · 08:00 / 10:00 / 12:00 / 14:00 / 16:00 / 18:00"
-    ]
-  ],
-  [
-    "15:00",
-    "머니앤핏",
-    "직접",
-    [
-      "아침 6시에 임시저장한 글 5편 모두 검토",
-      "내일 예약발행 · 08:00 / 10:00 / 12:00 / 14:00 / 16:00"
-    ]
-  ],
-  [
-    "19:00",
-    "머니앤핏",
-    "선택",
-    [
-      "필요시 아백 프로그램으로 홈판용 글 작성 (Claude 토큰)",
-      "내일 날짜로 예약발행 설정"
-    ]
-  ],
-  [
-    "05:30",
-    "머니앤핏",
-    "자동 · 어사이드",
-    [
-      "어사이드가 ChatGPT 고정 채팅방에 키워드 10개와 제목 30개 요청 및 추출",
-      "10일 동안 매일 서로 다른 키워드의 글 3편씩 작성",
-      "매일 06:00 지정 주제 3편에 반영",
-      "사용 토큰 · ChatGPT"
+const data = [
+  {
+    id: 'blog', label: '블로그',
+    chips: [['아침 자동 3건', 'c-auto'], ['퇴근 검수 12편', 'c-manual'], ['10일 사이클', 'c-ok']],
+    rows: [
+      { t: '05:30', who: '머니앤핏', badge: '자동', cls: 'b-', lines: ['고정 채팅방에서 키워드 10 · 제목 30 뽑기 → 매일 다른 키워드 3편', 'ChatGPT'] },
+      { t: '06:00', who: '머니앤핏 · 경제', badge: '자동', cls: 'b-', lines: ['6편 작성 → 네이버에 6편 임시저장', 'ChatGPT'] },
+      { t: '07:00', who: '스타온에어 · 연예인', badge: '자동', cls: 'b-', lines: ['아백으로 연예 가십 홈판용 6편', 'ChatGPT (아백 기본은 Claude)'] },
+      { t: '퇴근 후', who: '머니앤핏 · 스타온에어', badge: '직접', cls: 'b-manual', lines: ['6편씩 검수 · 사진 로고·워터마크 삭제 → 내일 날짜로 예약 발행', '머니앤핏 밀리면 19:00 아백 추가 (Claude)'] }
     ],
-    "2026-12-07",
-    10
-  ]
+    foot: '10일 사이클 · 2026-12-07 시작 · 다음 {cycle}'
+  },
+  {
+    id: 'travel', label: '여행 쇼츠',
+    chips: [['숙소픽 · KSP', 'c-ok'], ['4곳 동시 업로드', 'c-auto'], ['스레드 복구 중', 'c-bad'], ['KSP 유튜브 재시도', 'c-wait']],
+    flow: ['지시 있을 때만', '제작', '승현님 검수', '인스타 · 유튜브 · 스레드 · 페이스북 동시 업로드'],
+    cards: [
+      { who: '숙소픽 · KSP 스레드', badge: '보류 · 복구 중', cls: 'b-bad', lines: ['처음부터 링크를 올려 계정이 살아나지 못함', '기존 영상 전부 내리고 다시 올리는 중'] },
+      { who: 'KSP 유튜브', badge: '재시도 중', cls: 'b-wait', lines: ['숙소픽 유튜브와 같은 영상', '앞뒤 편집만 바꿔서 업로드 중'] }
+    ]
+  },
+  {
+    id: 'shopping', label: '쇼핑 쇼츠',
+    chips: [['룸노트리빙', 'c-ok'], ['국내 · 해외 2계정', 'c-auto'], ['둘 다 시행착오 중', 'c-wait']],
+    cards: [
+      { who: '한국 계정', badge: '시행착오', cls: 'b-wait', lines: ['쿠팡 상품 선정 → 도우인 핫템 짜집기', '편당 폴더로 제작 후 업로드'] },
+      { who: '해외 계정', badge: '시행착오', cls: 'b-wait', lines: ['같은 소스를 외국어 자막으로', '계정 · 언어 세팅 맞추는 중'] }
+    ]
+  },
+  {
+    id: 'kmong', label: '크몽 · 숨고',
+    chips: [['매일 09:30 점검', 'c-auto'], ['심사 대기 3건', 'c-wait'], ['정산 계좌 미등록', 'c-bad']],
+    rows: [
+      { t: '09:30', who: '크몽 점검', badge: '자동 점검', cls: 'b-', lines: ['새 주문 · 쪽지 · 서비스 승인 상태 확인 (/seller/order-list)', '승인 나면 맞춤 견적 바로'] },
+      { t: '상시', who: '블로그 대행', badge: '심사 대기', cls: 'b-wait', lines: ['#917223 건당 원고 · #917258 월간 납품 (영업일 3~7일)', '숨고 등록 완료 · 일반 견적은 유료라 조건 맞는 요청서만', '업종별 샘플 3편 · 제안서 준비 완료 (금액은 승현님 확정)'] },
+      { t: '상시', who: '전자책 · 디지털', badge: '심사 대기', cls: 'b-wait', lines: ['#913616 부업 세금·수익 엑셀 + 31쪽 설명서 + 이미지 · 11,000원', '정산 계좌는 추후 등록'] }
+    ]
+  }
 ];
-const key = 'blog-routine-v1';
-const get = id => document.getElementById(id);
-const dayFormat = new Intl.DateTimeFormat('sv-SE',{timeZone:'Asia/Seoul',year:'numeric',month:'2-digit',day:'2-digit'});
-const dateLabel = new Intl.DateTimeFormat('ko-KR',{timeZone:'Asia/Seoul',month:'long',day:'numeric',weekday:'long'});
-let routine = defaults;
-try {
-  const saved = JSON.parse(localStorage.getItem(key));
-  if (Array.isArray(saved) && saved.every(item => Array.isArray(item) && typeof item[0] === 'string' && typeof item[1] === 'string' && typeof item[2] === 'string' && Array.isArray(item[3]) && (item.length === 4 || (item.length === 6 && /^\d{4}-\d{2}-\d{2}$/.test(item[4]) && Number.isInteger(item[5]) && item[5] > 0)))) routine = saved;
-} catch {}
-function element(tag, content, className) {
-  const node = document.createElement(tag);
-  if (content !== undefined) node.textContent = content;
-  if (className) node.className = className;
-  return node;
-}
-function nextCycle(start, interval, time, now) {
-  const day = 86400000;
-  const today = dayFormat.format(now);
-  const startDay = Date.parse(start + 'T00:00:00Z');
-  const currentDay = Date.parse(today + 'T00:00:00Z');
-  const elapsed = (currentDay - startDay) / day;
+const dayKey = new Date().toLocaleDateString('sv-SE', { timeZone: 'Asia/Seoul' });
+const addDays = (from, n) => new Date(Date.parse(from + 'T00:00:00Z') + n * 86400000).toISOString().slice(0, 10);
+const cycleStart = '2026-12-07', cycleDays = 10;
+function nextCycle(start, interval) {
+  const elapsed = Math.round((Date.parse(dayKey + 'T00:00:00Z') - Date.parse(start + 'T00:00:00Z')) / 86400000);
   let cycle = Math.max(0, Math.ceil(elapsed / interval));
-  const scheduled = () => new Date(startDay + cycle * interval * day).toISOString().slice(0,10);
-  const todayTime = new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Seoul',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).format(now);
-  if (scheduled() === today && todayTime > time) cycle++;
-  return scheduled();
+  const now = new Date().toLocaleTimeString('en-GB', { timeZone: 'Asia/Seoul', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' });
+  if (addDays(start, cycle * interval) === dayKey && now > '05:30') cycle += 1;
+  return addDays(start, cycle * interval);
 }
-function render() {
-  const now = new Date();
-  get('today').textContent = dateLabel.format(now) + ' · 한국시간';
-  const view = get('view');
+const dayLabel = new Intl.DateTimeFormat('ko-KR', { timeZone: 'Asia/Seoul', month: 'long', day: 'numeric', weekday: 'long' });
+document.getElementById('today').textContent = dayLabel.format(new Date()) + ' · 한국시간';
+const tabs = document.getElementById('tabs'), view = document.getElementById('view');
+const el = (tag, text, cls) => { const n = document.createElement(tag); if (text !== undefined) n.textContent = text; if (cls) n.className = cls; return n; };
+function card(c) {
+  const a = el('article', undefined, 'card');
+  const head = el('div', undefined, 'head');
+  head.append(el('h3', c.who), el('span', c.badge, 'badge' + (c.cls || '')));
+  a.append(head);
+  for (const line of c.lines) a.append(el('p', line, 'line'));
+  return a;
+}
+function show(index) {
+  [...tabs.children].forEach((b, i) => b.setAttribute('aria-selected', String(i === index)));
+  const tab = data[index];
   view.replaceChildren();
-  for (const [title, entries] of [
-    ['매일',routine.filter(item => !item[4]).sort((a,b) => a[0].localeCompare(b[0]))],
-    ['주기별 자동 루틴',routine.filter(item => item[4])]
-  ]) {
-    const section = element('section');
-    section.append(element('h2',title));
-    if (!entries.length) section.append(element('p','등록된 항목이 없습니다.','hint'));
-    for (const [time, blog, mode, steps, start, interval] of entries) {
-      const card = element('article',undefined,'card');
-      const meta = element('div',undefined,'meta');
-      const badgeClass = mode === '직접' ? ' manual' : mode === '선택' ? ' optional' : '';
-      meta.append(element('span',time,'time'),element('h3',blog),element('span',mode,'badge'+badgeClass));
-      card.append(meta);
-      if (start) card.append(element('p',start+' 시작 · '+interval+'일마다 · 다음 '+nextCycle(start,interval,time,now),'cycle'));
-      const list = element('ul');
-      for (const step of steps) list.append(element('li',step));
-      card.append(list);
-      section.append(card);
+  if (tab.chips) {
+    const strip = el('div', undefined, 'strip');
+    for (const [text, cls] of tab.chips) strip.append(el('span', text, 'chip ' + cls));
+    view.append(strip);
+  }
+  if (tab.flow) {
+    const flow = el('div', undefined, 'flow');
+    tab.flow.forEach((step, i) => { if (i) flow.append(el('i', '›')); flow.append(el('span', step, 'step')); });
+    view.append(flow);
+  }
+  if (tab.rows) {
+    const tl = el('div', undefined, 'tl');
+    for (const r of tab.rows) {
+      const row = el('div', undefined, 'row');
+      const body = el('div');
+      const mini = el('div', undefined, 'mini');
+      mini.append(el('span', r.who, 'who'), el('span', r.badge, 'badge' + (r.cls === 'b-' ? '' : r.cls)));
+      body.append(mini);
+      for (const line of r.lines) body.append(el('p', line, 'line'));
+      row.append(el('span', r.t, 't'), body);
+      tl.append(row);
     }
-    view.append(section);
+    view.append(tl);
   }
-}
-function field(caption, name, value, type = 'text') {
-  const label = element('label',caption);
-  const control = element(type === 'textarea' ? 'textarea' : 'input');
-  if (type !== 'textarea') control.type = type;
-  control.name = name;
-  control.value = value;
-  control.required = true;
-  if (type === 'number') { control.min = '1'; control.max = '3650'; }
-  if (type === 'date') { control.min = '1900-01-01'; control.max = '9990-12-31'; }
-  label.append(control);
-  return label;
-}
-function editing(active) {
-  get('editor').hidden = !active;
-  get('view').hidden = active;
-  get('edit').hidden = active;
-  if (!active) get('edit').focus();
-}
-function addEditorCard([time,blog,mode,steps,start,interval]) {
-  const fields = get('fields');
-  const card = element('fieldset',undefined,'card');
-  card.append(element('legend',blog ? time+' '+blog : start ? '새 반복 항목' : '새 매일 항목'));
-  const row = element('div',undefined,'row');
-  row.append(field('시간','time',time,'time'),field('블로그','blog',blog));
-  card.append(row,field('진행 방식','mode',mode),field('작업 내용','steps',steps.join('\n'),'textarea'));
-  if (start) card.append(field('시작일','start',start,'date'),field('반복 간격 (일)','interval',interval,'number'));
-  const actions = element('div',undefined,'actions');
-  const remove = element('button','항목 삭제','secondary');
-  remove.type = 'button';
-  remove.onclick = () => {
-    const nextFocus = (card.nextElementSibling || card.previousElementSibling)?.querySelector('input') || get('addDaily');
-    card.remove();
-    nextFocus.focus();
-    get('status').textContent = '삭제할 항목을 반영하려면 저장해 주세요.';
-  };
-  actions.append(remove);
-  card.append(actions);
-  fields.append(card);
-  return card;
-}
-get('edit').onclick = () => {
-  get('status').textContent = '';
-  get('fields').replaceChildren();
-  routine.forEach(addEditorCard);
-  editing(true);
-  (get('fields').querySelector('input') || get('addDaily')).focus();
-};
-get('addDaily').onclick = () => {
-  get('status').textContent = '';
-  addEditorCard(['09:00','','직접',[]]).querySelector('input').focus();
-};
-get('addCycle').onclick = () => {
-  get('status').textContent = '';
-  addEditorCard(['09:00','','자동 · 어사이드',[],dayFormat.format(new Date()),10]).querySelector('input').focus();
-};
-get('cancel').onclick = () => {
-  get('status').textContent = '';
-  editing(false);
-};
-get('editor').onsubmit = event => {
-  event.preventDefault();
-  const next = Array.from(get('fields').children, card => {
-    const value = name => card.querySelector('[name="'+name+'"]').value.trim();
-    return [
-      value('time'),value('blog'),value('mode'),value('steps').split('\n').map(line => line.trim()).filter(Boolean),
-      ...(card.querySelector('[name="start"]') ? [value('start'),Number(value('interval'))] : [])
-    ];
-  });
-  if (next.some(item => !item[1] || !item[2] || !item[3].length)) {
-    get('status').textContent = '블로그 이름, 진행 방식, 작업 내용을 입력해 주세요.';
-    return;
+  if (tab.cards) {
+    const grid = el('div', undefined, tab.cards.length === 2 ? 'grid' : '');
+    for (const c of tab.cards) grid.append(card(c));
+    view.append(grid);
   }
-  try { localStorage.setItem(key,JSON.stringify(next)); }
-  catch { get('status').textContent = '브라우저에 저장할 수 없습니다. 브라우저의 저장 설정을 확인해 주세요.'; return; }
-  routine = next;
-  render();
-  editing(false);
-  get('status').textContent = '이 브라우저에 저장했습니다.';
-};
-render();
-document.addEventListener('visibilitychange',() => { if (!document.hidden) render(); });
-setInterval(render,60000);
+  if (tab.foot) view.append(el('p', tab.foot.replace('{cycle}', nextCycle(cycleStart, cycleDays)), 'cycle'));
+}
+data.forEach((tab, i) => {
+  const b = el('button', tab.label, 'tab');
+  b.type = 'button'; b.setAttribute('role', 'tab'); b.onclick = () => show(i);
+  tabs.append(b);
+});
+show(0);
 </script>
-</body></html>
+</body>
+</html>
