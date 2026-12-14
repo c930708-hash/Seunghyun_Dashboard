@@ -12,152 +12,269 @@
 *{box-sizing:border-box}body{margin:0}
 header{background:#142a25;color:#fff;padding:22px 18px 0}
 main,.wrap{max-width:720px;margin:auto}main{padding:0 12px 40px}
+.top{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
 .day{color:#b1dfca;font-size:.86rem;margin:0 0 4px}
 h1{margin:0 0 14px;font-size:clamp(1.45rem,5.5vw,2rem);letter-spacing:-.04em}
+.editbtn{flex:0 0 auto;background:#21463b;color:#fff;border:1px solid #3c6b5b;border-radius:999px;padding:8px 14px;font:inherit;font-weight:800;font-size:.86rem;cursor:pointer;margin-top:4px}
+.editbtn.on{background:#f6c445;color:#2b2200;border-color:#f6c445}
 .tabs{display:flex;gap:6px;overflow-x:auto;margin:0 -18px;padding:0 18px;scrollbar-width:none}
 .tabs::-webkit-scrollbar{display:none}
 .tab{flex:0 0 auto;background:transparent;color:#b1dfca;border:1px solid #2f5748;border-radius:999px 999px 0 0;border-bottom:0;padding:10px 13px;font:inherit;font-weight:800;cursor:pointer;font-size:.9rem;min-height:42px}
 .tab[aria-selected="true"]{background:#f1f5f2;color:#17382a}
 .panel{padding-top:12px}
 .strip{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 10px}
-.chip{font-size:.78rem;font-weight:800;padding:6px 10px;border-radius:999px;background:#e6efe9;color:#215844;white-space:nowrap}
-.c-auto{background:#e3f4ea;color:#1d5b45}.c-manual{background:#e9edfb;color:#38477f}
-.c-wait{background:#fff1d8;color:#7a4c0c}.c-bad{background:#fde8e6;color:#8a3327}.c-ok{background:#ddf1ee;color:#175b53}
-.card{background:#fff;border:1px solid #dce6e0;border-radius:14px;padding:12px 14px;margin-bottom:8px;box-shadow:0 1px 3px #17362b08}
-.card h3{margin:0;font-size:1rem;letter-spacing:-.02em}
-.head{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:6px}
-.badge{font-size:.74rem;font-weight:800;padding:3px 8px;border-radius:999px;background:#e3f4ea;color:#215844}
-.b-manual{background:#e9edfb;color:#38477f}.b-wait{background:#fff1d8;color:#7a4c0c}.b-bad{background:#fde8e6;color:#8a3327}
+.chip{font-size:.78rem;font-weight:800;padding:6px 10px;border-radius:999px;white-space:nowrap}
+.c-green{background:#e3f4ea;color:#1d5b45}.c-blue{background:#e9edfb;color:#38477f}
+.c-yellow{background:#fff1d8;color:#7a4c0c}.c-red{background:#fde8e6;color:#8a3327}
+.badge{font-size:.74rem;font-weight:800;padding:3px 8px;border-radius:999px}
 .line{margin:0;font-size:.9rem;line-height:1.5;color:#334840}
 .line+.line{margin-top:2px}
-.line b{color:#17382a}
 .tl{background:#fff;border:1px solid #dce6e0;border-radius:14px;overflow:hidden;box-shadow:0 1px 3px #17362b08}
-.row{display:grid;grid-template-columns:56px 1fr;gap:10px;padding:10px 12px;border-top:1px solid #edf2ee;align-items:start}
+.row{display:grid;grid-template-columns:62px 1fr;gap:10px;padding:10px 12px;border-top:1px solid #edf2ee;align-items:start}
 .row:first-child{border-top:0}
-.t{font-weight:800;font-variant-numeric:tabular-nums;font-size:.85rem;color:#1c4c3b;padding-top:1px;letter-spacing:-.02em}
+.row.not{grid-template-columns:1fr}
+.t{font-weight:800;font-variant-numeric:tabular-nums;font-size:.85rem;color:#1c4c3b;padding-top:1px;letter-spacing:-.02em;word-break:keep-all}
 .who{font-weight:800;font-size:.94rem;letter-spacing:-.02em}
 .mini{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:3px}
-.flow{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:0 0 10px;font-size:.86rem;font-weight:700;color:#215844}
-.flow span.step{background:#fff;border:1px solid #cfe2d8;border-radius:999px;padding:5px 10px}
-.flow i{color:#93b3a5;font-style:normal;font-weight:800}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:8px;margin-bottom:8px}
-.grid .card{margin:0}
-.cycle{margin:8px 2px 0;font-size:.82rem;font-weight:700;color:#376552}
-a{color:#1f6a50}
+.cycle{margin:8px 2px 0;font-size:.82rem;font-weight:700;color:#376552;line-height:1.5}
+.saved{margin:10px 2px 0;font-size:.76rem;color:#6b8378}
+/* 수정 모드 */
+.ed{background:#fff;border:1px solid #dce6e0;border-radius:14px;padding:12px;margin-bottom:8px}
+.ed h4{margin:0 0 8px;font-size:.86rem;color:#1c4c3b}
+.ed label{display:block;font-size:.76rem;font-weight:800;color:#55706a;margin:8px 0 3px}
+.ed input,.ed textarea,.ed select{width:100%;font:inherit;font-size:.92rem;padding:8px 9px;border:1px solid #cddbd3;border-radius:9px;background:#fbfdfc;color:#182a24}
+.ed textarea{min-height:84px;resize:vertical;line-height:1.45}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.three{display:grid;grid-template-columns:1fr 1fr 92px;gap:8px}
+.chiprow{display:grid;grid-template-columns:1fr 92px 36px;gap:6px;margin-bottom:6px}
+.btns{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+.b{font:inherit;font-size:.84rem;font-weight:800;border-radius:9px;padding:8px 12px;border:1px solid #cddbd3;background:#fff;color:#1c4c3b;cursor:pointer}
+.b.main{background:#1d5b45;color:#fff;border-color:#1d5b45}
+.b.del{color:#8a3327;border-color:#f0c9c3}
+.b.x{padding:6px 0;text-align:center}
+.bar{position:sticky;bottom:0;background:#f1f5f2ee;padding:10px 0 12px;display:flex;gap:6px;flex-wrap:wrap;border-top:1px solid #dce6e0;margin-top:10px}
+.hint{font-size:.78rem;color:#6b8378;margin:0 2px 10px;line-height:1.5}
 </style>
 </head>
 <body>
 <header><div class="wrap">
-<p class="day" id="today">한국시간</p>
-<h1>운영 루틴</h1>
+<div class="top">
+<div><p class="day" id="today">한국시간</p><h1>운영 루틴</h1></div>
+<button type="button" class="editbtn" id="editbtn">수정</button>
+</div>
 <nav class="tabs" id="tabs" role="tablist" aria-label="운영 루틴 구역"></nav>
 </div></header>
 <main><div id="view" class="panel" role="tabpanel" tabindex="-1"></div></main>
 <script>
-const data = [
+// 색: green(자동·완료) · yellow(대기·일시정지) · blue(직접) · red(문제)
+const DEFAULT_DATA = [
   {
     id: 'blog', label: '블로그',
-    chips: [['아침 자동 2건', 'c-auto'], ['주간 분석 일시정지', 'c-wait'], ['퇴근 검수 13편', 'c-manual']],
+    chips: [['아침 자동 2건', 'green'], ['주간 분석 일시정지', 'yellow'], ['퇴근 후 직접 검수', 'blue']],
     rows: [
-      { t: '07:30', who: '머니앤핏', badge: '자동', cls: 'b-', lines: ['7편 작성: 지정주제 2 · 경제인물 · 주식기초 · 홈판 3', '홈판 소재는 슈츠비 · 플라잉머니 최신 글 · 네이트판 사연', '로컬 링크에 올리고 텔레그램 알림 (네이버 접속 안 함)', 'Claude'] },
-      { t: '08:30', who: '스타온에어 · 연예인', badge: '자동', cls: 'b-', lines: ['연예뉴스 훑어보고 눈길 가는 기사로 6편 작성', '로컬 · 휴대폰 링크에 올림 (네이버 로그인 안 함)', 'Claude'] },
-      { t: '일 06:00', who: '머니앤핏 분석방', badge: '일시정지', cls: 'b-wait', lines: ['다음 주 일반글 키워드 28개 → 글쓰기방 전달 (제목은 글쓰기방이 작성)', '12/14 루틴 자리 때문에 정지 · 12/21~27 키워드는 다시 켜거나 직접 요청'] },
-      { t: '퇴근 후', who: '머니앤핏 · 스타온에어', badge: '직접', cls: 'b-manual', lines: ['로컬 링크에서 검수 → 승현 확인', '네이버에 직접 붙여넣어 임시저장 → 예약 발행', '고칠 문장은 글쓰기방에 말하면 수정하고 학습노트에 반영'] }
+      { t: '매일 07:30', who: '머니앤핏', badge: '자동', color: 'green', lines: ['7편 작성: 지정주제 2 · 경제인물 · 주식기초 · 홈판 3', '홈판 소재는 슈츠비 · 플라잉머니 최신 글 · 네이트판 사연', '로컬 링크에 올리고 텔레그램 알림 (네이버 접속 안 함)'] },
+      { t: '매일 08:30', who: '스타온에어 · 연예인', badge: '자동', color: 'green', lines: ['연예뉴스에서 눈길 가는 기사로 6편 작성', '로컬 · 휴대폰 링크에 올림 (네이버 로그인 안 함)'] },
+      { t: '일 06:00', who: '머니앤핏 분석방', badge: '일시정지', color: 'yellow', lines: ['다음 주 일반글 키워드 28개 → 글쓰기방 전달', '제목은 글쓰기방이 작성'] },
+      { t: '퇴근 후', who: '머니앤핏 · 스타온에어', badge: '직접', color: 'blue', lines: ['로컬 링크에서 검수', '네이버에 직접 붙여넣어 임시저장 → 예약 발행', '고칠 문장은 글쓰기방에 말하면 수정하고 학습노트에 반영'] }
     ],
-    foot: '자동 루틴은 무료 플랜이라 최대 3개 · 지금: 머니앤핏 7편 · 스타온에어 6편 · 쓰레드 재시작(12/19 1회)'
+    foot: '자동 루틴은 무료 플랜이라 최대 3개까지 돌아가요.'
   },
   {
     id: 'travel', label: '여행 쇼츠',
-    chips: [['숙소픽 · KSP', 'c-ok'], ['08편 업로드 완료', 'c-auto'], ['쓰레드 링크 쉬는 중', 'c-wait'], ['12/19 10:00 재시작', 'c-ok']],
-    flow: ['지시 있을 때만', '제작', '승현님 검수', '유튜브 · 인스타 · 쓰레드 (페이스북 자동)'],
-    cards: [
-      { who: '쓰레드 숙소픽 · KSP', badge: '링크 쉬는 중', cls: 'b-wait', lines: ['예전 게시물 8개 보관함으로 내림 · 프로필 링크 뺌', '08편은 링크 없는 대화체로 게시'] },
-      { who: '12/19 10:00 쓰레드 재시작', badge: '자동 1회', cls: 'b-', lines: ['두 계정 프로필 링크 다시 넣기 · 자동 답글 다시 켜기', '인스타 문자 인증 뜨면 텔레그램으로 코드 요청'] },
-      { who: '유튜브 08편', badge: '공개 예약', cls: 'b-wait', lines: ['Korea Stay Pick 12/15 오전 10시 · 숙소픽 12/16 저녁 8시', '다음 영상부터 썸네일은 영상 첫 화면'] }
-    ]
+    chips: [['숙소픽 · Korea Stay Pick', 'green'], ['요청할 때 제작', 'blue']],
+    rows: [
+      { t: '제작', who: '영상 만들기', badge: '요청할 때', color: 'blue', lines: ['숙소 · 여행지 공식 사진 → Google Flow 영상', '타입캐스트 여자 목소리 내레이션 → 자막 편집', '한국어판 · 영어판은 첫 장면과 컷 순서를 다르게'] },
+      { t: '검수 당일', who: '승현 검수 → 업로드 승인', badge: '직접', color: 'blue', lines: ['인스타 숙소픽 · koreastaypick 바로 게시', '쓰레드 두 계정 바로 게시 · 페이스북은 자동 동기화', '유튜브 두 판은 이때 같이 올리고 공개 예약을 걸어 둠'] },
+      { t: '다음날 10:00', who: '유튜브 Korea Stay Pick', badge: '영어판 공개', color: 'green', lines: ['한국 시간 오전 10시 (미국 동부 저녁 8시)'] },
+      { t: '그다음날 20:00', who: '유튜브 숙소픽', badge: '한국어판 공개', color: 'green', lines: ['한국 시간 저녁 8시'] },
+      { t: '공개 후', who: '댓글 답하기', badge: '상시', color: 'yellow', lines: ['유튜브는 숙소 이름을 답글로 알려줌', '인스타 · 쓰레드 · 페이스북은 예약 링크를 DM으로 보냄'] }
+    ],
+    foot: ''
   },
   {
     id: 'shopping', label: '쇼핑 쇼츠',
-    chips: [['룸노트리빙', 'c-ok'], ['인스타 · 유튜브 업로드 진행', 'c-auto'], ['시행착오 중', 'c-wait']],
-    cards: [
-      { who: '한국 계정', badge: '진행 중', cls: 'b-wait', lines: ['분리형 손난로 릴스 → 룸노트리빙 인스타 업로드', '유튜브 새 계정에 쿠팡 파트너스 링크 형태로 업로드 (여행쇼츠 링크 유도 방식)'] },
-      { who: '소스 모으기', badge: '완료', cls: 'b-', lines: ['겨울 쿠팡 상품 4개 · 도우인 영상 8개 → 드라이브 클로드 쇼핑쇼츠 초기영상', '샤오홍슈는 로그인이 필요해 못 받음'] },
-      { who: '테스트 쇼츠', badge: '시행착오', cls: 'b-wait', lines: ['연예인 쇼핑쇼츠 · 생필품 쇼츠 2편 → 드라이브 ★테스트 (게시 안 함)', '해외 계정은 같은 소스를 외국어 자막으로 · 계정 세팅 중'] }
-    ]
+    chips: [['룸노트리빙', 'green'], ['상품마다 반복', 'blue']],
+    rows: [
+      { t: '1. 상품', who: '쿠팡 파트너스 상품 고르기', badge: '상품마다', color: 'blue', lines: ['계절 · 생활용품 중 잘 팔릴 상품 선정'] },
+      { t: '2. 영상', who: '시연 영상 모으기', badge: '상품마다', color: 'blue', lines: ['도우인 · 샤오홍슈에서 시연 영상 찾기', '쿠팡 상품과 모델 · 특징 맞춰 보고 드라이브에 저장'] },
+      { t: '3. 편집', who: '쇼츠 만들기', badge: '상품마다', color: 'blue', lines: ['실제 사용 후기를 읽고 대본 작성', '편집본은 비공개 시안으로 먼저 만듦'] },
+      { t: '4. 검수', who: '승현 확인', badge: '직접', color: 'blue', lines: ['마음에 들면 원작자 허가는 직접 받기'] },
+      { t: '5. 업로드', who: '인스타 · 유튜브', badge: '승인 후', color: 'green', lines: ['룸노트리빙 인스타 · 유튜브 Room Note Living', '쿠팡 파트너스 링크는 프로필 링크로 안내 (여행쇼츠 방식)', '쓰레드 · 페이스북은 꿀팁 위주, 조회수 1,000회 넘으면 구매 링크'] }
+    ],
+    foot: ''
   },
   {
     id: 'kmong', label: '크몽 · 숨고',
-    chips: [['점검 루틴 없음', 'c-bad'], ['크몽 심사 대기 3건', 'c-wait'], ['숨고 활동 중', 'c-ok']],
+    chips: [['승인 대기 2건', 'yellow'], ['정산 계좌 등록 완료', 'green']],
     rows: [
-      { t: '직접', who: '크몽 · 숨고 점검', badge: '루틴 없음', cls: 'b-bad', lines: ['자동 루틴 3개가 다 차 있어 09:30 점검은 돌지 않음', '새 주문 · 쪽지 · 승인 상태는 말씀하실 때 확인 (/seller/order-list)'] },
-      { t: '상시', who: '블로그 원고 대행', badge: '심사 대기', cls: 'b-wait', lines: ['크몽 #917223 1편 7,000 · 11,000 · 39,000원 / #917258 월간 29,000 · 55,000 · 79,000원', '숨고 \'글다움\' 본인인증 · 전국 · 무료 자동견적 켬 · 캐시 0', '업종별 샘플 4편 · 리뷰 이벤트 등록'] },
-      { t: '상시', who: '전자책 · 디지털', badge: '심사 대기', cls: 'b-wait', lines: ['#913616 부업 세금·수익 엑셀 + 31쪽 설명서 + 이미지 · 11,000원', '크몽 정산 계좌는 추후 등록 (숨고는 등록됨)'] }
-    ]
+      { t: '', who: '블로그 원고대행', badge: '승인대기중', color: 'yellow', lines: ['크몽 · 숨고에 블로그 원고대행 상품 올려둠', '크몽 1편 7,000 · 11,000 · 39,000원 / 월간 29,000 · 55,000 · 79,000원'] },
+      { t: '', who: '크몽 전자책', badge: '승인대기중', color: 'yellow', lines: ['부업 세금 · 수익 엑셀 + 31쪽 설명서 · 11,000원'] },
+      { t: '', who: '정산 계좌', badge: '등록 완료', color: 'green', lines: ['크몽 · 숨고 모두 등록'] }
+    ],
+    foot: ''
   }
 ];
-const dayKey = new Date().toLocaleDateString('sv-SE', { timeZone: 'Asia/Seoul' });
-const addDays = (from, n) => new Date(Date.parse(from + 'T00:00:00Z') + n * 86400000).toISOString().slice(0, 10);
-const cycleStart = '2026-12-07', cycleDays = 10;
-function nextCycle(start, interval) {
-  const elapsed = Math.round((Date.parse(dayKey + 'T00:00:00Z') - Date.parse(start + 'T00:00:00Z')) / 86400000);
-  let cycle = Math.max(0, Math.ceil(elapsed / interval));
-  const now = new Date().toLocaleTimeString('en-GB', { timeZone: 'Asia/Seoul', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' });
-  if (addDays(start, cycle * interval) === dayKey && now > '05:30') cycle += 1;
-  return addDays(start, cycle * interval);
+const STORE_KEY = 'routine-dashboard-edit-v1';
+const COLORS = [['green', '초록 (자동·완료)'], ['yellow', '노랑 (대기)'], ['blue', '파랑 (직접)'], ['red', '빨강 (문제)']];
+const BADGE_STYLE = { green: 'background:#e3f4ea;color:#215844', yellow: 'background:#fff1d8;color:#7a4c0c', blue: 'background:#e9edfb;color:#38477f', red: 'background:#fde8e6;color:#8a3327' };
+const clone = v => JSON.parse(JSON.stringify(v));
+function load() {
+  try {
+    const s = JSON.parse(localStorage.getItem(STORE_KEY));
+    if (s && Array.isArray(s.data) && s.data.length) return s;
+  } catch (e) {}
+  return null;
 }
+let saved = load();
+let data = saved ? saved.data : clone(DEFAULT_DATA);
+let current = 0, editing = false, draft = null;
+
 const dayLabel = new Intl.DateTimeFormat('ko-KR', { timeZone: 'Asia/Seoul', month: 'long', day: 'numeric', weekday: 'long' });
 document.getElementById('today').textContent = dayLabel.format(new Date()) + ' · 한국시간';
-const tabs = document.getElementById('tabs'), view = document.getElementById('view');
+const tabs = document.getElementById('tabs'), view = document.getElementById('view'), editbtn = document.getElementById('editbtn');
 const el = (tag, text, cls) => { const n = document.createElement(tag); if (text !== undefined) n.textContent = text; if (cls) n.className = cls; return n; };
-function card(c) {
-  const a = el('article', undefined, 'card');
-  const head = el('div', undefined, 'head');
-  head.append(el('h3', c.who), el('span', c.badge, 'badge ' + (c.cls || '')));
-  a.append(head);
-  for (const line of c.lines) a.append(el('p', line, 'line'));
-  return a;
+const badge = (text, color) => { const b = el('span', text, 'badge'); b.style.cssText = BADGE_STYLE[color] || BADGE_STYLE.green; return b; };
+
+function drawTabs() {
+  tabs.replaceChildren();
+  data.forEach((tab, i) => {
+    const b = el('button', tab.label, 'tab');
+    b.type = 'button'; b.setAttribute('role', 'tab'); b.setAttribute('aria-selected', String(i === current));
+    b.onclick = () => { if (editing) collect(); current = i; drawTabs(); render(); };
+    tabs.append(b);
+  });
 }
-function show(index) {
-  [...tabs.children].forEach((b, i) => b.setAttribute('aria-selected', String(i === index)));
-  const tab = data[index];
+function render() { editing ? renderEdit() : renderView(); }
+function renderView() {
+  const tab = data[current];
   view.replaceChildren();
-  if (tab.chips) {
+  if (tab.chips && tab.chips.length) {
     const strip = el('div', undefined, 'strip');
-    for (const [text, cls] of tab.chips) strip.append(el('span', text, 'chip ' + cls));
+    for (const [text, color] of tab.chips) if (text) strip.append(el('span', text, 'chip c-' + (color || 'green')));
     view.append(strip);
   }
-  if (tab.flow) {
-    const flow = el('div', undefined, 'flow');
-    tab.flow.forEach((step, i) => { if (i) flow.append(el('i', '›')); flow.append(el('span', step, 'step')); });
-    view.append(flow);
+  const tl = el('div', undefined, 'tl');
+  for (const r of tab.rows) {
+    const row = el('div', undefined, 'row' + (r.t ? '' : ' not'));
+    const body = el('div');
+    const mini = el('div', undefined, 'mini');
+    mini.append(el('span', r.who, 'who'));
+    if (r.badge) mini.append(badge(r.badge, r.color));
+    body.append(mini);
+    for (const line of r.lines) if (line.trim()) body.append(el('p', line, 'line'));
+    if (r.t) row.append(el('span', r.t, 't'));
+    row.append(body);
+    tl.append(row);
   }
-  if (tab.rows) {
-    const tl = el('div', undefined, 'tl');
-    for (const r of tab.rows) {
-      const row = el('div', undefined, 'row');
-      const body = el('div');
-      const mini = el('div', undefined, 'mini');
-      mini.append(el('span', r.who, 'who'), el('span', r.badge, 'badge ' + (r.cls === 'b-' ? '' : r.cls)));
-      body.append(mini);
-      for (const line of r.lines) body.append(el('p', line, 'line'));
-      row.append(el('span', r.t, 't'), body);
-      tl.append(row);
-    }
-    view.append(tl);
-  }
-  if (tab.cards) {
-    const grid = el('div', undefined, tab.cards.length === 2 ? 'grid' : '');
-    for (const c of tab.cards) grid.append(card(c));
-    view.append(grid);
-  }
-  if (tab.foot) view.append(el('p', tab.foot.replace('{cycle}', nextCycle(cycleStart, cycleDays)), 'cycle'));
+  view.append(tl);
+  if (tab.foot) view.append(el('p', tab.foot, 'cycle'));
+  if (saved && saved.at) view.append(el('p', '이 기기에서 ' + new Date(saved.at).toLocaleString('ko-KR', { timeZone: 'Asia/Seoul', month: 'numeric', day: 'numeric', hour: '2-digit', minute: '2-digit' }) + '에 수정한 내용', 'saved'));
 }
-data.forEach((tab, i) => {
-  const b = el('button', tab.label, 'tab');
-  b.type = 'button'; b.setAttribute('role', 'tab'); b.onclick = () => show(i);
-  tabs.append(b);
-});
-show(0);
+
+// ---------- 수정 모드 ----------
+function input(value, ph) { const i = el('input'); i.value = value || ''; if (ph) i.placeholder = ph; return i; }
+function colorSelect(value) {
+  const s = el('select');
+  for (const [v, name] of COLORS) { const o = el('option', name); o.value = v; s.append(o); }
+  s.value = value || 'green';
+  return s;
+}
+function field(label, node) { const w = el('div'); w.append(el('label', label), node); return w; }
+function renderEdit() {
+  const tab = draft[current];
+  view.replaceChildren();
+  view.append(el('p', '고칠 곳을 바꾸고 아래 [저장]을 누르세요. 내용 칸은 한 줄에 한 문장씩 적으면 돼요.', 'hint'));
+
+  const head = el('div', undefined, 'ed'); head.dataset.part = 'head';
+  head.append(el('h4', '탭 이름 · 맨 위 요약'));
+  const lab = input(tab.label); lab.dataset.k = 'label';
+  head.append(field('탭 이름', lab));
+  head.append(el('label', '요약 표시'));
+  const chipBox = el('div');
+  (tab.chips || []).forEach((c, ci) => {
+    const cr = el('div', undefined, 'chiprow'); cr.dataset.chip = '';
+    const ct = input(c[0]); const cs = colorSelect(c[1]);
+    cs.options[0].textContent = '초록'; cs.options[1].textContent = '노랑'; cs.options[2].textContent = '파랑'; cs.options[3].textContent = '빨강';
+    const cx = el('button', '✕', 'b del x'); cx.type = 'button';
+    cx.onclick = () => { collect(); draft[current].chips.splice(ci, 1); renderEdit(); };
+    cr.append(ct, cs, cx); chipBox.append(cr);
+  });
+  head.append(chipBox);
+  const addChip = el('button', '+ 요약 추가', 'b'); addChip.type = 'button';
+  addChip.onclick = () => { collect(); draft[current].chips.push(['', 'green']); renderEdit(); };
+  head.append(addChip);
+  view.append(head);
+
+  tab.rows.forEach((r, ri) => {
+    const box = el('div', undefined, 'ed'); box.dataset.row = '';
+    box.append(el('h4', (ri + 1) + '번 항목'));
+    const t = input(r.t, '예: 매일 07:30'), who = input(r.who), bd = input(r.badge, '예: 자동');
+    box.append(field('제목', who));
+    const g = el('div', undefined, 'two');
+    g.append(field('시간 · 단계', t), field('상태', bd));
+    box.append(g);
+    box.append(field('상태 색', colorSelect(r.color)));
+    const ta = el('textarea'); ta.value = r.lines.join('\n');
+    box.append(field('내용 (한 줄에 하나)', ta));
+    const btns = el('div', undefined, 'btns');
+    const up = el('button', '위로', 'b'), down = el('button', '아래로', 'b'), del = el('button', '삭제', 'b del');
+    [up, down, del].forEach(b => b.type = 'button');
+    up.onclick = () => { collect(); if (ri > 0) { const a = draft[current].rows; [a[ri - 1], a[ri]] = [a[ri], a[ri - 1]]; } renderEdit(); };
+    down.onclick = () => { collect(); const a = draft[current].rows; if (ri < a.length - 1) { [a[ri + 1], a[ri]] = [a[ri], a[ri + 1]]; } renderEdit(); };
+    del.onclick = () => { if (!confirm((r.who || '이 항목') + ' 항목을 지울까요?')) return; collect(); draft[current].rows.splice(ri, 1); renderEdit(); };
+    btns.append(up, down, del);
+    box.append(btns);
+    view.append(box);
+  });
+  const add = el('button', '+ 항목 추가', 'b'); add.type = 'button';
+  add.onclick = () => { collect(); draft[current].rows.push({ t: '', who: '새 항목', badge: '', color: 'green', lines: [''] }); renderEdit(); };
+  view.append(add);
+
+  const fb = el('div', undefined, 'ed'); fb.dataset.part = 'foot';
+  const ft = el('textarea'); ft.value = tab.foot || ''; ft.style.minHeight = '56px';
+  fb.append(field('맨 아래 메모 (비워도 됨)', ft));
+  view.append(fb);
+
+  const bar = el('div', undefined, 'bar');
+  const save = el('button', '저장', 'b main'), cancel = el('button', '취소', 'b'), reset = el('button', '처음 상태로', 'b del');
+  [save, cancel, reset].forEach(b => b.type = 'button');
+  save.onclick = doSave; cancel.onclick = stopEdit;
+  reset.onclick = () => {
+    if (!confirm('이 기기에서 고친 내용을 모두 지우고 처음 상태로 돌릴까요?')) return;
+    localStorage.removeItem(STORE_KEY); saved = null; data = clone(DEFAULT_DATA);
+    if (current >= data.length) current = 0;
+    editing = false; editbtn.textContent = '수정'; editbtn.classList.remove('on'); drawTabs(); render();
+  };
+  bar.append(save, cancel, reset);
+  view.append(bar);
+}
+function collect() {
+  if (!editing) return;
+  const tab = draft[current];
+  const head = view.querySelector('[data-part="head"]');
+  if (head) {
+    tab.label = head.querySelector('[data-k="label"]').value.trim() || tab.label;
+    tab.chips = [...head.querySelectorAll('[data-chip]')].map(c => [c.querySelector('input').value.trim(), c.querySelector('select').value]);
+  }
+  tab.rows = [...view.querySelectorAll('[data-row]')].map(box => {
+    const ins = box.querySelectorAll('input');
+    return { who: ins[0].value.trim(), t: ins[1].value.trim(), badge: ins[2].value.trim(), color: box.querySelector('select').value, lines: box.querySelector('textarea').value.split('\n').map(s => s.trim()).filter(Boolean) };
+  });
+  const foot = view.querySelector('[data-part="foot"] textarea');
+  if (foot) tab.foot = foot.value.trim();
+}
+function doSave() {
+  collect();
+  draft.forEach(tab => { tab.chips = (tab.chips || []).filter(c => c[0]); });
+  data = draft; saved = { at: new Date().toISOString(), data };
+  try { localStorage.setItem(STORE_KEY, JSON.stringify(saved)); } catch (e) { alert('저장하지 못했어요: ' + e.message); }
+  stopEdit();
+}
+function startEdit() { draft = clone(data); editing = true; editbtn.textContent = '수정 중'; editbtn.classList.add('on'); render(); }
+function stopEdit() { editing = false; draft = null; editbtn.textContent = '수정'; editbtn.classList.remove('on'); drawTabs(); render(); }
+editbtn.onclick = () => editing ? stopEdit() : startEdit();
+drawTabs();
+render();
 </script>
 </body>
 </html>
