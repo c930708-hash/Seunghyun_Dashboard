@@ -668,7 +668,7 @@ function drawSection(tab, focus) {
     };
     const lineNodes = r.lines.map(makeLine);
     body.append(...lineNodes);
-    if(['travel','shopping','threads'].includes(tab.id) && [r.who,...r.lines].some(s=>s.includes('아백 쓰레드 카피 생성기'))){
+    if(tab.id==='threads' && [r.who,...r.lines].some(s=>s.includes('아백 쓰레드 카피 생성기'))){
       const toolLink=el('a','생성기 열기','copygen');
       toolLink.href='https://claude.ai/public/artifacts/724ebd8c-597a-4100-9d95-53b5aa5e0c5a'; toolLink.target='_blank'; toolLink.rel='noopener noreferrer';
       toolLink.setAttribute('aria-label','아백 쓰레드 카피 생성기 열기');
