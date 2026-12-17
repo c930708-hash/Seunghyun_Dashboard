@@ -50,6 +50,7 @@ body{padding-bottom:calc(88px + env(safe-area-inset-bottom))}html{scroll-padding
 #threads .row{grid-template-columns:78px 78px minmax(0,1fr)}#threads .row:first-child .who{color:#17644c;font-weight:700}
 #daily-ai .row{grid-template-columns:56px 60px minmax(0,1fr)}#daily-ai .who{font-weight:600}.c-purple{background:#f0e3fb}.c-gray{background:#eaeaec}
 @media(max-width:560px){.sheettabs a{flex:1;min-width:0;padding-inline:5px}.sheettabs{height:48px}#threads .row{grid-template-columns:60px 65px minmax(0,1fr);gap:6px}#threads .badge{font-size:10.5px}#voices .row>div:not(.tools){display:block}#daily-ai .row{grid-template-columns:42px 46px minmax(0,1fr)}}
+.copygen{display:inline-flex;align-items:center;gap:4px;font-size:12px;font-weight:600;color:#135f50;text-decoration:none;background:#e4f1ed;border:1px solid #c8e4db;border-radius:6px;margin-top:6px;padding:4px 9px}.copygen:hover,.copygen:focus-visible{background:#d2eae1;text-decoration:underline}.copygen::after{content:'↗';font-size:13px;line-height:1}
 </style></head><body>
 <header><h1>운영 루틴</h1><span id="today"></span></header>
 <div class="syncbar"><span id="status" role="status">공통 저장본 확인 중…</span><button id="refresh">새로고침</button><button id="pair" hidden>편집 연결</button></div>
@@ -209,10 +210,10 @@ const DEFAULT_DATA = [
         "t": "동시 진행",
         "badge": "Aside",
         "color": "blue",
-        "who": "쓰레드(아백) 여행 꿀팁 작성",
+        "who": "쓰레드 · 여행 꿀팁 게시",
         "lines": [
-          "Claude 고정 채팅방에 요청 → 원문 그대로 게시 · 본문과 답글에 링크 없음",
-          "숙소명·가격·해시태그 없이 지역에 맞는 여행 팁을 작성. 자세한 기준은 참고내용 시트에서 확인."
+          "아백 쓰레드 카피 생성기로 작성 → 유튜브 공개와 동시에 게시",
+          "지역에 맞는 여행 팁을 생성기에 직접 입력해 요청하고 결과 원문을 사용. 숙소명·가격·링크·해시태그 없이 작성."
         ]
       },
       {
@@ -245,15 +246,15 @@ const DEFAULT_DATA = [
     "label": "쇼핑 쇼츠 · 룸노트리빙",
     "chips": [
       [
-        "Aside · 제품 조사와 원본 수집",
-        "blue"
+        "제작 시간·편수 미정",
+        "gray"
       ],
       [
-        "제미나이 · 영상 제작",
+        "제미나이 ‘쇼쇼’ · 영상 제작",
         "purple"
       ],
       [
-        "유튜브 쇼츠 + 인스타 릴스",
+        "승인 후 유튜브·쓰레드 동시 게시",
         "green"
       ]
     ],
@@ -262,56 +263,89 @@ const DEFAULT_DATA = [
         "t": "제품 선정",
         "badge": "Aside",
         "color": "blue",
-        "who": "쿠팡 판매 확인 · 원본 영상 3~5개 수집",
+        "who": "쿠팡 판매 확인 → 도우인 검색 → TikVideo 다운로드",
         "lines": [
-          "세로 9:16 · 1080×1920 이상, 가능하면 4K",
-          "워터마크·로고가 없고 중국어 자막이 적거나 가장자리에만 있는 영상 우선. 사용 장면·클로즈업·장점 비교 컷을 골고루 수집."
+          "사용 장면·클로즈업·장점 비교가 담긴 원본 클립 3~5개 확보",
+          "실제 쿠팡 판매 페이지와 상품 URL을 확인하고, 중국어로 도우인 등에서 제품 영상을 검색. 세로 9:16, 1080×1920 이상, 가능하면 4K. 워터마크·로고가 없고 중국어 자막이 적은 영상 우선."
         ]
       },
       {
-        "t": "자료 전달",
+        "t": "제작 의뢰",
         "badge": "Aside",
         "color": "blue",
-        "who": "제품별 드라이브 폴더에 원본과 info.txt 저장",
+        "who": "제미나이 ‘쇼쇼’ 고정 채팅방에 제품별 제작 요청",
         "lines": [
           "Gemini 쇼핑쇼츠 → 01_원본_대기 → 번호_제품명",
-          "clip_01.mp4부터 순서대로 저장. 제품명·핵심 장점 2~3줄·검증한 쿠팡 상품 URL·업로드 플랫폼 2곳을 info.txt 또는 구글 문서에 기록. 파트너스 링크는 생성 가능할 때만 기입.",
-          "가격대·참고 영상(ref.mp4)·대본 아이디어는 선택. 기본 톤은 경쾌하게.",
-          "제미나이에 폴더명·클립 수·최고 해상도·쿠팡 판매 여부와 상품 URL 전달."
+          "clip_01.mp4부터 순서대로 저장. info.txt 또는 구글 문서에 제품명·핵심 장점 2~3줄·쿠팡 상품 URL·대상 플랫폼(유튜브·인스타)을 기록. 파트너스 링크는 생성 가능할 때만 기입.",
+          "가격대·요청 톤·참고 영상(ref.mp4)·대본 아이디어는 선택. 폴더명·클립 수·최고 해상도·쿠팡 판매 여부와 URL을 쇼쇼에 전달."
         ]
       },
       {
         "t": "영상 제작",
         "badge": "제미나이",
         "color": "purple",
-        "who": "대본 → 한국어 음성(Zephyr) → 고화질 편집",
+        "who": "첫 3초에 시선을 끄는 약 20초 영상 제작",
         "lines": [
-          "자막·썸네일·유튜브 고정 댓글·인스타 캡션 제작",
-          "유튜브 쇼츠와 인스타 릴스 두 플랫폼용으로 제작."
+          "Zephyr 한국어 음성 · 화면과 대사·자막을 장면별로 일치",
+          "경쾌한 톤으로 앞뒤 무음 제거 후 1.08배속. 원본 소리는 끄고 중국어 자막은 제거하거나 가림. 자막은 화면 중앙보다 조금 위에 한 줄씩 배치.",
+          "화면에 없는 기능이나 장면은 언급하지 않음. 동일 모델인지 불확실하면 브랜드·가격·수치를 단정하지 않음. 안전 주의사항은 자막에 포함.",
+          "영상과 썸네일 오른쪽 위에 광고 표시. 썸네일은 대표 장면에 노란색·흰색 제목으로 강조."
+        ]
+      },
+      {
+        "t": "결과 저장",
+        "badge": "제미나이",
+        "color": "purple",
+        "who": "최종 영상 MP4 · 썸네일 PNG · 자막 SRT · 업로드 문서",
+        "lines": [
+          "드라이브 → (룸노트리빙) 쇼핑 인스타 릴스, 유튜브 쇼츠 → 릴스 → 번호_제품명 (Gemini)",
+          "업로드 문서에 최종 대본·유튜브 고정 댓글·인스타 캡션과 해시태그·자동 DM 문구 포함. 제미나이는 제작과 저장까지만 담당."
+        ]
+      },
+      {
+        "t": "검수·준비",
+        "badge": "Aside",
+        "color": "blue",
+        "who": "최신 수정본 검수 → 인포크 등록 → 완료 알림",
+        "lines": [
+          "쿠팡 파트너스 링크·상품 이미지·번호 확인, 인스타용 추천 음악 준비",
+          "실제 완성 파일의 해상도·음성·자막과 화면 일치 여부 확인. 맞지 않는 장면은 쇼쇼에 수정 요청 후 최신본 재검수.",
+          "중간 보고 없이 문제 발생 시에만 별도 알림. 검수 완료 후 텔레그램: (룸노트리빙) 쇼핑쇼츠 제작 완료"
         ]
       },
       {
         "t": "완성 후",
-        "badge": "Aside",
-        "color": "blue",
-        "who": "제미나이 완성본 확인 후 텔레그램 알림",
+        "badge": "승현",
+        "color": "yellow",
+        "who": "최종 검수 후 “업로드해” 지시 · 인스타는 직접 게시",
         "lines": [
-          "중간 보고 없이 문제 발생 시와 완료 시에만 알림",
-          "완료 문구: (룸노트리빙) 쇼핑쇼츠 제작 완료"
+          "Aside가 영상·캡션·고정 댓글·추천 음악 준비",
+          "제작 완료는 게시 승인이 아님. 사용자가 인스타 앱에서 직접 업로드."
         ]
       },
       {
-        "t": "업로드 시",
+        "t": "승인 후",
         "badge": "Aside",
         "color": "blue",
-        "who": "쓰레드에 아백으로 작성한 생활 꿀팁 게시",
+        "who": "유튜브 즉시 공개 · 댓글 등록 및 고정",
         "lines": [
-          "쓰레드 본문·답글에 링크 없음 · 세부 지침은 참고내용 시트",
-          "쓰레드·페이스북은 조회수 1,000회 전까지 링크 없이 살림 꿀팁만 게시. 쓰레드 프로필에도 인포크 링크를 넣지 않음."
+          "예약 없이 고화질 원본으로 게시. 제목·설명·해시태그와 인포크 상품 번호 확인.",
+          "쿠팡 파트너스 링크와 대가성 문구를 확인하고 게시 결과 검수."
+        ]
+      },
+      {
+        "t": "동시 진행",
+        "badge": "Aside",
+        "color": "blue",
+        "who": "쓰레드 · 살림과 생활 꿀팁 게시",
+        "lines": [
+          "아백 쓰레드 카피 생성기로 작성 → 유튜브 공개와 동시에 게시",
+          "상품 홍보 대신 생활에 바로 쓸 수 있는 팁을 작성. 쓰레드 본문·답글 모두 링크 없음. 프로필에도 인포크 링크를 넣지 않음.",
+          "페이스북도 조회수 1,000회 전까지 링크 없이 살림 팁만 게시. 영상 자동 연동은 미정."
         ]
       }
     ],
-    "foot": "룸노트리빙 블로그는 임시휴업 중입니다. 쇼핑 쇼츠는 계속 제작합니다."
+    "foot": "룸노트리빙 블로그는 임시휴업 중입니다. 쇼핑쇼츠와 연동하지 않습니다."
   },
   {
     "id": "kmong",
@@ -474,21 +508,22 @@ const DEFAULT_DATA = [
         ]
       },
       {
-        "t": "작성 방식",
-        "badge": "아백",
+        "t": "작성 도구",
+        "badge": "공통",
         "color": "purple",
-        "who": "현재 아백 ‘쓰레드 카피 생성기’로 작성 중",
+        "who": "아백 쓰레드 카피 생성기",
         "lines": [
-          "친구에게 말하듯 실용적인 팁을 작성. 주제·말투·대상·글자 수·확인한 사실을 넣고 스타일 3개 중 하나를 선택.",
-          "결과의 안내 문구는 제외하고, 추가 설명이 필요하면 첫 답글에 나머지 팁만 작성."
+          "숙소픽·룸노트리빙 모두 생성기에 직접 입력해 작성.",
+          "주제·말투(친구에게 말하듯이)·대상·글자 수·확인한 사실을 넣고 스타일 3개 중 하나를 선택. 안내 문구는 제외하고 추가 팁은 첫 답글에 작성."
         ]
       },
       {
         "t": "살림·생활",
         "badge": "룸노트리빙",
         "color": "blue",
-        "who": "영상 업로드 때 살림 꿀팁·생활 정보글 게시",
+        "who": "유튜브 공개와 동시에 살림·생활 꿀팁 게시",
         "lines": [
+          "상품 홍보 없이 바로 활용할 수 있는 생활 정보 위주로 작성.",
           "예: 기름 묻은 팬은 따로 두고 컵 → 밥그릇 → 접시 → 팬 순으로 설거지하기.",
           "조회수 1,000회 전까지 쓰레드·페이스북은 생활 팁만 게시. 쓰레드 프로필에도 인포크 링크를 넣지 않음."
         ]
@@ -497,10 +532,10 @@ const DEFAULT_DATA = [
         "t": "여행",
         "badge": "숙소픽",
         "color": "blue",
-        "who": "유튜브 업로드 승인 시 지역에 맞는 여행 팁을 바로 게시",
+        "who": "유튜브 공개와 동시에 지역별 여행 꿀팁 게시",
         "lines": [
-          "Claude 고정 채팅방 ‘쓰레드(아백)’에 요청 → 원문 그대로 게시",
-          "친구에게 말하듯 2~3줄, 주제 태그 1개. 숙소명·가격·해시태그·제휴 문구 없이 작성. 꿀팁 조회수 1,000회 전에는 릴스 대신 글만 게시.",
+          "생성기 결과 원문을 사용해 친구에게 말하듯 2~3줄로 작성.",
+          "주제 태그 1개. 숙소명·가격·해시태그·제휴 문구 없이 작성. 꿀팁 조회수 1,000회 전에는 릴스 대신 글만 게시.",
           "예: 무료 취소 마감이 15일 00:00이면 14일 23:59까지 취소하기."
         ]
       },
@@ -630,7 +665,13 @@ function drawSection(tab, focus) {
     };
     const lineNodes = r.lines.map(makeLine);
     body.append(...lineNodes);
-    const addLineAfter = () => { show(true); const n = makeLine(''); body.append(n); sync(); caretEnd(n); };
+    if(['travel','shopping','threads'].includes(tab.id) && [r.who,...r.lines].some(s=>s.includes('아백 쓰레드 카피 생성기'))){
+      const toolLink=el('a','생성기 열기','copygen');
+      toolLink.href='https://claude.ai/public/artifacts/724ebd8c-597a-4100-9d95-53b5aa5e0c5a'; toolLink.target='_blank'; toolLink.rel='noopener noreferrer';
+      toolLink.setAttribute('aria-label','아백 쓰레드 카피 생성기 열기');
+      body.append(toolLink);
+    }
+    const addLineAfter = () => { show(true); const n = makeLine(''); body.insertBefore(n,body.querySelector('.copygen')); sync(); caretEnd(n); };
     const tools = el('div', undefined, 'tools');
     const dot = tool('', () => { r.color = next(r.color || 'green'); badge.style.cssText = BADGE_STYLE[r.color]; dot.style.background = DOT[r.color]; save(); }); dot.className = 'dot'; dot.style.background = DOT[r.color || 'green']; dot.setAttribute('aria-label','색 바꾸기'); dot.title = '상태 색 바꾸기';
     tools.append(dot,
