@@ -3,129 +3,98 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#142a25">
+<meta name="theme-color" content="#fbfbfb">
 <meta name="robots" content="noindex">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <title>운영 루틴</title>
 <style>
-:root{color-scheme:light;background:#f1f5f2;color:#182a24;font-family:system-ui,sans-serif}
-*{box-sizing:border-box}body{margin:0}
-header{background:#142a25;color:#fff;padding:22px 18px 0}
-main,.wrap{max-width:720px;margin:auto}main{padding:0 12px 40px}
-.top{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
-.day{color:#b1dfca;font-size:.86rem;margin:0 0 4px}
-h1{margin:0 0 14px;font-size:clamp(1.45rem,5.5vw,2rem);letter-spacing:-.04em}
-.editbtn{flex:0 0 auto;background:#21463b;color:#fff;border:1px solid #3c6b5b;border-radius:999px;padding:8px 14px;font:inherit;font-weight:800;font-size:.86rem;cursor:pointer;margin-top:4px}
-.editbtn.on{background:#f6c445;color:#2b2200;border-color:#f6c445}
-.tabs{display:flex;gap:6px;overflow-x:auto;margin:0 -18px;padding:0 18px;scrollbar-width:none}
-.tabs::-webkit-scrollbar{display:none}
-.tab{flex:0 0 auto;background:transparent;color:#b1dfca;border:1px solid #2f5748;border-radius:999px 999px 0 0;border-bottom:0;padding:10px 13px;font:inherit;font-weight:800;cursor:pointer;font-size:.9rem;min-height:42px}
-.tab[aria-selected="true"]{background:#f1f5f2;color:#17382a}
-.panel{padding-top:12px}
-.strip{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 10px}
-.chip{font-size:.78rem;font-weight:800;padding:6px 10px;border-radius:999px;white-space:nowrap}
-.c-green{background:#e3f4ea;color:#1d5b45}.c-blue{background:#e9edfb;color:#38477f}
-.c-yellow{background:#fff1d8;color:#7a4c0c}.c-red{background:#fde8e6;color:#8a3327}
-.badge{font-size:.74rem;font-weight:800;padding:3px 8px;border-radius:999px}
-.line{margin:0;font-size:.9rem;line-height:1.5;color:#334840}
-.line+.line{margin-top:2px}
-.tl{background:#fff;border:1px solid #dce6e0;border-radius:14px;overflow:hidden;box-shadow:0 1px 3px #17362b08}
-.row{display:grid;grid-template-columns:62px 1fr;gap:10px;padding:10px 12px;border-top:1px solid #edf2ee;align-items:start}
-.row:first-child{border-top:0}
-.row.not{grid-template-columns:1fr}
-.t{font-weight:800;font-variant-numeric:tabular-nums;font-size:.85rem;color:#1c4c3b;padding-top:1px;letter-spacing:-.02em;word-break:keep-all}
-.who{font-weight:800;font-size:.94rem;letter-spacing:-.02em}
-.mini{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:3px}
-.cycle{margin:8px 2px 0;font-size:.82rem;font-weight:700;color:#376552;line-height:1.5}
-.saved{margin:10px 2px 0;font-size:.76rem;color:#6b8378}
-/* 바로 수정 */
-[contenteditable]{outline:none;border-radius:4px;cursor:text;-webkit-user-modify:read-write-plaintext-only}
-[contenteditable]:focus{background:#fff7d6;box-shadow:0 0 0 2px #f6c445}
-[contenteditable]:empty:before{content:attr(data-ph);color:#a9bab2;font-weight:600}
-.tools{display:none;gap:5px;flex-wrap:wrap;margin-top:6px}
-.row:focus-within .tools,.chipg:focus-within .ctool{display:flex}
-.tool{font:inherit;font-size:.74rem;font-weight:800;border:1px solid #cfe2d8;background:#fff;color:#1c4c3b;border-radius:999px;padding:3px 9px;cursor:pointer}
-.tool.del{color:#8a3327;border-color:#f0c9c3}
-.dot{width:20px;height:20px;border-radius:50%;border:2px solid #fff;box-shadow:0 0 0 1px #cfe2d8;padding:0;cursor:pointer}
-.chipg{display:inline-flex;align-items:center;gap:4px}
-.ctool{display:none;gap:4px}
-.addrow{display:flex;justify-content:space-between;align-items:center;margin:8px 2px 0;gap:8px}
-.add{white-space:nowrap;font:inherit;font-size:.8rem;font-weight:800;border:1px dashed #b9d0c4;background:transparent;color:#376552;border-radius:999px;padding:5px 11px;cursor:pointer}
-.status{font-size:.74rem;color:#6b8378}
-.reset{font:inherit;font-size:.74rem;color:#8a9c95;background:none;border:0;text-decoration:underline;cursor:pointer;padding:0}
-.t:empty{min-height:1em}</style>
-</head>
-<body>
-<header><div class="wrap">
-<div class="top">
-<div><p class="day" id="today">한국시간</p><h1>운영 루틴</h1></div>
-
-</div>
-<nav class="tabs" id="tabs" role="tablist" aria-label="운영 루틴 구역"></nav>
-</div></header>
-<main><div id="view" class="panel" role="tabpanel" tabindex="-1"></div></main>
+:root{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Apple SD Gothic Neo","Malgun Gothic",sans-serif;color:#232527;background:#fbfbfb;font-synthesis:none;--sub:#686c70;--rule:#e0e2e4}
+*{box-sizing:border-box}body{margin:0 auto;padding:0 16px 36px;max-width:810px;line-height:1.5;word-break:keep-all;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+header,.heading,footer,.addrow{display:flex;align-items:center;justify-content:space-between;gap:10px}
+header{padding:22px 0 2px}h1,h2,p{margin:0}h1{font-size:21px;letter-spacing:-.045em}#today,.status,footer{font-size:12px;color:var(--sub)}
+section{margin-top:20px}.heading{margin-bottom:3px}h2{font-size:15px;letter-spacing:-.025em;font-weight:700}
+.row{display:grid;grid-template-columns:84px 62px minmax(0,1fr);gap:9px;align-items:start;padding:7px 0;border-top:1px solid var(--rule);letter-spacing:-.015em}
+.t{font-size:12.5px;line-height:20px;color:var(--sub)}.badge{font-size:11.5px;line-height:18px;border-radius:18px;padding:1px 3px;text-align:center;font-weight:600;letter-spacing:0}
+.who{font-size:14px;line-height:20px;font-weight:500}.line,.cycle{font-size:12.5px;margin:2px 0 0;color:var(--sub);line-height:1.5}
+section:not(.expanded) .more,section:not(.expanded) .line~.line{display:none}
+.line:empty:not(:focus){margin:0;height:0;overflow:hidden}
+button{font:inherit;color:inherit;cursor:pointer;border:none;background:none;padding:0}button:focus-visible{outline:2px solid #5d94c4;outline-offset:2px}
+.expand,.add,.reset{color:var(--sub);font-size:12px;padding:4px 0}.expand:hover,.add:hover,.reset:hover{color:#195e93;text-decoration:underline}
+.strip,.tools,.chipg,.ctool{align-items:center;gap:6px;flex-wrap:wrap}.strip{display:flex;padding:5px 0 10px}.chipg{display:inline-flex}.chip{border-radius:14px;font-size:12px;padding:3px 9px}.c-green{background:#dceee8}.c-blue{background:#d8ecff}.c-red{background:#fadddc}.c-yellow{background:#faebd8}
+.cycle{margin-top:5px}.addrow{margin:6px 0 0}.add{color:#346689}.reset{text-decoration:underline;white-space:nowrap}footer{border-top:1px solid var(--rule);margin-top:22px;padding-top:12px;flex-wrap:wrap}
+[contenteditable]{outline:none;cursor:text;min-width:0;-webkit-user-modify:read-write-plaintext-only}
+[contenteditable]:focus{background:#fff5d6;box-shadow:0 0 0 2px #e5bd64;border-radius:4px}
+[contenteditable]:empty:before{content:attr(data-ph);color:#757a81;font-weight:400}.t:empty{min-height:20px}
+.tools,.ctool{display:none}.row:focus-within .tools,.chipg:focus-within .ctool{display:flex}.tools{grid-column:1/-1;padding:1px 0 3px}
+.tool{font-size:12px;border:1px solid #d5dcdf;background:white;border-radius:18px;padding:4px 10px}.del{color:#aa3933}.dot{width:22px;height:22px;border-radius:50%;border:2px solid white;box-shadow:0 0 0 1px #bec9d2}
+@media(max-width:560px){body{padding:0 13px 30px}header{padding-top:14px}h1{font-size:18px}h2{font-size:14px}.row{grid-template-columns:78px 58px minmax(0,1fr);gap:8px;padding:6px 0}.who{font-size:13px;line-height:19px}.line,.cycle,.t{font-size:12px}.badge{font-size:11px;line-height:17px}.heading{margin-bottom:2px}section{margin-top:16px}}
+@media(max-width:415px){body{padding-inline:10px}.row{grid-template-columns:64px 49px minmax(0,1fr);gap:6px}.t{font-size:11px;letter-spacing:-.03em}.badge{font-size:10.5px}.line{font-size:11.8px}.expand{font-size:11px}}
+</style></head><body>
+<header><h1>운영 루틴</h1><span id="today"></span></header>
+<main id="view"></main>
+<footer><span id="status" role="status"></span><button class="reset" id="reset">처음 상태로</button></footer>
 <script>
-// 색: green(자동·완료) · yellow(대기·일시정지) · blue(직접) · red(문제)
 const DEFAULT_DATA = [
   {
     id: 'blog', label: '블로그',
-    chips: [['아침 자동 2건', 'green'], ['주간 분석 일 07:00 안에서', 'green'], ['퇴근 후 직접 검수', 'blue']],
+    chips: [["아침 자동 2건","green"],["주간 분석 일요일 07:00","green"],["퇴근 후 직접 검수","blue"]],
     rows: [
-      { t: '매일 07:00', who: '머니앤핏', badge: '자동', color: 'green', lines: ['일반글 4편: 분석방 키워드로 참고 글 찾아 아백 사이트로 작성 (경제주제 2 · 경제인물 · 주식기초)', '홈판 3편: 슈츠비 최신 글 3개 캡처 → 클로드 프로젝트로 작성', '원고 글자는 그대로, 사진 · 강조만 직접 작업', '로컬 링크에 올리고 텔레그램 알림 (네이버 접속 안 함)'] },
-      { t: '일요일 07:00', who: '머니앤핏 주간 분석', badge: '자동', color: 'green', lines: ['같은 07:00 루틴 안에서 글 쓰기 전에 분석방에 다음 주 일반글 키워드 28개 요청', '따로 돌던 일요일 06:00 분석 루틴은 쉬는 중'] },
-      { t: '매일 08:30', who: '스타온에어', badge: '자동', color: 'green', lines: ['홈판 4편 + 스타 인물사전 2편', 'PC 고정 링크에 올리고 텔레그램 알림'] },
-      { t: '퇴근 후', who: '머니앤핏 · 스타온에어', badge: '직접', color: 'blue', lines: ['링크에서 검수', '네이버에 직접 붙여넣어 임시저장 → 예약 발행', '고칠 문장은 글쓰기방에 말하면 수정하고 학습노트에 반영'] }
+      {"t":"매일 07:00","badge":"Aside","color":"blue","who":"머니앤핏 글 7편","lines":["일반글 4(아백) · 홈판 3(Claude 원고) → 사진·서식 → 로컬 링크","일반글은 경제 주제 2편, 경제 인물 1편, 주식 기초 1편. 홈판은 슈츠비 최신 글 3개를 캡처해 Claude에 요청.","원고는 유지하고 공식 자료와 다른 수치는 정정. 네이버에 접속하지 않고 텔레그램으로 알림."]},
+      {"t":"일요일","badge":"Aside","color":"blue","who":"주간 분석","lines":["07:00 루틴에서 분석방에 다음 주 키워드 28개 요청","글 작성 전에 진행. 별도 06:00 분석 루틴은 일시정지."]},
+      {"t":"매일 08:30","badge":"Aside","color":"blue","who":"스타온에어 홈판 4편 + 인물사전 2편","lines":["PC 고정 링크 · 텔레그램 알림"]},
+      {"t":"퇴근 후","badge":"승현","color":"yellow","who":"검수 → 네이버 예약 발행","lines":["","두 블로그 원고를 확인하고 직접 붙여넣어 임시저장 후 예약 발행. 수정은 글쓰기방에 요청."]}
     ],
-    foot: '자동 루틴은 무료 플랜이라 최대 3개까지 돌아가요 (머니앤핏 07:00 · 스타온에어 08:30 · 여행쇼츠 10:00).'
+    foot: "매일 07:00 머니앤핏 · 08:30 스타온에어 · 10:00 여행 쇼츠"
   },
   {
-    id: 'travel', label: '여행 쇼츠',
-    chips: [['숙소픽 · 국내 · 한국어판', 'green'], ['매일 1편', 'green'], ['외국 계정 잠깐 쉼', 'yellow']],
+    id: 'travel', label: '여행 쇼츠 · 숙소픽 (국내)',
+    chips: [["국내 · 한국어판","green"],["매일 1편","green"],["외국 계정 잠깐 쉼","yellow"]],
     rows: [
-      { t: '매일 10:00', who: 'Aside 준비', badge: '자동', color: 'green', lines: ['전날 편 완성 확인 · 업로드 자료(캡션 · 고정 댓글) 정리', '새 국내 숙소 고르기 · 공식 사진 20~25장 + 숙소 정보 드라이브에 저장', 'Claude 여여쇼 프로젝트에 제작 요청 · 텔레그램 보고'] },
-      { t: '매일 낮', who: 'Claude 여여쇼 제작', badge: '자동', color: 'green', lines: ['대본 · 컷 계획 → Google Flow 영상 (계정 4개 돌려 쓰기, 모자라면 듀엣) → 목소리 · 자막 편집', '유튜브용 4K (음악) + 인스타용 4K (목소리만) 2개를 [클로드] 여행쇼츠 폴더에 저장'] },
-      { t: '완성 후', who: '승현 검수', badge: '직접', color: 'blue', lines: ['영상 확인 후 \'업로드해\'라고 말하면 그때 업로드', '인스타 숙소픽은 앱으로 직접 업로드 (AI 레이블 켜기)'] },
-      { t: '업로드해 지시 후', who: 'Aside 업로드', badge: '승인 후', color: 'green', lines: ['유튜브 숙소픽에 예약 없이 바로 공개 + 고정 댓글', '쓰레드 숙소픽: 클로드 쓰레드(아백) 프로젝트가 써 준 여행 꿀팁 글을 그대로 게시', '자동 답글 시트에 숙소 추가 · 드라이브 업로드완료로 이동'] },
-      { t: '공개 후', who: '댓글 자동 답글', badge: '10분마다', color: 'yellow', lines: ['유튜브 숙소픽 자동 답글 작동 중', '인스타 · 쓰레드 자동 답글 · DM은 Meta 접근 차단으로 멈춤 (12/15부터)'] },
-      { t: '잠깐 쉼', who: 'Korea Stay Pick', badge: '쉬는 중', color: 'red', lines: ['외국 계정 유튜브 · 인스타 · 쓰레드 잠깐 쉼 · 외국 숙소 · 영어판 안 만듦'] }
+      {"t":"매일 10:00","badge":"Aside","color":"blue","who":"전날 편 확인 → 숙소·사진 20~25장 → Claude 요청","lines":["","전날 4K 영상 2개와 캡션·고정 댓글 확인. 새 국내 숙소의 공식 사진과 숙소 정보를 드라이브에 저장한 뒤 여여쇼에 요청하고 텔레그램으로 알림."]},
+      {"t":"매일 낮","badge":"Claude","color":"purple","who":"대본·Flow·목소리·편집 (매일 1편)","lines":["유튜브용 4K(음악) + 인스타용 4K(목소리만)","여여쇼에서 한국어판만 제작. 컷 계획 → Flow 영상 → 내레이션·자막 편집 후 [클로드] 여행쇼츠 폴더에 저장."]},
+      {"t":"완성 후","badge":"승현","color":"yellow","who":"검수 → “업로드해” · 인스타는 앱으로 직접","lines":["","인스타 숙소픽에 올릴 때 AI 레이블 켜기. 검수 전 자동 업로드 없음."]},
+      {"t":"승인 후","badge":"Aside","color":"blue","who":"유튜브 바로 공개(예약 없음) + 고정 댓글","lines":["인포크 · 자동 답글 시트 등록","숙소픽에만 업로드. 드라이브 폴더를 업로드완료로 이동."]},
+      {"t":"동시 진행","badge":"Claude","color":"purple","who":"쓰레드(아백) 여행 꿀팁 작성","lines":["Aside가 숙소픽에 원문 그대로 게시","링크·해시태그·숙소명·가격 없이 지역에 맞는 꿀팁을 요청."]},
+      {"t":"10분마다","badge":"자동","color":"green","who":"유튜브 자동 대댓글","lines":["","Apps Script로 등록된 영상의 댓글 확인."]},
+      {"t":"복구 필요","badge":"오류","color":"red","who":"인스타·쓰레드 자동 답글 및 DM","lines":["Meta API 접근 차단","12월 15일 오류 발생, 16일 연결 검사에서도 차단 확인."]},
+      {"t":"잠깐 쉼","badge":"휴식","color":"gray","who":"외국 계정 Korea Stay Pick","lines":["유튜브·인스타·쓰레드 잠깐 쉬는 중","외국 숙소와 영어판 제작도 잠시 중단."]}
     ],
-    foot: '숙소 가격은 영상 · 캡션 · 댓글 어디에도 쓰지 않아요.'
+    foot: "숙소 가격은 영상·캡션·댓글 어디에도 쓰지 않아요."
   },
   {
     id: 'shopping', label: '쇼핑 쇼츠',
-    chips: [['룸노트리빙', 'green'], ['새 방식 정하는 중', 'yellow']],
+    chips: [["룸노트리빙","green"],["새 방식 정하는 중","yellow"]],
     rows: [
-      { t: '정하는 중', who: '방식 결정', badge: '직접', color: 'yellow', lines: ['룸노트리빙 쇼핑 쇼츠는 새 방식을 정하는 중', '정해지면 역할과 순서를 여기에 채움'] },
-      { t: '계속', who: '쓰레드 · 페이스북', badge: '링크 없이', color: 'yellow', lines: ['조회수 1,000회 전까지 링크 없이 살림 꿀팁만 · 프로필에도 인포크 링크 안 넣음'] }
+      {"t":"정하는 중","badge":"승현","color":"yellow","who":"룸노트리빙 제작 방식 새로 정하는 중","lines":["","쓰레드·페이스북은 조회수 1,000회 전까지 링크 없이 살림 꿀팁만 게시. 쓰레드 프로필에도 인포크 링크를 넣지 않음."]}
     ],
-    foot: '룸노트리빙 블로그 글은 지금 쓰지 않아요.'
+    foot: "룸노트리빙 블로그 글은 지금 쓰지 않아요."
   },
   {
     id: 'kmong', label: '크몽 · 숨고',
-    chips: [['크몽 판매중 2건', 'green'], ['전자책 승인 대기', 'yellow'], ['정산 계좌 등록 완료', 'green']],
+    chips: [["크몽 판매 중 2건","green"],["엑셀 승인 대기","yellow"],["정산 계좌 등록 완료","green"]],
     rows: [
-      { t: '12/17 승인', who: '블로그 원고 작성 (#917223)', badge: '판매중', color: 'green', lines: ['상위 0.3 블로그 원고 작성 맛집 병원 학원 포스팅', 'STANDARD 5,000원 (1,500자 1편, 2일) · DELUXE 9,000원 (2,500자 1편 + 썸네일) · PREMIUM 29,000원 (2,500자 5편, 7일)'] },
-      { t: '12/17 승인', who: '블로그 원고 월간 대행 (#917258)', badge: '판매중', color: 'green', lines: ['상위 0.3 블로그 원고 월간 대행 맛집 병원 포스팅', 'STANDARD 19,000원 (월 4편) · DELUXE 35,000원 (월 8편) · PREMIUM 49,000원 (월 12편)'] },
-      { t: '12/13 제출', who: '크몽 전자책 (#913616)', badge: '승인대기중', color: 'yellow', lines: ['부업 세금 엑셀 3.3 원천징수 종합소득세 자동 계산 · 11,000원', '승인 대기 중 (영업일 7일 이내)'] },
-      { t: '', who: '숨고 블로그 원고대행', badge: '승인 완료', color: 'green', lines: ['승현 확인 기준 승인 완료'] },
-      { t: '', who: '정산 계좌', badge: '등록 완료', color: 'green', lines: ['크몽 · 숨고 모두 등록'] }
+      {"t":"판매 중","badge":"승인","color":"green","who":"크몽 블로그 원고 작성","lines":["5,000원 · 9,000원 · 29,000원","#917223 · 12/17 승인 · 상위 0.3 블로그 원고 작성 맛집 병원 학원 포스팅","1,500자 1편(2일) · 2,500자 1편과 썸네일(2일) · 2,500자 5편(7일)"]},
+      {"t":"판매 중","badge":"승인","color":"green","who":"크몽 블로그 월간 대행","lines":["4편 19,000원 · 8편 35,000원 · 12편 49,000원","#917258 · 12/17 승인 · 상위 0.3 블로그 원고 월간 대행 맛집 병원 포스팅"]},
+      {"t":"심사 중","badge":"대기","color":"yellow","who":"크몽 부업 세금 엑셀","lines":["11,000원 · 12월 13일 제출","#913616 · 부업 세금 엑셀 3.3 원천징수 종합소득세 자동 계산 · 승인 대기 중(영업일 7일 이내)"]},
+      {"t":"승인 완료","badge":"승인","color":"green","who":"숨고 블로그 원고대행","lines":["승현님 확인 기준"]},
+      {"t":"주문 오면","badge":"승현","color":"yellow","who":"문의·주문 응대","lines":["","크몽·숨고 모두 정산 계좌 등록 완료."]}
     ],
-    foot: '주문이 오면 원고는 머니앤핏 방식으로 작성해요.'
+    foot: "주문이 오면 머니앤핏 방식으로 원고를 작성해요."
   }
 ];
 const STORE_KEY = 'routine-dashboard-edit-v2';
-const ORDER = ['green', 'yellow', 'blue', 'red'];
-const BADGE_STYLE = { green: 'background:#e3f4ea;color:#215844', yellow: 'background:#fff1d8;color:#7a4c0c', blue: 'background:#e9edfb;color:#38477f', red: 'background:#fde8e6;color:#8a3327' };
-const DOT = { green: '#4caf7d', yellow: '#f0b43c', blue: '#6c80d6', red: '#d9675a' };
+const ORDER = ['blue','purple','yellow','green','red','gray'];
+const DOT = {blue:'#bce3ff',purple:'#e3c8f6',yellow:'#f4d9bb',green:'#bde2de',red:'#fddad7',gray:'#eaeaec'};
+const BADGE_STYLE = Object.fromEntries(ORDER.map(key => [key,'background:'+DOT[key]+';color:'+({red:'#932c28',gray:'#595b60'}[key]||'#1c2730')]));
 const clone = v => JSON.parse(JSON.stringify(v));
 let saved = null;
 try { const s = JSON.parse(localStorage.getItem(STORE_KEY)); if (s && Array.isArray(s.data) && s.data.length) saved = s; } catch (e) {}
 let data = saved ? saved.data : clone(DEFAULT_DATA);
-let current = 0;
+const expanded = new Set();
 
 const dayLabel = new Intl.DateTimeFormat('ko-KR', { timeZone: 'Asia/Seoul', month: 'long', day: 'numeric', weekday: 'long' });
 document.getElementById('today').textContent = dayLabel.format(new Date()) + ' · 한국시간';
-const tabs = document.getElementById('tabs'), view = document.getElementById('view');
+const view = document.getElementById('view');
 const el = (tag, text, cls) => { const n = document.createElement(tag); if (text !== undefined) n.textContent = text; if (cls) n.className = cls; return n; };
 const next = c => ORDER[(ORDER.indexOf(c) + 1) % ORDER.length];
 const fmt = iso => new Date(iso).toLocaleString('ko-KR', { timeZone: 'Asia/Seoul', month: 'numeric', day: 'numeric', hour: '2-digit', minute: '2-digit' });
@@ -137,7 +106,7 @@ function ed(node, ph, onChange, opts = {}) {
   node.spellcheck = false;
   if (ph) node.dataset.ph = ph;
   let dirty = false;
-  node.addEventListener('input', () => { dirty = true; onChange(node.textContent.replace(/\n/g, ' ')); });
+  node.addEventListener('input', () => { dirty = true; onChange(node.textContent.replace(/\n/g, ' ')); save(); });
   node.addEventListener('blur', () => { if (!dirty) return; dirty = false; node.textContent = node.textContent.replace(/\n/g, ' ').trim(); onChange(node.textContent); save(); });
   node.addEventListener('paste', e => { e.preventDefault(); document.execCommand('insertText', false, (e.clipboardData.getData('text/plain') || '').replace(/\s*\n\s*/g, ' ')); });
   node.addEventListener('keydown', e => {
@@ -148,58 +117,67 @@ function ed(node, ph, onChange, opts = {}) {
   return node;
 }
 function caretEnd(node) { node.focus(); const r = document.createRange(); r.selectNodeContents(node); r.collapse(false); const s = getSelection(); s.removeAllRanges(); s.addRange(r); }
-let status;
+const status = document.getElementById('status');
+const initialStatus = '글자를 눌러 수정 · 이 기기에 자동 저장';
+status.textContent = saved ? '이 기기에 저장됨 · ' + fmt(saved.at) : initialStatus;
 function save() {
   saved = { at: new Date().toISOString(), data };
-  try { localStorage.setItem(STORE_KEY, JSON.stringify(saved, (k, v) => k === 'lines' ? v.filter(Boolean) : k === 'chips' ? v.filter(c => c[0]) : v)); if (status) status.textContent = '이 기기에 저장됨 · ' + fmt(saved.at); }
+  try { localStorage.setItem(STORE_KEY, JSON.stringify(saved, (k, v) => k === 'chips' ? v.filter(c => c[0]) : v)); if (status) status.textContent = '이 기기에 저장됨 · ' + fmt(saved.at); }
   catch (e) { if (status) status.textContent = '저장 실패: ' + e.message; }
 }
 function tool(text, fn, cls) { const b = el('button', text, 'tool' + (cls ? ' ' + cls : '')); b.type = 'button'; b.addEventListener('mousedown', e => e.preventDefault()); b.onclick = fn; return b; }
 
-function drawTabs() {
-  tabs.replaceChildren();
-  data.forEach((tab, i) => {
-    const b = el('button', tab.label, 'tab');
-    b.type = 'button'; b.setAttribute('role', 'tab'); b.setAttribute('aria-selected', String(i === current));
-    b.onclick = () => { if (i !== current) { current = i; drawTabs(); render(); } };
-    if (i === current) b.ondblclick = () => { ed(b, '탭 이름', v => { tab.label = v || tab.label; }); caretEnd(b); };
-    tabs.append(b);
-  });
-}
 function render(focus) {
-  const tab = data[current];
   view.replaceChildren();
+  data.forEach(tab => drawSection(tab, focus && focus.id === tab.id ? focus : null));
+}
+function drawSection(tab, focus) {
+  const section = el('section');
+  section.id = tab.id;
+  const heading = el('div',undefined,'heading');
+  const title = ed(el('h2',tab.label),'구역 이름',v => {tab.label=v;});
+  title.id=tab.id+'-title'; section.setAttribute('aria-labelledby',title.id);
+  const toggle=el('button',undefined,'expand');
+  function show(open){
+    section.classList.toggle('expanded',open);
+    if(open) expanded.add(tab.id); else expanded.delete(tab.id);
+    toggle.textContent=open?'접기':'상세 보기';
+    toggle.setAttribute('aria-expanded',String(open));
+  }
+  show(expanded.has(tab.id));
+  toggle.onclick=()=>show(!expanded.has(tab.id));
+  heading.append(title,toggle);section.append(heading);view.append(section);
+  function redraw(opts) {render(opts ? {id:tab.id,...opts} : null);}
   tab.chips = tab.chips || [];
-  const strip = el('div', undefined, 'strip');
+  const strip = el('div', undefined, 'strip more');
   tab.chips.forEach((c, ci) => {
     const g = el('span', undefined, 'chipg');
     const chip = ed(el('span', c[0], 'chip c-' + (c[1] || 'green')), '요약', v => { c[0] = v; });
     const ct = el('span', undefined, 'ctool');
-    const dot = tool('', () => { c[1] = next(c[1] || 'green'); chip.className = 'chip c-' + c[1]; dot.style.background = DOT[c[1]]; save(); }); dot.className = 'dot'; dot.style.background = DOT[c[1] || 'green']; dot.title = '색 바꾸기';
-    ct.append(dot, tool('✕', () => { tab.chips.splice(ci, 1); save(); render(); }, 'del'));
+    const dot = tool('', () => { c[1] = next(c[1] || 'green'); chip.className = 'chip c-' + c[1]; dot.style.background = DOT[c[1]]; save(); }); dot.className = 'dot'; dot.style.background = DOT[c[1] || 'green']; dot.setAttribute('aria-label','색 바꾸기'); dot.title = '색 바꾸기';
+    ct.append(dot, tool('✕', () => { tab.chips.splice(ci, 1); save(); redraw(); }, 'del'));
     g.append(chip, ct); strip.append(g);
   });
-  const addChip = el('button', '+', 'add'); addChip.type = 'button'; addChip.title = '요약 추가';
-  addChip.onclick = () => { tab.chips.push(['', 'green']); render({ chip: tab.chips.length - 1 }); };
+  const addChip = el('button', '+ 요약', 'add'); addChip.type = 'button'; addChip.title = '요약 추가';
+  addChip.onclick = () => { tab.chips.push(['', 'green']); redraw({ chip: tab.chips.length - 1 }); };
   strip.append(addChip);
-  view.append(strip);
+  section.append(strip);
 
   const tl = el('div', undefined, 'tl');
   tab.rows.forEach((r, ri) => {
-    const row = el('div', undefined, 'row' + (r.t ? '' : ' not'));
+    const row = el('div', undefined, 'row');
     const t = ed(el('span', r.t, 't'), '', v => { r.t = v; });
     const body = el('div');
-    const mini = el('div', undefined, 'mini');
-    const who = ed(el('span', r.who, 'who'), '제목', v => { r.who = v; });
-    const badge = ed(el('span', r.badge, 'badge'), '상태', v => { r.badge = v; });
+
+    const who = ed(el('div', r.who, 'who'), '제목', v => { r.who = v; });
+    const badge = ed(el('span', r.badge, 'badge'), '담당', v => { r.badge = v; });
     badge.style.cssText = BADGE_STYLE[r.color] || BADGE_STYLE.green;
-    mini.append(who, badge);
-    body.append(mini);
+    body.append(who);
     if (!r.lines.length) r.lines.push('');
     const sync = () => { r.lines = [...body.querySelectorAll('.line')].map(p => p.textContent.replace(/\n/g, ' ')); };
     const makeLine = text => {
       const p = ed(el('p', text, 'line'), '내용', sync, {
-        onEnter: () => { const n = makeLine(''); p.after(n); sync(); save(); caretEnd(n); },
+        onEnter: () => { show(true); const n = makeLine(''); p.after(n); sync(); save(); caretEnd(n); },
         onEmptyBack: () => {
           const all = body.querySelectorAll('.line'); if (all.length < 2) return;
           const prev = p.previousElementSibling && p.previousElementSibling.classList.contains('line') ? p.previousElementSibling : p.nextElementSibling;
@@ -210,38 +188,32 @@ function render(focus) {
     };
     const lineNodes = r.lines.map(makeLine);
     body.append(...lineNodes);
-    const addLineAfter = () => { const n = makeLine(''); body.querySelector('.tools').before(n); sync(); caretEnd(n); };
+    const addLineAfter = () => { show(true); const n = makeLine(''); body.append(n); sync(); caretEnd(n); };
     const tools = el('div', undefined, 'tools');
-    const dot = tool('', () => { r.color = next(r.color || 'green'); badge.style.cssText = BADGE_STYLE[r.color]; dot.style.background = DOT[r.color]; save(); }); dot.className = 'dot'; dot.style.background = DOT[r.color || 'green']; dot.title = '상태 색 바꾸기';
+    const dot = tool('', () => { r.color = next(r.color || 'green'); badge.style.cssText = BADGE_STYLE[r.color]; dot.style.background = DOT[r.color]; save(); }); dot.className = 'dot'; dot.style.background = DOT[r.color || 'green']; dot.setAttribute('aria-label','색 바꾸기'); dot.title = '상태 색 바꾸기';
     tools.append(dot,
-      tool(r.t ? '시간 빼기' : '시간 넣기', () => { if (r.t) r.t = ''; else r.t = '시간'; save(); render({ row: ri, t: true }); }),
+      tool(r.t ? '시간 빼기' : '시간 넣기', () => { if (r.t) r.t = ''; else r.t = '시간'; save(); redraw({ row: ri, t: true }); }),
       tool('+ 줄', () => addLineAfter(r.lines.length - 1)),
-      tool('↑', () => { if (ri > 0) { [tab.rows[ri - 1], tab.rows[ri]] = [tab.rows[ri], tab.rows[ri - 1]]; save(); render({ row: ri - 1 }); } }),
-      tool('↓', () => { if (ri < tab.rows.length - 1) { [tab.rows[ri + 1], tab.rows[ri]] = [tab.rows[ri], tab.rows[ri + 1]]; save(); render({ row: ri + 1 }); } }),
-      tool('항목 삭제', () => { if (confirm((r.who || '이 항목') + ' 항목을 지울까요?')) { tab.rows.splice(ri, 1); save(); render(); } }, 'del'));
-    body.append(tools);
-    if (r.t) row.append(t);
-    row.append(body);
+      tool('↑', () => { if (ri > 0) { [tab.rows[ri - 1], tab.rows[ri]] = [tab.rows[ri], tab.rows[ri - 1]]; save(); redraw({ row: ri - 1 }); } }),
+      tool('↓', () => { if (ri < tab.rows.length - 1) { [tab.rows[ri + 1], tab.rows[ri]] = [tab.rows[ri], tab.rows[ri + 1]]; save(); redraw({ row: ri + 1 }); } }),
+      tool('항목 삭제', () => { if (confirm((r.who || '이 항목') + ' 항목을 지울까요?')) { tab.rows.splice(ri, 1); save(); redraw(); } }, 'del'));
+    row.append(t,badge,body,tools);
     tl.append(row);
     if (focus && focus.row === ri) setTimeout(() => caretEnd(focus.t && r.t ? t : focus.line != null ? lineNodes[focus.line] : who), 0);
   });
-  view.append(tl);
-  const foot = ed(el('p', tab.foot || '', 'cycle'), '', v => { tab.foot = v; });
-  view.append(foot);
+  section.append(tl);
+  const foot = ed(el('p', tab.foot || '', 'cycle more'), '메모', v => { tab.foot = v; });
+  section.append(foot);
 
-  const bottom = el('div', undefined, 'addrow');
+  const bottom = el('div', undefined, 'addrow more');
   const addRow = el('button', '+ 항목 추가', 'add'); addRow.type = 'button';
-  addRow.onclick = () => { tab.rows.push({ t: '', who: '', badge: '', color: 'green', lines: [''] }); save(); render({ row: tab.rows.length - 1 }); };
-  const right = el('div');
-  status = el('span', saved ? '이 기기에 저장됨 · ' + fmt(saved.at) : '글자를 누르면 바로 고칠 수 있어요', 'status');
-  const reset = el('button', '처음 상태로', 'reset'); reset.type = 'button';
-  reset.onclick = () => { if (!confirm('이 기기에서 고친 내용을 모두 지우고 처음 상태로 돌릴까요?')) return; localStorage.removeItem(STORE_KEY); saved = null; data = clone(DEFAULT_DATA); current = Math.min(current, data.length - 1); drawTabs(); render(); };
-  right.append(status, el('span', ' · '), reset);
-  bottom.append(addRow, right);
-  view.append(bottom);
+  addRow.onclick = () => { tab.rows.push({ t: '시간', who: '', badge: '담당', color: 'blue', lines: [''] }); save(); redraw({ row: tab.rows.length - 1 }); };
+  bottom.append(addRow);section.append(bottom);
   if (focus && focus.chip != null) setTimeout(() => { const c = strip.querySelectorAll('.chip')[focus.chip]; c && caretEnd(c); }, 0);
 }
-drawTabs();
-render();</script>
-</body>
-</html>
+document.getElementById('reset').onclick=()=>{
+  if(!confirm('이 기기에서 고친 모든 구역의 내용을 지우고 처음 상태로 돌릴까요?')) return;
+  localStorage.removeItem(STORE_KEY);saved=null;data=clone(DEFAULT_DATA);expanded.clear();status.textContent=initialStatus;render();
+};
+render();
+</script></body></html>
