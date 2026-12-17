@@ -29,67 +29,298 @@ button{font:inherit;color:inherit;cursor:pointer;border:none;background:none;pad
 .tool{font-size:12px;border:1px solid #d5dcdf;background:white;border-radius:18px;padding:4px 10px}.del{color:#aa3933}.dot{width:22px;height:22px;border-radius:50%;border:2px solid white;box-shadow:0 0 0 1px #bec9d2}
 @media(max-width:560px){body{padding:0 13px 30px}header{padding-top:14px}h1{font-size:18px}h2{font-size:14px}.row{grid-template-columns:78px 58px minmax(0,1fr);gap:8px;padding:6px 0}.who{font-size:13px;line-height:19px}.line,.cycle,.t{font-size:12px}.badge{font-size:11px;line-height:17px}.heading{margin-bottom:2px}section{margin-top:16px}}
 @media(max-width:415px){body{padding-inline:10px}.row{grid-template-columns:64px 49px minmax(0,1fr);gap:6px}.t{font-size:11px;letter-spacing:-.03em}.badge{font-size:10.5px}.line{font-size:11.8px}.expand{font-size:11px}}
+
+.syncbar{display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap;font-size:12px;padding:6px 0 0;color:var(--sub)}
+.syncbar button,.syncpanel button,#review button{font-weight:600;color:#235b87;padding:5px 7px;border-radius:6px;background:#eaf2f9;margin:2px 0}
+.syncpanel,#review{font-size:13px;line-height:1.6;background:#edf4f9;padding:12px;border-radius:10px;margin:8px 0 0}
+#review{background:#fff0dc}.syncpanel input{font:inherit;font-size:16px;border:1px solid #acbbc3;border-radius:6px;padding:7px;max-width:100%;width:174px}#pin{letter-spacing:2px;font-size:18px;display:block;font-variant-numeric:tabular-nums}
+body:not(.writer) .tools,body:not(.writer) .ctool,body:not(.writer) .add,body:not(.writer) .reset,body:not(.writer) .line:empty{display:none!important}
+#status[data-level=ok]{color:#216453}#status[data-level=warn]{color:#913b21}#status{flex:1;min-width:94px}
+[hidden]{display:none!important}.line:empty:not(:focus){display:none}
 </style></head><body>
 <header><h1>운영 루틴</h1><span id="today"></span></header>
+<div class="syncbar"><span id="status" role="status">공통 저장본 확인 중…</span><button id="refresh">새로고침</button><button id="pair" hidden>편집 연결</button></div>
+<div class="syncpanel" id="connect" hidden>
+<div id="host" hidden>휴대폰에서 같은 주소를 열고 <b>편집 연결</b>을 눌러 아래 번호를 입력하세요. 5분 안에 한 번만 사용할 수 있어요. 다른 사람에게 공유하지 마세요.<strong id="pin"></strong><button id="issue">번호 새로 받기</button> <button id="revoke">다른 기기 편집 해제</button></div>
+<form id="join" hidden>연결된 PC에서 <b>휴대폰 연결</b>을 누른 뒤 번호를 입력하세요. 이 브라우저에서 처음 한 번만 필요해요.<br><input aria-label="연결 번호" type="tel" inputmode="numeric" maxlength="14" autocomplete="one-time-code" style="-webkit-text-security:disc" placeholder="연결 번호 12자리" required> <button type="submit">연결하기</button></form>
+<p id="pairNotice" role="status"></p></div>
+<div id="review" hidden>다른 기기에서 먼저 수정했어요. 이 기기 초안은 따로 보관 중입니다.<br><button id="accept">공통본 보기</button> <button id="replace">내 초안으로 덮어쓰기</button></div>
 <main id="view"></main>
-<footer><span id="status" role="status"></span><button class="reset" id="reset">처음 상태로</button></footer>
+<footer><span id="footInfo">공통 저장본 · 조회 전용</span><button class="reset" id="reset">기본값으로 되돌리기</button></footer>
 <script>
 const DEFAULT_DATA = [
   {
-    id: 'blog', label: '블로그',
-    chips: [["아침 자동 2건","green"],["주간 분석 일요일 07:00","green"],["퇴근 후 직접 검수","blue"]],
-    rows: [
-      {"t":"매일 07:00","badge":"Aside","color":"blue","who":"머니앤핏 글 7편","lines":["일반글 4(아백) · 홈판 3(Claude 원고) → 사진·서식 → 로컬 링크","일반글은 경제 주제 2편, 경제 인물 1편, 주식 기초 1편. 홈판은 슈츠비 최신 글 3개를 캡처해 Claude에 요청.","원고는 유지하고 공식 자료와 다른 수치는 정정. 네이버에 접속하지 않고 텔레그램으로 알림."]},
-      {"t":"일요일","badge":"Aside","color":"blue","who":"주간 분석","lines":["07:00 루틴에서 분석방에 다음 주 키워드 28개 요청","글 작성 전에 진행. 별도 06:00 분석 루틴은 일시정지."]},
-      {"t":"매일 08:30","badge":"Aside","color":"blue","who":"스타온에어 홈판 4편 + 인물사전 2편","lines":["PC 고정 링크 · 텔레그램 알림"]},
-      {"t":"퇴근 후","badge":"승현","color":"yellow","who":"검수 → 네이버 예약 발행","lines":["","두 블로그 원고를 확인하고 직접 붙여넣어 임시저장 후 예약 발행. 수정은 글쓰기방에 요청."]}
+    "id": "blog",
+    "label": "블로그",
+    "chips": [
+      [
+        "아침 자동 2건",
+        "green"
+      ],
+      [
+        "주간 분석 일요일 07:00",
+        "green"
+      ],
+      [
+        "퇴근 후 직접 검수",
+        "blue"
+      ]
     ],
-    foot: "매일 07:00 머니앤핏 · 08:30 스타온에어 · 10:00 여행 쇼츠"
+    "rows": [
+      {
+        "t": "매일 07:00",
+        "badge": "Aside",
+        "color": "blue",
+        "who": "머니앤핏 글 7편",
+        "lines": [
+          "일반글 4(아백) · 홈판 3(Claude 원고) → 사진·서식 → 로컬 링크",
+          "일반글은 경제 주제 2편, 경제 인물 1편, 주식 기초 1편. 홈판은 슈츠비 최신 글 3개를 캡처해 Claude에 요청.",
+          "원고는 유지하고 공식 자료와 다른 수치는 정정. 네이버에 접속하지 않고 텔레그램으로 알림."
+        ]
+      },
+      {
+        "t": "일요일",
+        "badge": "Aside",
+        "color": "blue",
+        "who": "주간 분석",
+        "lines": [
+          "07:00 루틴에서 분석방에 다음 주 키워드 28개 요청",
+          "글 작성 전에 진행. 별도 06:00 분석 루틴은 일시정지."
+        ]
+      },
+      {
+        "t": "매일 08:30",
+        "badge": "Aside",
+        "color": "blue",
+        "who": "스타온에어 홈판 4편 + 인물사전 2편",
+        "lines": [
+          "PC 고정 링크 · 텔레그램 알림"
+        ]
+      },
+      {
+        "t": "퇴근 후",
+        "badge": "승현",
+        "color": "yellow",
+        "who": "검수 → 네이버 예약 발행",
+        "lines": [
+          "",
+          "두 블로그 원고를 확인하고 직접 붙여넣어 임시저장 후 예약 발행. 수정은 글쓰기방에 요청."
+        ]
+      }
+    ],
+    "foot": "매일 07:00 머니앤핏 · 08:30 스타온에어 · 10:00 여행 쇼츠"
   },
   {
-    id: 'travel', label: '여행 쇼츠 · 숙소픽 (국내)',
-    chips: [["국내 · 한국어판","green"],["매일 1편","green"],["외국 계정 잠깐 쉼","yellow"]],
-    rows: [
-      {"t":"매일 10:00","badge":"Aside","color":"blue","who":"전날 편 확인 → 숙소·사진 20~25장 → Claude 요청","lines":["","전날 4K 영상 2개와 캡션·고정 댓글 확인. 새 국내 숙소의 공식 사진과 숙소 정보를 드라이브에 저장한 뒤 여여쇼에 요청하고 텔레그램으로 알림."]},
-      {"t":"매일 낮","badge":"Claude","color":"purple","who":"대본·Flow·목소리·편집 (매일 1편)","lines":["유튜브용 4K(음악) + 인스타용 4K(목소리만)","여여쇼에서 한국어판만 제작. 컷 계획 → Flow 영상 → 내레이션·자막 편집 후 [클로드] 여행쇼츠 폴더에 저장."]},
-      {"t":"완성 후","badge":"승현","color":"yellow","who":"검수 → “업로드해” · 인스타는 앱으로 직접","lines":["","인스타 숙소픽에 올릴 때 AI 레이블 켜기. 검수 전 자동 업로드 없음."]},
-      {"t":"승인 후","badge":"Aside","color":"blue","who":"유튜브 바로 공개(예약 없음) + 고정 댓글","lines":["인포크 · 자동 답글 시트 등록","숙소픽에만 업로드. 드라이브 폴더를 업로드완료로 이동."]},
-      {"t":"동시 진행","badge":"Claude","color":"purple","who":"쓰레드(아백) 여행 꿀팁 작성","lines":["Aside가 숙소픽에 원문 그대로 게시","링크·해시태그·숙소명·가격 없이 지역에 맞는 꿀팁을 요청."]},
-      {"t":"10분마다","badge":"자동","color":"green","who":"유튜브 자동 대댓글","lines":["","Apps Script로 등록된 영상의 댓글 확인."]},
-      {"t":"복구 필요","badge":"오류","color":"red","who":"인스타·쓰레드 자동 답글 및 DM","lines":["Meta API 접근 차단","12월 15일 오류 발생, 16일 연결 검사에서도 차단 확인."]},
-      {"t":"잠깐 쉼","badge":"휴식","color":"gray","who":"외국 계정 Korea Stay Pick","lines":["유튜브·인스타·쓰레드 잠깐 쉬는 중","외국 숙소와 영어판 제작도 잠시 중단."]}
+    "id": "travel",
+    "label": "여행 쇼츠 · 숙소픽 (국내)",
+    "chips": [
+      [
+        "국내 · 한국어판",
+        "green"
+      ],
+      [
+        "매일 1편",
+        "green"
+      ],
+      [
+        "외국 계정 잠깐 쉼",
+        "yellow"
+      ]
     ],
-    foot: "숙소 가격은 영상·캡션·댓글 어디에도 쓰지 않아요."
+    "rows": [
+      {
+        "t": "매일 10:00",
+        "badge": "Aside",
+        "color": "blue",
+        "who": "숙소·사진 20~25장 → Claude 요청",
+        "lines": [
+          "",
+          "전날 4K 영상 2개와 캡션·고정 댓글 확인. 새 국내 숙소의 공식 사진과 숙소 정보를 드라이브에 저장한 뒤 여여쇼에 요청하고 텔레그램으로 알림."
+        ]
+      },
+      {
+        "t": "매일 낮",
+        "badge": "Claude",
+        "color": "purple",
+        "who": "대본·Flow·목소리·편집 (매일 1편)",
+        "lines": [
+          "유튜브용 4K(음악) + 인스타용 4K(목소리만)",
+          "여여쇼에서 한국어판만 제작. 컷 계획 → Flow 영상 → 내레이션·자막 편집 후 [클로드] 여행쇼츠 폴더에 저장."
+        ]
+      },
+      {
+        "t": "완성 후",
+        "badge": "승현",
+        "color": "yellow",
+        "who": "검수 → “업로드해” · 인스타는 앱으로 직접",
+        "lines": [
+          "",
+          "인스타 숙소픽에 올릴 때 AI 레이블 켜기. 검수 전 자동 업로드 없음."
+        ]
+      },
+      {
+        "t": "승인 후",
+        "badge": "Aside",
+        "color": "blue",
+        "who": "유튜브 바로 공개(예약 없음) + 고정 댓글",
+        "lines": [
+          "인포크 · 자동 답글 시트 등록",
+          "숙소픽에만 업로드. 드라이브 폴더를 업로드완료로 이동.",
+          ""
+        ]
+      },
+      {
+        "t": "10분마다",
+        "badge": "자동",
+        "color": "green",
+        "who": "유튜브 자동 대댓글",
+        "lines": [
+          "",
+          "Apps Script로 등록된 영상의 댓글 확인."
+        ]
+      },
+      {
+        "t": "동시 진행",
+        "badge": "Aside",
+        "color": "blue",
+        "who": "쓰레드(아백) 여행 꿀팁 작성",
+        "lines": [
+          "Aside가 클로드 고정 채팅방에 쓰레드 작성요청               → 숙소픽에 원문 그대로 게시",
+          "",
+          "",
+          "",
+          "",
+          "링크·해시태그·숙소명·가격 없이 지역에 맞는 꿀팁을 요청."
+        ]
+      },
+      {
+        "t": "복구 필요",
+        "badge": "오류",
+        "color": "red",
+        "who": "인스타·쓰레드 자동 답글 및 DM",
+        "lines": [
+          "Meta API 접근 차단",
+          "12월 15일 오류 발생, 16일 연결 검사에서도 차단 확인."
+        ]
+      },
+      {
+        "t": "잠깐 쉼",
+        "badge": "중단",
+        "color": "gray",
+        "who": "외국 계정 Korea Stay Pick",
+        "lines": [
+          "유튜브·인스타·쓰레드 잠깐 쉬는 중",
+          "외국 숙소와 영어판 제작도 잠시 중단.",
+          "사유 : 외국, 한국 공통 숙소 고르기 빡셈",
+          ""
+        ]
+      }
+    ],
+    "foot": "숙소 가격은 영상·캡션·댓글 어디에도 쓰지 않아요."
   },
   {
-    id: 'shopping', label: '쇼핑 쇼츠',
-    chips: [["룸노트리빙","green"],["새 방식 정하는 중","yellow"]],
-    rows: [
-      {"t":"정하는 중","badge":"승현","color":"yellow","who":"룸노트리빙 제작 방식 새로 정하는 중","lines":["","쓰레드·페이스북은 조회수 1,000회 전까지 링크 없이 살림 꿀팁만 게시. 쓰레드 프로필에도 인포크 링크를 넣지 않음."]}
+    "id": "shopping",
+    "label": "쇼핑 쇼츠",
+    "chips": [
+      [
+        "룸노트리빙",
+        "green"
+      ],
+      [
+        "새 방식 정하는 중",
+        "yellow"
+      ]
     ],
-    foot: "룸노트리빙 블로그 글은 지금 쓰지 않아요."
+    "rows": [
+      {
+        "t": "정하는 중",
+        "badge": "승현",
+        "color": "yellow",
+        "who": "룸노트리빙 제작 방식 새로 정하는 중",
+        "lines": [
+          "",
+          "쓰레드·페이스북은 조회수 1,000회 전까지 링크 없이 살림 꿀팁만 게시. 쓰레드 프로필에도 인포크 링크를 넣지 않음."
+        ]
+      }
+    ],
+    "foot": "룸노트리빙 블로그 글은 지금 쓰지 않아요."
   },
   {
-    id: 'kmong', label: '크몽 · 숨고',
-    chips: [["크몽 판매 중 2건","green"],["엑셀 승인 대기","yellow"],["정산 계좌 등록 완료","green"]],
-    rows: [
-      {"t":"판매 중","badge":"승인","color":"green","who":"크몽 블로그 원고 작성","lines":["5,000원 · 9,000원 · 29,000원","#917223 · 12/17 승인 · 상위 0.3 블로그 원고 작성 맛집 병원 학원 포스팅","1,500자 1편(2일) · 2,500자 1편과 썸네일(2일) · 2,500자 5편(7일)"]},
-      {"t":"판매 중","badge":"승인","color":"green","who":"크몽 블로그 월간 대행","lines":["4편 19,000원 · 8편 35,000원 · 12편 49,000원","#917258 · 12/17 승인 · 상위 0.3 블로그 원고 월간 대행 맛집 병원 포스팅"]},
-      {"t":"심사 중","badge":"대기","color":"yellow","who":"크몽 부업 세금 엑셀","lines":["11,000원 · 12월 13일 제출","#913616 · 부업 세금 엑셀 3.3 원천징수 종합소득세 자동 계산 · 승인 대기 중(영업일 7일 이내)"]},
-      {"t":"승인 완료","badge":"승인","color":"green","who":"숨고 블로그 원고대행","lines":["승현님 확인 기준"]},
-      {"t":"주문 오면","badge":"승현","color":"yellow","who":"문의·주문 응대","lines":["","크몽·숨고 모두 정산 계좌 등록 완료."]}
+    "id": "kmong",
+    "label": "크몽 · 숨고",
+    "chips": [
+      [
+        "크몽 판매 중 2건",
+        "green"
+      ],
+      [
+        "엑셀 승인 대기",
+        "yellow"
+      ],
+      [
+        "정산 계좌 등록 완료",
+        "green"
+      ]
     ],
-    foot: "주문이 오면 머니앤핏 방식으로 원고를 작성해요."
+    "rows": [
+      {
+        "t": "판매 중",
+        "badge": "승인",
+        "color": "green",
+        "who": "크몽 블로그 원고 작성",
+        "lines": [
+          "5,000원 · 9,000원 · 29,000원",
+          "#917223 · 12/17 승인 · 상위 0.3 블로그 원고 작성 맛집 병원 학원 포스팅",
+          "1,500자 1편(2일) · 2,500자 1편과 썸네일(2일) · 2,500자 5편(7일)"
+        ]
+      },
+      {
+        "t": "판매 중",
+        "badge": "승인",
+        "color": "green",
+        "who": "크몽 블로그 월간 대행",
+        "lines": [
+          "4편 19,000원 · 8편 35,000원 · 12편 49,000원",
+          "#917258 · 12/17 승인 · 상위 0.3 블로그 원고 월간 대행 맛집 병원 포스팅"
+        ]
+      },
+      {
+        "t": "심사 중",
+        "badge": "대기",
+        "color": "yellow",
+        "who": "크몽 부업 세금 엑셀",
+        "lines": [
+          "11,000원 · 12월 13일 제출",
+          "#913616 · 부업 세금 엑셀 3.3 원천징수 종합소득세 자동 계산 · 승인 대기 중(영업일 7일 이내)"
+        ]
+      },
+      {
+        "t": "승인 완료",
+        "badge": "승인",
+        "color": "green",
+        "who": "숨고 블로그 원고대행",
+        "lines": [
+          "승현님 확인 기준"
+        ]
+      },
+      {
+        "t": "주문 오면",
+        "badge": "승현",
+        "color": "yellow",
+        "who": "문의·주문 응대",
+        "lines": [
+          "",
+          "크몽·숨고 모두 정산 계좌 등록 완료."
+        ]
+      }
+    ],
+    "foot": "주문이 오면 머니앤핏 방식으로 원고를 작성해요."
   }
 ];
-const STORE_KEY = 'routine-dashboard-edit-v2';
 const ORDER = ['blue','purple','yellow','green','red','gray'];
 const DOT = {blue:'#bce3ff',purple:'#e3c8f6',yellow:'#f4d9bb',green:'#bde2de',red:'#fddad7',gray:'#eaeaec'};
 const BADGE_STYLE = Object.fromEntries(ORDER.map(key => [key,'background:'+DOT[key]+';color:'+({red:'#932c28',gray:'#595b60'}[key]||'#1c2730')]));
 const clone = v => JSON.parse(JSON.stringify(v));
-let saved = null;
-try { const s = JSON.parse(localStorage.getItem(STORE_KEY)); if (s && Array.isArray(s.data) && s.data.length) saved = s; } catch (e) {}
-let data = saved ? saved.data : clone(DEFAULT_DATA);
 const expanded = new Set();
 
 const dayLabel = new Intl.DateTimeFormat('ko-KR', { timeZone: 'Asia/Seoul', month: 'long', day: 'numeric', weekday: 'long' });
@@ -101,6 +332,7 @@ const fmt = iso => new Date(iso).toLocaleString('ko-KR', { timeZone: 'Asia/Seoul
 
 // 글자 칸을 바로 고칠 수 있게
 function ed(node, ph, onChange, opts = {}) {
+  if (!canEdit) return node;
   node.contentEditable = 'plaintext-only';
   if (node.contentEditable !== 'plaintext-only') node.contentEditable = 'true';
   node.spellcheck = false;
@@ -117,14 +349,6 @@ function ed(node, ph, onChange, opts = {}) {
   return node;
 }
 function caretEnd(node) { node.focus(); const r = document.createRange(); r.selectNodeContents(node); r.collapse(false); const s = getSelection(); s.removeAllRanges(); s.addRange(r); }
-const status = document.getElementById('status');
-const initialStatus = '글자를 눌러 수정 · 이 기기에 자동 저장';
-status.textContent = saved ? '이 기기에 저장됨 · ' + fmt(saved.at) : initialStatus;
-function save() {
-  saved = { at: new Date().toISOString(), data };
-  try { localStorage.setItem(STORE_KEY, JSON.stringify(saved, (k, v) => k === 'chips' ? v.filter(c => c[0]) : v)); if (status) status.textContent = '이 기기에 저장됨 · ' + fmt(saved.at); }
-  catch (e) { if (status) status.textContent = '저장 실패: ' + e.message; }
-}
 function tool(text, fn, cls) { const b = el('button', text, 'tool' + (cls ? ' ' + cls : '')); b.type = 'button'; b.addEventListener('mousedown', e => e.preventDefault()); b.onclick = fn; return b; }
 
 function render(focus) {
@@ -211,9 +435,88 @@ function drawSection(tab, focus) {
   bottom.append(addRow);section.append(bottom);
   if (focus && focus.chip != null) setTimeout(() => { const c = strip.querySelectorAll('.chip')[focus.chip]; c && caretEnd(c); }, 0);
 }
-document.getElementById('reset').onclick=()=>{
-  if(!confirm('이 기기에서 고친 모든 구역의 내용을 지우고 처음 상태로 돌릴까요?')) return;
-  localStorage.removeItem(STORE_KEY);saved=null;data=clone(DEFAULT_DATA);expanded.clear();status.textContent=initialStatus;render();
-};
-render();
+
+const ENDPOINT='https://script.google.com/macros/s/AKfycbyP6qhXO2gjNvnOFMmgNCMclP34dQaVXjjh5PzaAqWWX6mBJWU23TVd1wgnXV8lcx53PQ/exec';
+const $=id=>document.getElementById(id), DEVICE='routine-v3-device', CACHE='routine-v3-common', DRAFT='routine-v3-draft';
+const load=(k,f=null)=>{try{return JSON.parse(localStorage.getItem(k))||f}catch{return f}};
+const store=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v));return true}catch{return false}};
+let cloud=load(CACHE,{rev:0,data:DEFAULT_DATA,at:'2026-12-17T10:57:32.547Z'}),data=clone(cloud.data);
+let device='';try{device=localStorage.getItem(DEVICE)||''}catch{}
+let canEdit=false,isOwner=false,dirty=false,writing=false,reading=false,conflict=false,serial=0,timer,starting=true;
+const say=(text,level='')=>{$('status').textContent=text;$('status').dataset.level=level};
+const same=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
+const ready=()=>say((canEdit?'공통 저장됨':'최신 공통본')+' · '+fmt(cloud.at),'ok');
+const hex=b=>[...new Uint8Array(b)].map(i=>i.toString(16).padStart(2,'0')).join('');
+const hash=async s=>hex(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(s)));
+const randomKey=()=>hex(crypto.getRandomValues(new Uint8Array(32)));
+async function api(op,params={},key=device){
+ const read=op==='read',abort=new AbortController(),stop=setTimeout(()=>abort.abort(),18000);
+ try{const res=await fetch(ENDPOINT+(read?'?rev='+params.rev+'&t='+Date.now():''),{method:read?'GET':'POST',credentials:'omit',cache:'no-store',keepalive:!read&&JSON.stringify(params).length<19000,referrerPolicy:'no-referrer',signal:abort.signal,body:read?undefined:JSON.stringify({op,key,...params})});
+ if(!res.ok)throw Error('network');const v=await res.json();if(v.error)throw Error(v.error);if(read?!v.rev:!v.ok)throw Error('network');return v;
+ }finally{clearTimeout(stop)}
+}
+function setRights(auth){
+ canEdit=!!auth?.ok;isOwner=!!auth?.owner;document.body.classList.toggle('writer',canEdit);
+ $('pair').hidden=canEdit&&!isOwner;$('pair').textContent=isOwner?'휴대폰 연결':'편집 연결';
+ $('footInfo').textContent=canEdit?'글자를 눌러 수정 · 연결된 기기에 자동 저장':'조회 전용 · 편집하려면 상단에서 기기 연결';
+}
+function clean(){const c=clone(data);for(const t of c){t.chips=t.chips.filter(x=>x[0]);for(const r of t.rows)if(!r.lines.length)r.lines=['']}return c}
+function queue(ms){clearTimeout(timer);timer=setTimeout(flush,ms)}
+function save(){
+ if(!canEdit)return;dirty=true;serial++;
+ const ok=store(DRAFT,{rev:cloud.rev,data:clean(),at:Date.now()});
+ if(conflict)return;
+ say(ok?'변경사항 저장 중…':'기기 임시 저장 불가 · 서버 저장 중…');queue(620);
+}
+function clearDraft(){try{const d=load(DRAFT);if(d&&same(d.data,clean()))localStorage.removeItem(DRAFT)}catch{}}
+function cacheCloud(v){cloud=v;store(CACHE,v)}
+function conflictUI(){conflict=true;$('review').hidden=false;say('자동 덮어쓰기 중지','warn')}
+async function flush(){
+ if(!canEdit||!dirty||writing||conflict||starting)return;
+ const payload=clean(),stamp=serial,base=cloud.rev;
+ if(same(payload,cloud.data)){dirty=false;clearDraft();ready();return}
+ writing=true;let delay=350;
+ try{const sent=await api('save',{rev:base,data:payload});cacheCloud({rev:sent.rev,at:sent.at,data:payload});
+ if(serial===stamp){dirty=false;clearDraft();ready()}else{store(DRAFT,{rev:cloud.rev,data:clean(),at:Date.now()})}
+ }catch(e){delay=10000;
+ if(e.message==='conflict'){
+ try{const current=await api('read',{rev:0});if(same(current.data,payload)){cacheCloud(current);if(stamp===serial){dirty=false;clearDraft();ready()}}else conflictUI()}catch{say('연결 확인 중 · 초안 보관','warn')}
+ }else if(e.message==='auth'){setRights(null);render();say('기기 연결이 해제됐어요. 초안을 보관했습니다.','warn')}
+ else if(['invalid','size'].includes(e.message)){delay=60000;say('공통 저장 실패 · 내용과 분량을 확인하세요','warn')}
+ else say('연결 대기 · 기기 초안 자동 재시도','warn');
+ }finally{writing=false;if(dirty&&!conflict&&canEdit)queue(delay)}
+}
+async function refresh(force=false){
+ if(starting||reading||writing||conflict)return;if(dirty){if(force)await flush();return}
+ if(document.activeElement?.isContentEditable&&!force)return;
+ reading=true;const stamp=serial;if(force)say('최신 내용 확인 중…');
+ try{const v=await api('read',{rev:cloud.rev});if(dirty||writing||serial!==stamp||(document.activeElement?.isContentEditable&&!force))return;
+ if(v.data&&v.rev>cloud.rev){cacheCloud(v);data=clone(v.data);render()}ready()
+ }catch{if(!dirty)say('연결 대기 · 마지막 저장본 표시 중','warn')}finally{reading=false}
+}
+async function start(){
+ starting=true;render();const [res,auth]=await Promise.allSettled([api('read',{rev:cloud.rev}),device?api('check'):Promise.resolve(null)]);
+ if(res.value?.data&&res.value.rev>=cloud.rev)cacheCloud(res.value);
+ data=clone(cloud.data);setRights(auth.value);starting=false;const d=load(DRAFT);
+ if(canEdit&&d&&d.data&&!same(d.data,cloud.data)){data=clone(d.data);dirty=true;if(d.rev!==cloud.rev)conflictUI();else queue(200)}
+ else if(canEdit&&d)clearDraft();render();
+ if(!conflict){if(res.status==='rejected'||(auth.status==='rejected'&&auth.reason.message!=='auth'))say('연결 대기 · 마지막 저장본 표시 중','warn');else if(!dirty)ready();else say('초안 저장 중…')}
+ if(!canEdit&&device&&auth.status==='rejected'&&auth.reason.message!=='auth'){setTimeout(()=>{if(!canEdit&&$('connect').hidden)start()},18000)}
+}
+$('refresh').onclick=()=>refresh(true);
+$('accept').onclick=async()=>{try{const v=await api('read',{rev:0});if(!store(DRAFT+'-archive',{rev:cloud.rev,data:clean()}))return say('초안 백업 실패','warn');clearDraft();dirty=conflict=false;cacheCloud(v);data=clone(v.data);$('review').hidden=true;render();ready()}catch{say('연결 후 다시 시도하세요','warn')}};
+$('replace').onclick=async()=>{try{const v=await api('read',{rev:0});if(!confirm('다른 기기의 최신 내용을 이 초안으로 바꿀까요?'))return;store(DRAFT+'-archive',v);cacheCloud(v);conflict=false;$('review').hidden=true;save()}catch{say('연결 후 다시 시도하세요','warn')}};
+$('reset').onclick=()=>{if(!canEdit||!confirm('모든 연결 기기에 기본값을 적용할까요? 지금 공통본은 이 기기에 백업합니다.'))return;if(!store(DRAFT+'-archive',cloud))return say('백업 실패','warn');data=clone(DEFAULT_DATA);expanded.clear();save();render()};
+let pinTimer;
+async function issue(){if(!isOwner)return;clearTimeout(pinTimer);$('pin').textContent='';$('pairNotice').textContent='번호 만드는 중…';$('issue').disabled=true;
+ try{const n=crypto.getRandomValues(new Uint32Array(3));const code=[...n].map(x=>String(x%10000).padStart(4,'0')).join('');await api('link',{hash:await hash(code)});$('pin').textContent=code.match(/.{4}/g).join(' ');$('pairNotice').textContent='';pinTimer=setTimeout(()=>{$('pin').textContent='번호 만료'},300000)}catch{$('pairNotice').textContent='번호를 만들지 못했어요. 다시 시도하세요.'}finally{$('issue').disabled=false}}
+$('pair').onclick=()=>{$('connect').hidden=!$('connect').hidden;$('pin').textContent='';$('pairNotice').textContent='';$('join').hidden=isOwner;$('host').hidden=!isOwner;if(!$('connect').hidden){if(isOwner)issue();else $('join').querySelector('input').focus()}};
+$('issue').onclick=issue;$('revoke').onclick=async()=>{if(!isOwner||!confirm('이 PC 외 모든 기기의 편집 권한을 해제할까요?'))return;try{await api('revoke');$('pin').textContent='';$('pairNotice').textContent='다른 기기는 조회만 할 수 있어요.'}catch{$('pairNotice').textContent='다시 시도하세요.'}};
+$('join').onsubmit=async e=>{e.preventDefault();const input=$('join').querySelector('input'),code=input.value.replace(/\s/g,'');if(!/^\d{12}$/.test(code))return $('pairNotice').textContent='숫자 12자리를 입력하세요.';
+ const key=device||randomKey();$('pairNotice').textContent='연결 중…';try{await api('join',{code},key);localStorage.setItem(DEVICE,key);device=key;input.value='';$('connect').hidden=true;await start()}catch{$('pairNotice').textContent='번호와 유효 시간을 확인한 뒤 다시 시도하세요.'}};
+window.addEventListener('online',()=>refresh(true));window.addEventListener('focus',()=>refresh());
+document.addEventListener('visibilitychange',()=>{if(document.hidden){if(dirty)flush()}else refresh(true)});
+window.addEventListener('pageshow',e=>{if(e.persisted)refresh(true)});
+window.addEventListener('storage',e=>{if(e.key===CACHE&&!dirty&&!writing)refresh();if(e.key===DEVICE&&!dirty)location.reload()});
+setInterval(()=>{if(!document.hidden)refresh()},15000);start();
 </script></body></html>
