@@ -75,6 +75,17 @@ section.branch .cycle{margin-left:24px}
 section.branch .addrow{margin-left:24px}
 #blog{--accent:#137653}#travel{--accent:#2a6fa8}#shopping{--accent:#a8632a}#celeb{--accent:#9a425c}#kmong{--accent:#7a4aa8}#daily-ai{--accent:#2f6f8f}#threads{--accent:#8f5a1f}#voices{--accent:#7b4a8f}
 @media(max-width:560px){.map-tree{padding-left:14px}section.branch{padding-left:12px}section.branch:before{left:-14px;width:14px}section.branch>.heading{padding:7px 9px}section.branch .row{padding:7px 9px}}
+
+.channel-nav{display:flex;gap:6px;margin:14px 0 0;justify-content:center;flex-wrap:wrap}
+.channel-nav a{display:inline-flex;align-items:center;justify-content:center;text-decoration:none;min-height:36px;font:inherit;font-weight:700;font-size:13px;border-radius:10px;border:1px solid #dae4de;background:#fff;color:#385049;padding:6px 12px;box-sizing:border-box}
+.channel-nav a:before{content:'';width:7px;height:7px;background:var(--ink);border-radius:50%;margin-right:6px}
+.channel-nav a[aria-current]{background:var(--ink);border-color:var(--ink);color:white}
+.channel-nav a[aria-current]:before{background:white}
+#shopping{--accent:#975017;--tint:#fff4e5}#celeb{--accent:#903653;--tint:#fff0f5}
+:is(#shopping,#celeb).branch>.heading{background:var(--tint);border-left-width:5px}
+:is(#shopping,#celeb).branch>.heading h2{color:var(--accent);overflow-wrap:anywhere;word-break:keep-all}
+:is(#shopping,#celeb) .line{overflow-wrap:anywhere}
+@media(max-width:420px){.channel-nav a{font-size:12px;padding:6px 9px}.channel-nav{gap:4px}}
 </style></head><body>
 <header><h1>운영 루틴</h1><span id="today"></span></header>
 <div class="syncbar"><span id="status" role="status">공통 저장본 확인 중…</span><button id="edit">수정</button><button id="doneEdit" hidden>수정 완료</button><button id="refresh">새로고침</button><button id="pair" hidden>편집 연결</button></div>
@@ -291,7 +302,7 @@ const DEFAULT_DATA = [
   },
   {
     "id": "shopping",
-    "label": "쇼핑 쇼츠 · 룸노트리빙",
+    "label": "룸노트리빙 · 도우인 쇼쇼",
     "chips": [
       [
         "도우인 전담",
@@ -304,6 +315,10 @@ const DEFAULT_DATA = [
       [
         "승인 후 게시",
         "green"
+      ],
+      [
+        "10분마다 영상별 조회",
+        "blue"
       ]
     ],
     "rows": [
@@ -325,7 +340,7 @@ const DEFAULT_DATA = [
         "who": "제미나이 ‘(룸노트리빙) 도우인 쇼쇼’에 전달",
         "lines": [
           "01_원본_대기 → 번호·제품명 폴더에 원본과 info.txt 저장",
-          "판매 옵션·가격·후기·출처·제품 장점과 사용 구간을 기록. 도우인 전용 우체통(_통신_우체통_도우인)만 확인하고 연예인 요청은 전담방으로 분리."
+          "판매 옵션·가격·후기·출처·제품 장점과 사용 구간을 기록. 도우인 전용 우체통(_통신_우체통_도우인)만 확인."
         ]
       },
       {
@@ -366,7 +381,8 @@ const DEFAULT_DATA = [
         "who": "유튜브 설명 · 제품 안내 댓글 · 인포크 확인",
         "lines": [
           "설명에 제휴 고지, 댓글은 인스타 캡션 전문과 동일하게",
-          "댓글과 캡션에는 수수료 문구를 넣지 않음. 프로필 링크 번호와 실제 상품을 대조하고 댓글 등록과 고정 여부는 별도 확인."
+          "댓글과 캡션에는 수수료 문구를 넣지 않음. 프로필 링크 번호와 실제 상품을 대조하고 댓글 등록과 고정 여부는 별도 확인.",
+          "지정한 플랫폼에 게시가 끝나면 제품 폴더 전체를 (룸노트리빙)도우인 쇼쇼 → 업로드 완료로 이동."
         ]
       },
       {
@@ -389,50 +405,6 @@ const DEFAULT_DATA = [
           "등록된 영상만 확인하고 본인·기처리 댓글 제외",
           "유튜브는 제품명과 프로필 링크 번호 안내. 인스타는 한 글자·이모지도 처리하며 DM 전송 성공 후에만 해당 댓글에 답글. 숙소픽과 실행 계정 분리.",
           "유튜브는 등록 영상별로 한 페이지에 최대 100개씩 확인. 정해진 문구를 순환해 AI 토큰 없이 답변하며 조회·발송에는 유튜브 API 할당량이 사용됨."
-        ]
-      },
-      {
-        "t": "연예인 요청",
-        "badge": "Aside",
-        "color": "blue",
-        "who": "셀럽템 수사대 · 연예인 원채널과 제품 자료 확인",
-        "lines": [
-          "제미나이 ‘연예인 쇼쇼’ 전담방 · 연예인 전용 우체통 사용",
-          "공용 마스터와 연예인 전용 기준 확인. 원채널 출처·사용 권리와 판매 옵션을 대조하고 제품 실사·사진을 준비. 연락은 _통신_우체통_연예인으로 분리.",
-          "유튜브·도우인 모두 제공되는 최고 화질 원본 다운로드. 4K가 있으면 우선 확보하고 해상도·비트레이트를 확인. 작은 영상을 억지로 확대하지 않음."
-        ]
-      },
-      {
-        "t": "제작·검수",
-        "badge": "협업",
-        "color": "purple",
-        "who": "연예인 소개 장면 → 제품 사용법 → 프로필 안내",
-        "lines": [
-          "실사 시연 우선 · 마지막 2.3초는 확정 네온 안내",
-          "해외 실사 시연이 없으면 제품 전체가 온전한 상세 사진 사용. 국내 리뷰어·구매자 영상은 제외. 자막 정렬, 화면 잘림과 소리, 마지막 안내를 재검수.",
-          "(셀럽수사대)연예인 쇼쇼 폴더에 보관. 02편부터 영상.mp4 · 캡션.txt · 쿠팡링크.txt 세 파일."
-        ]
-      },
-      {
-        "t": "승인 후",
-        "badge": "Aside",
-        "color": "blue",
-        "who": "셀럽템 수사대 유튜브 · 전용 인포크 연결",
-        "lines": [
-          "승인한 버전만 게시 · 상품 번호와 원채널 출처 확인",
-          "설명 첫 줄에 제휴 고지. 12월 20일 유튜브만 2시간 간격으로 편성: 13:45 차예련 B(1번 김치 자르미), 15:45 김나영(2번 채칼).",
-          "공개 후 영상별 제품 안내 댓글을 한 번만 등록. 상단 고정은 유튜브 고급 기능 승인 후 별도 확인."
-        ]
-      },
-      {
-        "t": "5분마다",
-        "badge": "자동",
-        "color": "green",
-        "who": "셀럽템 유튜브 · 채널 전체 새 댓글 확인",
-        "lines": [
-          "프로필 링크와 상품 번호만 안내 · 답글 50종 순환",
-          "최근 댓글을 채널 단위로 한 번에 최대 100개씩 조회. 등록 영상 ID·공개 상태·제품 번호가 맞아야 답글 작성. 본인·중복·광고·불만·가격·배송 문의 제외.",
-          "미리 작성한 문구라 AI 토큰은 사용하지 않음. 유튜브 API는 조회 1회당 1단위, 답글 1건당 50단위. 하루 자동답글 시도 최대 130건."
         ]
       }
     ],
@@ -641,6 +613,82 @@ const DEFAULT_DATA = [
       }
     ],
     "foot": "조회수 기준은 콘텐츠 형식 전환 기준입니다. 현재 모든 계정의 쓰레드 글과 답글은 링크 없이 작성합니다."
+  },
+  {
+    "id": "celeb",
+    "label": "셀럽템 수사대 · 연예인 쇼쇼",
+    "chips": [
+      [
+        "요청 시 제작",
+        "blue"
+      ],
+      [
+        "전용 채널·인포크",
+        "green"
+      ],
+      [
+        "5분마다 채널 전체 조회",
+        "purple"
+      ]
+    ],
+    "rows": [
+      {
+        "t": "연예인 요청",
+        "badge": "Aside",
+        "color": "blue",
+        "who": "셀럽템 수사대 · 연예인 원채널과 제품 자료 확인",
+        "lines": [
+          "제미나이 ‘연예인 쇼쇼’ 전담방 · 연예인 전용 우체통 사용",
+          "공용 마스터와 연예인 전용 기준 확인. 원채널 출처·사용 권리와 판매 옵션을 대조하고 제품 실사·사진을 준비. 연락은 _통신_우체통_연예인으로 분리.",
+          "유튜브·도우인 모두 제공되는 최고 화질 원본 다운로드. 4K가 있으면 우선 확보하고 해상도·비트레이트를 확인. 작은 영상을 억지로 확대하지 않음."
+        ]
+      },
+      {
+        "t": "제작·검수",
+        "badge": "협업",
+        "color": "purple",
+        "who": "연예인 소개 장면 → 제품 사용법 → 프로필 안내",
+        "lines": [
+          "실사 시연 우선 · 마지막 2.3초는 확정 네온 안내",
+          "해외 실사 시연이 없으면 제품 전체가 온전한 상세 사진 사용. 국내 리뷰어·구매자 영상은 제외. 자막 정렬, 화면 잘림과 소리, 마지막 안내를 재검수.",
+          "(셀럽수사대)연예인 쇼쇼 폴더에 보관. 02편부터 영상.mp4 · 캡션.txt · 쿠팡링크.txt 세 파일."
+        ]
+      },
+      {
+        "t": "승인 후",
+        "badge": "Aside",
+        "color": "blue",
+        "who": "셀럽템 수사대 유튜브 · 전용 인포크 연결",
+        "lines": [
+          "승인한 버전만 게시 · 상품 번호와 원채널 출처 확인",
+          "설명 첫 줄에 제휴 고지. 12월 20일 유튜브만 2시간 간격으로 편성: 13:45 차예련 B(1번 김치 자르미), 15:45 김나영(2번 채칼).",
+          "공개 후 영상별 제품 안내 댓글을 한 번만 등록. 상단 고정은 유튜브 고급 기능 승인 후 별도 확인.",
+          "유튜브 @celebtem_susadae · 인포크 link.inpock.co.kr/celebtem_susadae"
+        ]
+      },
+      {
+        "t": "업로드 후",
+        "badge": "Aside",
+        "color": "blue",
+        "who": "제품 폴더 전체를 ‘업로드 완료’로 이동",
+        "lines": [
+          "(셀럽수사대)연예인 쇼쇼 → 업로드 완료",
+          "유튜브 스튜디오에서 영상과 공개 또는 예약 상태를 대조한 뒤 영상·캡션·쿠팡링크를 함께 이동. 제작·검수 중인 제품은 제외."
+        ]
+      },
+      {
+        "t": "5분마다",
+        "badge": "자동",
+        "color": "green",
+        "who": "셀럽템 유튜브 · 채널 전체 새 댓글 확인",
+        "lines": [
+          "프로필 링크와 상품 번호만 안내 · 답글 50종 순환",
+          "최근 댓글을 채널 단위로 한 번에 최대 100개씩 조회. 등록 영상 ID·공개 상태·제품 번호가 맞아야 답글 작성. 본인·중복·광고·불만·가격·배송 문의 제외.",
+          "미리 작성한 문구라 AI 토큰은 사용하지 않음. 유튜브 API는 조회 1회당 1단위, 답글 1건당 50단위. 하루 자동답글 시도 최대 130건."
+        ]
+      }
+    ],
+    "foot": "셀럽템 수사대 전용 채널 · 인포크 상품 번호와 자동답글은 이 채널에서만 관리합니다."
   }
 ];
 const ORDER = ['blue','purple','yellow','green','red','gray'];
@@ -677,7 +725,7 @@ function ed(node, ph, onChange, opts = {}) {
 function caretEnd(node) { node.focus(); const r = document.createRange(); r.selectNodeContents(node); r.collapse(false); const s = getSelection(); s.removeAllRanges(); s.addRange(r); }
 function tool(text, fn, cls) { const b = el('button', text, 'tool' + (cls ? ' ' + cls : '')); b.type = 'button'; b.addEventListener('mousedown', e => e.preventDefault()); b.onclick = fn; return b; }
 
-const sheetIds={routine:['blog','travel','shopping','kmong'],reference:['daily-ai','threads','voices']};
+const sheetIds={routine:['blog','travel','shopping','celeb','kmong'],reference:['daily-ai','threads','voices']};
 const currentSheet=()=>location.hash==='#reference'?'reference':'routine';
 function render(focus) {
   const name=currentSheet();
@@ -689,19 +737,19 @@ function render(focus) {
     if(s===name)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');
   }
   view.setAttribute('aria-label',title);
+  const channel=location.hash==='#roomnote'?'shopping':location.hash==='#celebtem'?'celeb':null;
+  if(name==='routine'){
+    const nav=el('nav',undefined,'channel-nav');nav.setAttribute('aria-label','운영 채널 선택');
+    for(const [id,hash,label,ink] of [[null,'routine','전체','#125f47'],['shopping','roomnote','룸노트리빙','#975017'],['celeb','celebtem','셀럽템 수사대','#903653']]){
+      const a=el('a',label);a.href='#'+hash;a.style.setProperty('--ink',ink);
+      if(id===channel)a.setAttribute('aria-current','page');nav.append(a);
+    }
+    view.append(nav);
+  }
   const root=el('div',undefined,'map-root');root.append(el('span',title));view.append(root);
   const tree=el('div',undefined,'map-tree');view.append(tree);mount=tree;
-  for(const id of sheetIds[name]){
+  for(const id of channel?[channel]:sheetIds[name]){
     const tab=data.find(t=>t.id===id);
-    if(tab && id==='shopping' && !editing){
-      // Keep a single shopping record in the shared store for older clients.
-      const cut=tab.rows.findIndex(r=>r.t==='연예인 요청'||r.who.startsWith('셀럽템 수사대 ·'));
-      if(cut>0){
-        drawSection({...tab,rows:tab.rows.slice(0,cut)},null);
-        drawSection({id:'celeb',label:'연예인 쇼츠 · 셀럽템 수사대',chips:[['요청 시 제작','blue'],['전용 채널·인포크','green']],rows:tab.rows.slice(cut),foot:'룸노트리빙과 채널·인포크 번호·댓글 자동화를 공유하지 않음.'},null);
-        continue;
-      }
-    }
     if(tab)drawSection(tab,focus && focus.id===id?focus:null);
     else if(name==='reference' && (starting || !canEdit)){
       const sample=DEFAULT_DATA.find(t=>t.id===id);
@@ -805,7 +853,20 @@ function drawSection(tab, focus) {
 
 const ENDPOINT='https://script.google.com/macros/s/AKfycbyP6qhXO2gjNvnOFMmgNCMclP34dQaVXjjh5PzaAqWWX6mBJWU23TVd1wgnXV8lcx53PQ/exec';
 const $=id=>document.getElementById(id), DEVICE='routine-v3-device', CACHE='routine-v3-common', DRAFT='routine-v3-draft';
-const load=(k,f=null)=>{try{return JSON.parse(localStorage.getItem(k))||f}catch{return f}};
+// Upgrade a cached or offline v4 record once, before rendering or editing.
+function withChannels(record){
+  const tabs=record?.data;
+  if(!Array.isArray(tabs)||tabs.some(t=>t.id==='celeb'))return record;
+  const room=tabs.find(t=>t.id==='shopping');
+  if(!room)return record;
+  const cut=room.rows.findIndex(r=>r.t==='연예인 요청'||r.who.startsWith('셀럽템 수사대 ·'));
+  if(cut>0&&tabs.length===7){
+    const celeb=clone(DEFAULT_DATA.find(t=>t.id==='celeb'));
+    celeb.rows=room.rows.splice(cut);tabs.push(celeb);
+  }
+  return record;
+}
+const load=(k,f=null)=>{try{return withChannels(JSON.parse(localStorage.getItem(k))||f)}catch{return f}};
 const store=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v));return true}catch{return false}};
 let cloud=load(CACHE,{rev:0,data:DEFAULT_DATA,at:'2026-12-17T10:57:32.547Z'}),data=clone(cloud.data);
 let device='';try{device=localStorage.getItem(DEVICE)||''}catch{}
@@ -819,7 +880,7 @@ const randomKey=()=>hex(crypto.getRandomValues(new Uint8Array(32)));
 async function api(op,params={},key=device){
  const read=op==='read',abort=new AbortController(),stop=setTimeout(()=>abort.abort(),18000);
  try{const res=await fetch(ENDPOINT+(read?'?rev='+params.rev+'&t='+Date.now():''),{method:read?'GET':'POST',credentials:'omit',cache:'no-store',keepalive:!read&&JSON.stringify(params).length<19000,referrerPolicy:'no-referrer',signal:abort.signal,body:read?undefined:JSON.stringify({op,key,...params})});
- if(!res.ok)throw Error('network');const v=await res.json();if(v.error)throw Error(v.error);if(read?!v.rev:!v.ok)throw Error('network');return v;
+ if(!res.ok)throw Error('network');const v=await res.json();if(v.error)throw Error(v.error);if(read?!v.rev:!v.ok)throw Error('network');return read?withChannels(v):v;
  }finally{clearTimeout(stop)}
 }
 function syncEditUI(){
