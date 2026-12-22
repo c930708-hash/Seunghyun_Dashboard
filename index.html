@@ -46,6 +46,7 @@ body{padding-bottom:calc(88px + env(safe-area-inset-bottom))}html{scroll-padding
 .sheettabs a:before{content:'';width:13px;height:12px;border:1.4px solid currentColor;border-radius:2px;background:linear-gradient(currentColor,currentColor) 0 35%/100% 1px no-repeat,linear-gradient(currentColor,currentColor) 36% 100%/1px 64% no-repeat;opacity:.83}
 .sheettabs a[aria-current=page]{background:#fff;color:#116347;border-color:#137653;font-weight:700;box-shadow:0 -1px 0 white}
 .sheettabs a:focus-visible{outline:2px solid #38806a;outline-offset:-3px}.sheettabs a:hover{background:#f9fcfa}
+#partners .row{grid-template-columns:64px minmax(0,1fr);align-items:center;padding:11px 0}#partners .t{display:none}#partners .who{font-weight:600}#partners .line{margin:0}#partners .line:empty{display:none}.writer #partners .line:empty{display:block}#partners .row>div:not(.tools){display:flex;flex-wrap:wrap;gap:3px 12px;align-items:baseline}
 #voices .row{grid-template-columns:50px minmax(0,1fr);align-items:center;padding:11px 0}#voices .t{display:none}#voices .badge{font-size:12px}#voices .who{font-weight:600}#voices .line{margin:0}#voices .row>div:not(.tools){display:flex;flex-wrap:wrap;gap:3px 12px;align-items:baseline}
 #threads .row{grid-template-columns:78px 78px minmax(0,1fr)}#threads .row:first-child .who{color:#17644c;font-weight:700}
 #daily-ai .row{grid-template-columns:56px 60px minmax(0,1fr)}#daily-ai .who{font-weight:600}.c-purple{background:#f0e3fb}.c-gray{background:#eaeaec}
@@ -73,7 +74,7 @@ section.branch .row:before{content:'';position:absolute;left:-14px;top:16px;widt
 section.branch .row:after{content:'';position:absolute;left:-15px;top:14px;width:5px;height:5px;border-radius:50%;background:var(--accent,#137653);opacity:.55}
 section.branch .cycle{margin-left:24px}
 section.branch .addrow{margin-left:24px}
-#blog{--accent:#137653}#travel{--accent:#2a6fa8}#shopping{--accent:#a8632a}#celeb{--accent:#9a425c}#kmong{--accent:#7a4aa8}#daily-ai{--accent:#2f6f8f}#threads{--accent:#8f5a1f}#voices{--accent:#7b4a8f}
+#blog{--accent:#137653}#travel{--accent:#2a6fa8}#shopping{--accent:#a8632a}#celeb{--accent:#9a425c}#kmong{--accent:#7a4aa8}#daily-ai{--accent:#2f6f8f}#threads{--accent:#8f5a1f}#voices{--accent:#7b4a8f}#partners{--accent:#2c6b4f}
 @media(max-width:560px){.map-tree{padding-left:14px}section.branch{padding-left:12px}section.branch:before{left:-14px;width:14px}section.branch>.heading{padding:7px 9px}section.branch .row{padding:7px 9px}}
 
 .channel-nav{display:flex;gap:6px;margin:14px 0 0;justify-content:center;flex-wrap:wrap}
@@ -689,6 +690,59 @@ const DEFAULT_DATA = [
       }
     ],
     "foot": "셀럽템 수사대 전용 채널 · 인포크 상품 번호와 자동답글은 이 채널에서만 관리합니다."
+  },
+  {
+    "id": "partners",
+    "label": "쿠팡 파트너스 문구 · 셀럽템, 룸노트리빙",
+    "chips": [],
+    "rows": [
+      {
+        "t": "",
+        "badge": "넣음",
+        "color": "green",
+        "who": "인포크 맨 위 배너",
+        "lines": [
+          ""
+        ]
+      },
+      {
+        "t": "",
+        "badge": "넣음",
+        "color": "green",
+        "who": "인스타 자동 DM",
+        "lines": [
+          "DM 맨 끝에 한 줄"
+        ]
+      },
+      {
+        "t": "",
+        "badge": "안 넣음",
+        "color": "gray",
+        "who": "유튜브 설명, 고정댓글",
+        "lines": [
+          ""
+        ]
+      },
+      {
+        "t": "",
+        "badge": "안 넣음",
+        "color": "gray",
+        "who": "인스타 캡션, 고정댓글",
+        "lines": [
+          ""
+        ]
+      },
+      {
+        "t": "",
+        "badge": "안 넣음",
+        "color": "gray",
+        "who": "인스타 자동 대댓글",
+        "lines": [
+          ""
+        ]
+      }
+    ],
+    "foot": "2026. 12. 22. 기준. DM 문구: 이 메시지는 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다."
   }
 ];
 const ORDER = ['blue','purple','yellow','green','red','gray'];
@@ -725,7 +779,7 @@ function ed(node, ph, onChange, opts = {}) {
 function caretEnd(node) { node.focus(); const r = document.createRange(); r.selectNodeContents(node); r.collapse(false); const s = getSelection(); s.removeAllRanges(); s.addRange(r); }
 function tool(text, fn, cls) { const b = el('button', text, 'tool' + (cls ? ' ' + cls : '')); b.type = 'button'; b.addEventListener('mousedown', e => e.preventDefault()); b.onclick = fn; return b; }
 
-const sheetIds={routine:['blog','travel','shopping','celeb','kmong'],reference:['daily-ai','threads','voices']};
+const sheetIds={routine:['blog','travel','shopping','celeb','kmong'],reference:['daily-ai','partners','threads','voices']};
 const currentSheet=()=>location.hash==='#reference'?'reference':'routine';
 function render(focus) {
   const name=currentSheet();
